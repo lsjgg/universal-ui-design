@@ -1,47 +1,41 @@
 ---
 name: ui-design
-description: 为新建或重设计的前端页面、Web 应用、官网、管理后台、H5、小程序及移动端界面进行视觉设计。基于品牌、受众和任务从 12 套底色中选色，统筹布局、排版、控件和状态，减少 AI 模板感。用于前端实现中需要视觉决策、页面美化、换肤或去 AI 味的任务。已有界面局部修改沿用原规范。纯逻辑、接口、文案、非界面文档不触发。
+description: "Design or refine interfaces, pages, components and themes for web, mobile, mini programs and desktop products. Choose typography, layout, palettes, texture and motion by user task. 前端界面设计、页面开发、换肤、美化和去 AI 味。支持自动选型、方案探索与局部精修。Skip pure logic, API, copy-only and non-UI work."
+metadata:
+  version: "2.0.0"
 ---
 
-# 前端 UI 设计与配色
+# UI Design · 2.0
 
-## 先看页面需要解决什么
+Respond in the user's language. Follow the current brief, then the existing product, then these defaults. 用户指定优先，继承产品规范，缺少约束时再选型。Keep scoped fixes local. A palette is a starting point, never a reason to replace branding.
 
-- 先看用户提供的参考、项目规范、主题变量、相邻页面和现有组件。找出主要使用者、最常做的操作、首屏最该看见的内容。已有明确需求就直接做，无需先让用户选色或审方案。
-- 用户当次的视觉要求优先。既有项目继承品牌、字号、布局、明暗模式和组件状态，局部改动只处理相关部分。只有新项目、缺少规范或明确要求重设计的范围才重新选色。品牌色不在库内也要保留。
-- 从下表选最贴合**任务和场景**的一套，以品牌、内容气质、使用时长和信息密度消除歧义。不要随机轮换，不能因项目名含“科技”“AI”“平台”就选蓝绿或蓝紫。信息不足的高频工作台可用莫兰迪灰。一个产品复用同一套语义变量，跨页面保持一致。
-- 例如，同为资管项目，坐席每天处理几百条案件宜用莫兰迪灰，面对委托方的正式门户宜用藏青鎏金，投融资路演可用深空黑金。若三者共用既定产品主题，靠排版和密度区分场景。
+## 选择模式 / Choose a mode
 
-## 从任务选择主题
+- **Auto 自动** (default for new work). Infer the audience and main task, pick one direction and implement directly. 信息足够时直接做，不先发问卷、方案或多份预览。
+- **Explore 探索** (only on request for alternatives). Compare three directions unless the user specifies another count. Keep content and core actions fixed. Vary at least two structural choices, e.g. hierarchy, navigation, typography, interaction. Respect a request for color-only variants. Briefly explain the trade-off and recommend one. 只要方案时保留现有实现，要求直接落地时实现首选方案。
+- **Refine 精修** (default for existing UI changes). Read nearby screens, tokens, components and breakpoints. Identify specific friction and make the smallest effective visual change. Preserve routes, data, permissions, keyboard order, working states and user edits. 若用户明确要求改版，可在授权范围内重选。Do not load a new style for a simple alignment fix.
 
-| 主题 / CSS 标识 | 优先场景 | 设计重点 |
+## 决策顺序 / Make the design decisions
+
+1. Name the primary action and the information needed before it. Note the device, frequency of use, reading distance, real content, brand assets and the user's desired feeling. Choose one emotional goal and one constraint, e.g. “calm under pressure, 60 rows visible”. 不默认“科技”就用蓝紫，“商业”就用青碧。
+2. Pick the closest row by task. Read **only the linked direction you need**, one per candidate for Explore. Treat these as starting points. If the project supplies a complete direction, use it. 任务优先于行业标签。银行内部对账看工业或极简，对客服务看商业，品牌年刊看人文。
+
+| 任务与情绪 / Task and feeling | 设计方向 / Read on demand | 起始配色 / Starting IDs |
 | --- | --- | --- |
-| 鼠尾草绿 `sage` | 经营复盘、研究、长时分析 | 灰绿压低视觉噪声，用对齐的指标和趋势线支持比较。 |
-| 政务亮蓝 `civic` | 政务办事、公共服务、机构门户 | 亮蓝定位入口和流程节点，突出办理条件与下一步。 |
-| 庄重朱红 `vermilion` | 党建、纪念、正式机构专题 | 朱红定标题与章节，留暖白正文。危险操作另加明确文案和图标。 |
-| 深空黑金 `space` | 路演、成果展示、高端发布 | 炭黑压住标题或主视觉，金色只点出重点数字。长表格保留浅底。 |
-| 青碧珊瑚 `coral` | 有青碧品牌依据、强调供需双方或协作关系的商业服务 | 青碧负责操作，珊瑚点出另一方或对照关系。普通后台不预设青碧。 |
-| 赭石暖棕 `ochre` | 文博、馆藏、档案、历史阅读 | 暖纸底承托原图，标题可配宋体，正文保留舒适行距。 |
-| 生态翠绿 `emerald` | 环保、农业、自然、可持续项目 | 深翠呼应实景素材，另用标记区分正负、达标与否。 |
-| 藏青鎏金 `navy` | 金融、法律、资管、机构对客门户 | 藏青组织导航，浅底呈现条款和金额，金色用于层级提示。 |
-| 靛紫科技 `indigo` | 开发工具、工程控制台、技术产品 | 靛紫标出选中项和运行入口，代码与日志保留中性底。 |
-| 克莱因蓝 `klein` | 创意品牌、作品集、展览与设计发布 | 用高纯蓝对比大面积留白，图文形成主次，避免通屏饱和。 |
-| 暮光梅紫 `plum` | 文化活动、艺术、生活方式、会员体验 | 梅紫配暖色影像与有层次的排版，给内容和人物留空间。 |
-| 莫兰迪灰 `morandi` | 高频办公、案件处理、财务对账、密集录入 | 暖灰分区，靠列宽、字重、行距和选中标记引导操作。 |
+| 高频录入、查找，安静清晰 / fast, quiet tools | [极简主义 · Minimal](references/minimal.md) | morandi, fog, mono |
+| 阅读、出版、叙事，温暖 / long-form reading | [人文主义 · Editorial](references/editorial.md) | newsprint, ochre, plum |
+| 文化、馆藏、工艺，含蓄 / slow observation | [东方美学 · East Asian](references/east-asian.md) | ink, kyoto, vermilion |
+| 排查、监控、比对，准确 / technical inspection | [数字工业 · Industrial](references/industrial.md) | mono, lunar, indigo |
+| 决策、服务、交易，信任 / confident decisions | [现代商业 · Commercial](references/commercial.md) | navy, civic, coral |
+| 自然、旅行、健康，松弛 / organic exploration | [自然主义 · Organic](references/organic.md) | sage, emerald, garden, dune |
+| 作品、展览、活动，惊喜 / expressive launches | [实验艺术 · Experimental](references/experimental.md) | klein, tokyo, vermilion |
+| 空间、设备、沉浸，专注 / focused, spatial UI | [未来主义 · Futurist](references/futurist.md) | midnight, space, lunar |
 
-## 落到代码
+3. Turn the goal into six choices. **情绪 / mood** guides tone. **构图 / layout** sets the first action, grid and density. **字体 / type** defines hierarchy, script coverage and numeric alignment. **色彩 / color** sets surfaces and states. **材质 / material** should support the content. **动效 / motion** communicates cause and effect. Flat surfaces and instant updates are valid choices. Keep these decisions internal unless useful to the user.
+4. Only for a new palette, consult [color index](references/palettes.md) when more options are needed, then extract the selected `[data-ui="id"]` block from [palettes.css](references/palettes.css). Apply semantic tokens in the project's own theme or component API. Do not ship the entire catalog, embed local skill paths, or add a switcher unless requested. 需要人工比较时可离线打开 [设计样例](references/preview.html)。Do not copy the demo's fictional data or layout into the product.
 
-从 [palettes.css](references/palettes.css) 读取对应的 `[data-ui="标识"]` 区块。将**所选一套**映射到项目已有的 CSS 变量、组件库主题或原生样式，缺少主题入口才建立轻量公共变量。正式项目不依赖本机技能路径，不默认引入其他主题或换肤控件。
+## 实现与检查 / Implement and check
 
-- `canvas` 铺页面，`surface` 放正文或工作区，`selected` 标选中行或当前项，辅以字重、勾选或定位线。用 `ink` 写正文、`muted` 写次要信息、`line` 作分隔、`control` 标必要控件边界。
-- 主操作用 `primary` 与 `on-primary`，悬停、按下分别用 `primary-hover`、`primary-pressed`。浅底焦点用 `focus`，与同色按钮之间留空隙。浅底强调用 `accent`。需要深色导航时才用 `nav`、`on-nav` 和 `nav-accent`。深底焦点用高对比亮色。
-- 这些是浅底方案，深色导航不等于全页暗色。按需做暗色时重新匹配表面、文字、控件和状态。沿用产品的成功、警告、错误及金融涨跌约定，避免用装饰色替代业务含义。图表用标签、线型或形状辅助辨别。
-- 需要人工比较时，用浏览器打开 [本地色板](references/preview.html) 查看同一界面在不同主题下的效果。示例页面只用于比较颜色，实际布局按产品任务设计。
-
-## 去掉模板感
-
-- 先定信息层级。工作台让检索、列表、详情和高频操作占首屏，数值右对齐并用等宽数字。移动办事页突出当前任务和下一步。官网用可辨认的产品、品牌素材与明确行动组织首屏。不要给三种页面套同一个侧栏、欢迎横幅和四张指标卡。
-- 依据内容关系决定布局。连续内容用网格、留白、分隔线或列表。可独立操作、比较或移动的对象才考虑卡片。避免层层容器、大圆角套小圆角、满页阴影、每个标题前都有彩色图标块。胶囊、悬浮与动效都要能解释交互意义。
-- 字号与留白服从阅读距离。优先沿用项目字体和间距。没有规范时，中文操作界面可从 14–16px 正文、1.5 倍行高、4/8px 间距起步，长文适当放宽行距。用对齐与字重形成层级，品牌页可通过字体、构图或摄影表达个性。
-- 默认纯色与清晰边界。渐变、玻璃、发光、装饰性网格和大面积彩色背景须有内容或品牌依据。不要虚构统计、评价、导航、标签和无效按钮填空。示例数据应与真实数据易于区分。
-- 交付前结合改动检查目标屏宽、中文长标题、空数据、错误、禁用、键盘焦点和主操作反馈。普通文字对比度至少 4.5∶1，大字、必要控件边界和焦点至少 3∶1。真实界面要按最终叠色复核。沿用项目的有效验证，避免重复截图。新选主题时在交付说明中简述选择和原因，无需额外报告。
+- Build around real content. Prefer alignment, meaningful whitespace, rules and grouped controls. Reserve cards for independent objects, badges for useful distinctions. Avoid default gradient heroes, stacked panels, repeated icon tiles, empty charts, invented claims or decorative controls. A distinctive detail should help recognition or use. 有意保留符合品牌的蓝绿、渐变或卡片。
+- Use the existing spacing and type scale. When absent, start near 14–16px for Chinese UI text, 1.5 line height, a 4/8px rhythm and tabular numbers for aligned amounts. Use readable fallbacks. Let mobile reprioritize actions instead of shrinking everything. Respect reduced motion, keyboard focus and touch access.
+- Inspect changed views at relevant sizes with long labels and applicable loading, empty, error, disabled and selected states. Check final contrast after overlays, aiming for ≥4.5∶1 for normal text and ≥3∶1 for large type and essential UI boundaries. Never rely on color alone. Fix observed problems in scope. Reuse valid tests. 不为简单改动生成额外报告。If a new direction was chosen, mention why in one sentence and disclose any check that could not run.
