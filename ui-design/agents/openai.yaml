@@ -1,0 +1,4 @@
+interface:
+  display_name: "前端 UI 设计与配色"
+  short_description: "结合品牌、用户和页面任务，从十二种配色中选择合适的界面风格，减少模板感"
+  default_prompt: "使用 $ui-design 为当前项目选择合适的配色和布局，保留已有的品牌与交互习惯，完成界面并检查可读性。"
