@@ -1,68 +1,66 @@
-# Codex UI Design
+# Codex UI Design 2.0
 
 [简体中文](README.md) · English · [MIT](LICENSE)
 
-A Codex skill for choosing colors, layout and information density based on what people need to do. It offers 12 palettes and practical guidance on when to use a table, a reading layout or an independent card. It keeps existing brand and component conventions in place.
+A Codex skill that starts with the task people need to complete. Eight design directions guide layout, type, color, material, motion and mood. Pick from 22 palettes or keep your existing brand and components.
 
-![Interactive palette browser showing the warm ochre theme on a sample project list](preview.png)
+![Field Journal in the Editorial layout with the Paris newsprint palette](preview.png)
 
-[Download the source ZIP](https://github.com/lsjgg/codex-ui-design/archive/refs/heads/main.zip), extract it and open `ui-design/references/preview.html` in a browser. Switch palettes on the same screen and click a swatch to copy its hex value. The preview works offline without dependencies. The skill and preview are written in Simplified Chinese.
+## Try the offline gallery
 
-## Install
+[Download the source ZIP](https://github.com/lsjgg/codex-ui-design/archive/refs/heads/main.zip), extract it and open `ui-design/references/preview.html` in a browser. Keep the CSS and JS files beside it. No dependencies or server required.
 
-Ask Codex to install the skill with this prompt.
+- Switch to English at the top. The eight examples use the same fictional quarterly journal. Read a story, sort the archive, inspect cover guides or save an issue.
+- Auto pairs a palette with each direction. Pick a specific palette to hold colors constant while comparing composition, type and interaction. Select Auto to restore pairing.
+- Click swatches to copy color values. Expand the controls below them to see all 16 variables. Saved issues last only for the current preview.
+- Version 2.0 keeps the original 12 palettes and adds Ink on rice paper, Kyoto dusk, Nordic mist, Paris newsprint, Lunar surface, Desert sunset, Midnight library, Spring garden, Tokyo streets and Monochrome.
 
-```text
-Use $skill-installer to install ui-design from https://github.com/lsjgg/codex-ui-design/tree/main/ui-design.
-```
+## Install or upgrade
 
-For a manual install, copy the extracted `ui-design` folder into `~/.codex/skills/` or the `skills` directory under your custom `CODEX_HOME`. Check that `skills/ui-design/SKILL.md` exists. Restart Codex if the skill list has not refreshed. If you already have a skill with this name, review the differences before replacing any local changes.
-
-## Try it
-
-```text
-Use $ui-design for a reconciliation screen used hundreds of times per day.
-Keep discrepancies, filters and bulk actions visible. Reuse our components.
-```
+Ask Codex to install the skill.
 
 ```text
-Use $ui-design for a mobile museum catalogue page.
-Prioritize the object photo, period, material and provenance.
+Use $skill-installer to install ui-design from https://github.com/lsjgg/codex-ui-design/tree/main/ui-design
 ```
 
-The first task favors a restrained gray palette and compact rows. The second favors warm ochre, generous spacing and prominent photography. Explicit design requests take priority, and localized changes should preserve the rest of the interface.
+For a manual install, put the extracted `ui-design` folder in `~/.codex/skills/` or the `skills` folder under your custom `CODEX_HOME`. Check that `skills/ui-design/SKILL.md` exists. Start a new conversation and restart Codex if the skill list has not refreshed.
 
-### Optional AGENTS.md rule
+**Upgrading from 1.x** — Back up customizations, review differences, then update the entire skill folder. Replacing only SKILL.md leaves out the guides and gallery assets. Existing palette IDs and values are unchanged. Replace any fixed list of 12 palettes in AGENTS.md with the optional snippet below.
 
-Append this section to your project or personal `AGENTS.md` to encourage automatic selection. Keep the rest of the file intact.
+## Three ways to work
+
+| Mode | When to use it | Example |
+| --- | --- | --- |
+| Auto | Build directly, the default for new UI | `$ui-design Build a reconciliation screen for hundreds of daily entries. Prioritize discrepancies and unmatched items.` |
+| Explore | Compare alternatives, three by default | `$ui-design Explore three directions for a museum page. Keep content fixed and compare hierarchy and interaction.` |
+| Refine | Improve a specific part of an existing product | `$ui-design Refine long headings and mobile actions. Keep the brand, routes and behavior intact.` |
+
+## Choose a direction
+
+| Guide | Design decision |
+| --- | --- |
+| [Minimal](ui-design/references/minimal.md) | Align fields and use whitespace for quick scanning |
+| [Editorial](ui-design/references/editorial.md) | Lead with a subject, a headline and a reading rhythm |
+| [East Asian](ui-design/references/east-asian.md) | Use proportion and quiet space to frame a cultural object |
+| [Industrial](ui-design/references/industrial.md) | Connect a selected record with its details and state |
+| [Commercial](ui-design/references/commercial.md) | Explain terms, cost and the next action together |
+| [Organic](ui-design/references/organic.md) | Organize discovery by place, light or season |
+| [Experimental](ui-design/references/experimental.md) | Break one grid rule while keeping navigation clear |
+| [Futurist](ui-design/references/futurist.md) | Keep controls stable around a central object |
+
+The [skill entry](ui-design/SKILL.md) loads guidance on demand. Use the [palette index](ui-design/references/palettes.md) and [CSS variables](ui-design/references/palettes.css) separately if useful. Map only the selected palette into the product. These are light surfaces with optional dark navigation. A full dark mode needs separate design and contrast checks.
+
+## Optional AGENTS.md rule
+
+Merge this into your project or personal AGENTS.md, retaining other instructions.
 
 ```markdown
-## Frontend design
+## Frontend UI design
 
-- Use the ui-design skill for new interfaces, redesigns, component styling and palette choices. Skip logic-only and copy-only changes.
-- Follow explicit requests and established branding. When a new theme is needed, choose one based on audience, task and density. Reuse it across screens.
-- Let content drive layout. Avoid default teal gradients, nested cards and decorative clutter. Check contrast, keyboard focus and target screen widths.
+- Use ui-design for new or revised interfaces, layouts, components and palettes. Skip logic-only, API-only and copy-only changes.
+- Default to Auto for new work, Explore for alternatives and Refine for local edits. Honor explicit requests and existing branding.
+- Choose by audience and task. Load only the relevant direction guides. Consider mood, layout, type, color, material and motion.
+- Avoid unmotivated teal gradients, nested panels and decoration. Check readability, target widths, focus and key states.
 ```
 
-## Palette guide
-
-| Theme | ID | Example use |
-| --- | --- | --- |
-| Sage green | `sage` | Research and performance reviews |
-| Civic blue | `civic` | Public services and applications |
-| Vermilion | `vermilion` | Institutional and commemorative pages |
-| Space black and gold | `space` | Investor presentations and launches |
-| Teal and coral | `coral` | Two-sided services and collaboration |
-| Warm ochre | `ochre` | Museums and archives |
-| Emerald | `emerald` | Nature and sustainability |
-| Navy and gold | `navy` | Finance and legal services |
-| Indigo | `indigo` | Engineering tools and consoles |
-| Klein blue | `klein` | Creative brands and exhibitions |
-| Twilight plum | `plum` | Culture and lifestyle |
-| Morandi gray | `morandi` | Repetitive workflows and dense forms |
-
-The [skill instructions](ui-design/SKILL.md) guide theme selection and hierarchy. Each [CSS palette](ui-design/references/palettes.css) supplies 16 custom properties for light surfaces and optional dark navigation. Map the chosen palette into your existing theme system and check contrast against the final backgrounds.
-
-## License
-
-Released under the [MIT License](LICENSE).
+[MIT License](LICENSE)
