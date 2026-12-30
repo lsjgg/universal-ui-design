@@ -1,0 +1,124 @@
+/* 每套可独立使用。业务页面只取所选主题，变量名可映射到现有设计系统。
+   前六套基于参考配色拓展，其他角色按界面可读性调整。
+   后六套由题名推演。line 仅分隔内容，识别控件边界用 control。
+   accent 搭配浅底，nav-accent 搭配 nav。状态颜色由业务定义。 */
+
+/* 01 鼠尾草绿 · 复盘 · 研究分析 */
+[data-ui="sage"] {
+  --canvas: #F2F5F1; --surface: #FFFFFD; --selected: #E1ECE5;
+  --ink: #1D2D26; --muted: #506259; --line: #D4DFD7; --control: #75877B;
+  --primary: #425D54; --on-primary: #FFFFFF;
+  --primary-hover: #345045; --primary-pressed: #2A4138;
+  --accent: #88482F; --focus: #425D54;
+  --nav: #2E433A; --on-nav: #FFFFFF; --nav-accent: #DADEAB;
+}
+
+/* 02 政务亮蓝 · 政务 · 公共服务 */
+[data-ui="civic"] {
+  --canvas: #F2F5FA; --surface: #FFFFFF; --selected: #E3ECFC;
+  --ink: #162641; --muted: #4B607B; --line: #D5DEED; --control: #7386A3;
+  --primary: #3063BA; --on-primary: #FFFFFF;
+  --primary-hover: #2450A3; --primary-pressed: #1B3E8D;
+  --accent: #853D32; --focus: #3063BA;
+  --nav: #2047A2; --on-nav: #FFFFFF; --nav-accent: #CDE4FF;
+}
+
+/* 03 庄重朱红 · 机构 · 纪念专题 */
+[data-ui="vermilion"] {
+  --canvas: #F9F4F1; --surface: #FFFEF9; --selected: #F5E6DF;
+  --ink: #361F1E; --muted: #715654; --line: #E6D8D2; --control: #967A74;
+  --primary: #8C2B2E; --on-primary: #FFFFFF;
+  --primary-hover: #7A2222; --primary-pressed: #641C1B;
+  --accent: #78531F; --focus: #8C2B2E;
+  --nav: #721C1B; --on-nav: #FFFFFF; --nav-accent: #F3D395;
+}
+
+/* 04 深空黑金 · 路演 · 成果展示 */
+[data-ui="space"] {
+  --canvas: #F4F4F5; --surface: #FFFFFF; --selected: #E7E7EB;
+  --ink: #1D1E25; --muted: #595C6B; --line: #DCDDE3; --control: #80818E;
+  --primary: #2D2D37; --on-primary: #FFFFFF;
+  --primary-hover: #20212B; --primary-pressed: #13141B;
+  --accent: #73531C; --focus: #2D2D37;
+  --nav: #191C23; --on-nav: #FFFFFF; --nav-accent: #E7C985;
+}
+
+/* 05 青碧珊瑚 · 商业 · 双边协作 */
+[data-ui="coral"] {
+  --canvas: #F1F6F6; --surface: #FFFFFF; --selected: #DFEDEF;
+  --ink: #172F33; --muted: #4B656A; --line: #D0E0E2; --control: #6F878D;
+  --primary: #36686F; --on-primary: #FFFFFF;
+  --primary-hover: #285860; --primary-pressed: #21434A;
+  --accent: #9E3C30; --focus: #36686F;
+  --nav: #234B53; --on-nav: #FFFFFF; --nav-accent: #FFBAA4;
+}
+
+/* 06 赭石暖棕 · 文博 · 档案阅读 */
+[data-ui="ochre"] {
+  --canvas: #F6F1E8; --surface: #FFFDF7; --selected: #F0E5D3;
+  --ink: #36281C; --muted: #705D4B; --line: #E2D6C4; --control: #94806C;
+  --primary: #7B4E30; --on-primary: #FFFFFF;
+  --primary-hover: #684122; --primary-pressed: #53351C;
+  --accent: #873729; --focus: #7B4E30;
+  --nav: #593C1E; --on-nav: #FFFFFF; --nav-accent: #EBD09D;
+}
+
+/* 07 生态翠绿 · 生态 · 可持续发展 */
+[data-ui="emerald"] {
+  --canvas: #F1F7F1; --surface: #FDFFFC; --selected: #DEF0E0;
+  --ink: #173426; --muted: #48634F; --line: #D0E3D3; --control: #668772;
+  --primary: #12683F; --on-primary: #FFFFFF;
+  --primary-hover: #0F5735; --primary-pressed: #0A422B;
+  --accent: #705616; --focus: #12683F;
+  --nav: #123F2D; --on-nav: #FFFFFF; --nav-accent: #D4ED9E;
+}
+
+/* 08 藏青鎏金 · 金融 · 法律服务 */
+[data-ui="navy"] {
+  --canvas: #F3F4F7; --surface: #FFFFFF; --selected: #E4EAF3;
+  --ink: #17263A; --muted: #526077; --line: #D6DDE6; --control: #74839A;
+  --primary: #233D60; --on-primary: #FFFFFF;
+  --primary-hover: #1C3150; --primary-pressed: #12243D;
+  --accent: #775419; --focus: #233D60;
+  --nav: #14253D; --on-nav: #FFFFFF; --nav-accent: #E7C585;
+}
+
+/* 09 靛紫科技 · 技术 · 开发工具 */
+[data-ui="indigo"] {
+  --canvas: #F5F5FA; --surface: #FFFFFF; --selected: #EAE8FA;
+  --ink: #272541; --muted: #5F5B76; --line: #DDDBEB; --control: #817D9F;
+  --primary: #5041A3; --on-primary: #FFFFFF;
+  --primary-hover: #40328B; --primary-pressed: #33266E;
+  --accent: #803A67; --focus: #5041A3;
+  --nav: #28234D; --on-nav: #FFFFFF; --nav-accent: #CDC4FF;
+}
+
+/* 10 克莱因蓝 · 设计 · 创意品牌 */
+[data-ui="klein"] {
+  --canvas: #F5F6FC; --surface: #FFFFFF; --selected: #E4E9FF;
+  --ink: #14182A; --muted: #515975; --line: #D8DDF1; --control: #7782A2;
+  --primary: #002FA7; --on-primary: #FFFFFF;
+  --primary-hover: #002689; --primary-pressed: #001D68;
+  --accent: #A13719; --focus: #002FA7;
+  --nav: #001F70; --on-nav: #FFFFFF; --nav-accent: #FFE38D;
+}
+
+/* 11 暮光梅紫 · 文化 · 生活方式 */
+[data-ui="plum"] {
+  --canvas: #F9F4F7; --surface: #FFFDFE; --selected: #F1E3EE;
+  --ink: #362133; --muted: #70566B; --line: #E8D8E4; --control: #93788D;
+  --primary: #76396A; --on-primary: #FFFFFF;
+  --primary-hover: #642F59; --primary-pressed: #502445;
+  --accent: #89442C; --focus: #76396A;
+  --nav: #41213E; --on-nav: #FFFFFF; --nav-accent: #EFC3CD;
+}
+
+/* 12 莫兰迪灰 · 办公 · 高频操作 */
+[data-ui="morandi"] {
+  --canvas: #F3F2F0; --surface: #FFFFFF; --selected: #E8E6E1;
+  --ink: #282827; --muted: #605F5B; --line: #DDDAD5; --control: #85827C;
+  --primary: #525454; --on-primary: #FFFFFF;
+  --primary-hover: #414443; --primary-pressed: #303232;
+  --accent: #814D39; --focus: #525454;
+  --nav: #383A39; --on-nav: #FFFFFF; --nav-accent: #E3D4BD;
+}
