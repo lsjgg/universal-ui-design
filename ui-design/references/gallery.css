@@ -1,0 +1,187 @@
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{font:14px/1.6 "Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;color:#22231f;background:#fafaf8}
+button,select{background:none;font:inherit;color:inherit;border:0;padding:0;cursor:pointer}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.frame{max-width:1240px;padding:0 40px 40px;margin:auto}
+.mast,.mast h1,.bar,.tokenbar,.row,.foot,.rail,.ctrl,.entry{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mast{padding:22px 0;border-bottom:1px solid #d9d9d4}
+.mast h1{font-size:23px;gap:11px;letter-spacing:-.035em;font-weight:680}
+.mast small{font:14px/1.4 Consolas,monospace;letter-spacing:0;color:#65665d}
+#language{font-size:13px;text-decoration:underline;text-underline-offset:4px;min-height:35px}
+main{display:grid;grid-template-columns:202px minmax(0,1fr);gap:clamp(25px,4vw,58px);padding-top:29px}
+aside{padding-right:24px;border-right:1px solid #deded9}
+#directionLabel,.tokenbar h3{font-size:14px;font-weight:620}
+#directionLabel{padding:4px 10px 14px;font-size:13px}
+#directions button{display:flex;gap:12px;text-align:left;align-items:center;width:100%;padding:13px 10px;border-radius:4px;min-height:61px;line-height:1.4}
+#directions button:hover{background:#eeeee9}
+#directions button[aria-pressed=true]{background:#262824;color:#fffffb}
+#directions svg{flex-shrink:0;width:28px;height:28px}
+#directions small{display:block;font:12px/1.4 "Segoe UI",sans-serif;opacity:.78;margin-top:2px}
+#compact{display:none}
+#note,#hint,#message,.bar label{font-size:13px;color:#64655d}
+#note{border-top:1px solid #deded9;padding:16px 6px 0;margin-top:18px;line-height:1.8}
+.bar{margin-bottom:20px}
+.bar label{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.bar select,#compact{border:1px solid #a9aaa1;background:#fff;padding:8px 10px;border-radius:4px;color:#2d3029;font-size:14px;max-width:100%}
+#current{font-size:24px;letter-spacing:-.01em}
+.tokenbar{margin:21px 0 11px}
+#chips,#extra{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:13px}
+.chip{text-align:left;font-size:13px;overflow-wrap:anywhere}
+.chip i{display:block;height:46px;background:var(--tone);box-shadow:inset 0 0 0 1px #0002;border-radius:3px;margin-bottom:6px}
+.chip code{display:block;font:12px/1.6 Consolas,monospace;color:#60635a}
+.chip:hover i{outline:1px solid #64655d;outline-offset:2px}
+details{margin-top:16px;border-top:1px solid #deded9;padding-top:10px}
+summary{cursor:pointer;font-size:13px}
+#extra{margin:15px 0}
+#controls{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:16px;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+#controls label{font-size:13px;display:flex;align-items:center;gap:7px}
+#controls input{accent-color:var(--primary);width:17px;height:17px}
+#controls :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+#controls button,.buy{background:var(--primary);color:var(--on-primary);padding:10px 17px;border-radius:4px}
+#controls button:hover,.buy:hover{background:var(--primary-hover)}
+#controls button:active,.buy:active{background:var(--primary-pressed)}
+#controls output{font-size:13px}
+#demo{--serif:Georgia,"Noto Serif SC","Songti SC",SimSun,serif;--mono:Consolas,monospace;--pad:clamp(22px,4vw,46px);min-height:472px;background:var(--surface);color:var(--ink);overflow-wrap:anywhere;box-shadow:0 0 0 1px #24272121;display:flex;flex-direction:column;container-type:inline-size}
+#demo .rail{margin:0 var(--pad);min-height:72px;border-bottom:1px solid currentColor;font-size:13px}
+.rail b{font:800 23px/1.2 var(--serif);letter-spacing:.05em}
+.rail b:before{content:"";display:inline-block;width:21px;height:18px;background:var(--accent);margin-right:9px;clip-path:polygon(0 100%,44% 0,59% 40%,72% 16%,100% 100%)}
+.rail small{font:600 11px/1.4 "Segoe UI",sans-serif;letter-spacing:.16em;margin-left:auto;text-align:right}
+.plate,.graphic{position:relative;overflow:hidden}
+.plate svg,.graphic svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.spread{display:grid;grid-template-columns:42% 1fr;gap:5%;padding:26px var(--pad);flex:1}
+.copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}
+.copy h2{font:800 clamp(31px,6.4cqw,58px)/1.17 var(--serif);letter-spacing:-.04em;text-wrap:balance}
+.kicker{font-size:12px;color:var(--accent);font-weight:650;letter-spacing:.08em}
+.copy p{font:clamp(15px,2.15cqw,17px)/1.95 var(--serif);max-width:22em}
+.by{font-size:13px;color:var(--muted)}
+.foot{margin:0 var(--pad);min-height:64px;border-top:1px solid var(--line);font:italic 16px Georgia,serif}
+.foot button{font:14px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;min-height:44px}
+.foot button:hover{text-decoration:underline;text-underline-offset:5px}
+.foot .ctrl{gap:23px}
+html[lang="en"] .copy h2{font-size:clamp(32px,5.2cqw,54px)}
+html[lang="en"] .copy p{line-height:1.55}
+#demo.editorial{background:var(--canvas)}
+.editorial .plate{min-height:275px}
+#demo.minimal{padding:0 var(--pad) 20px}
+.minimal .head{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:12px}
+.head h2{font-size:22px}
+.head button{min-height:44px;font-size:13px}
+.gridline{display:grid;grid-template-columns:13% 36% 22% 13% 16%;width:100%;align-items:center;border-bottom:1px solid var(--line);padding:0 12px;text-align:left;font-variant-numeric:tabular-nums;min-height:48px}
+.gridline span:nth-child(n+4){text-align:right}
+.labels{font-size:12px;min-height:33px;color:var(--muted)}
+button.gridline:hover{background:var(--canvas)}
+button.gridline[aria-pressed=true]{box-shadow:inset 3px 0 var(--primary);background:var(--selected);font-weight:600}
+.entry{flex:1;justify-content:start;padding-top:17px;gap:24px}
+.entry .plate{width:21%;height:120px;flex:none}
+.entry h2{font-size:22px;margin:4px 0}
+.entry p{max-width:30em}
+#demo.east-asian{background:var(--canvas);padding:var(--pad) var(--pad) 0}
+.eastBody{flex:1;display:grid;grid-template-columns:21% 42% 1fr;align-items:center;gap:5%;padding-bottom:20px}
+.tall{display:flex;gap:21px;justify-content:center;align-items:flex-start;flex-direction:row-reverse}
+.tall h2,.tall small{writing-mode:vertical-rl;letter-spacing:.21em;font-family:var(--serif)}
+.tall h2{font-size:clamp(30px,5.3cqw,50px);line-height:1.1}
+.tall small{border-left:1px solid var(--accent);padding:5px 0 6px 8px;font-size:15px;color:var(--accent)}
+.eastBody .plate{width:100%;aspect-ratio:1;border-radius:50%;filter:saturate(.65)}
+.eastBody .copy p{line-height:2.2;font-size:16px}
+.east-asian .foot{margin:0}
+html[lang=en] .tall{display:grid;gap:11px}
+html[lang=en] .tall :is(h2,small){writing-mode:initial;letter-spacing:0}
+html[lang=en] .tall h2{font-size:clamp(25px,4cqw,37px)}
+#demo.industrial{font-family:var(--mono);background:var(--canvas)}
+.techbar,.techmeta{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.techbar{padding:18px 23px;background:var(--nav);color:var(--on-nav);letter-spacing:.08em;font-size:13px}
+.techbar strong{color:var(--nav-accent)}
+.techbody{display:grid;grid-template-columns:30% 1fr;flex:1}
+.techbody nav{border-right:1px solid var(--control)}
+.techbody nav button{display:grid;width:100%;padding:18px;text-align:left;gap:4px;border-bottom:1px solid var(--line)}
+.techbody nav button[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
+.techbody nav button:hover{box-shadow:inset 4px 0 var(--control)}
+.techbody .detail{display:flex;flex-direction:column;padding:20px;gap:16px}
+.techmeta{font-size:13px}
+.techbody .plate{min-height:166px;flex:1}
+.techbody .plate.guides:after{content:"";position:absolute;inset:10%;border:1px dashed #fff;box-shadow:0 0 0 100vw #1919144d;pointer-events:none}
+.techmeta button{text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.techbody p{font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+.commercial .spread{grid-template-columns:40% 1fr;padding-block:23px}
+.commercial .copy{gap:11px}
+.commercial .copy h2{font:700 clamp(26px,4cqw,34px)/1.25 "Segoe UI","Noto Sans SC",sans-serif}
+.commercial .copy p{font:15px/1.7 "Segoe UI","Noto Sans SC",sans-serif}
+.commercial .display{background:var(--selected);display:grid;place-items:center;min-height:247px}
+.cover{width:min(68%,185px);aspect-ratio:.74;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--surface);box-shadow:inset 4px 0 0 #0001,4px 8px 17px #0002;font:700 18px/1.3 var(--serif)}
+.cover .plate{flex:1}
+.commercial .buy[aria-pressed=true]{background:var(--nav);color:var(--on-nav)}
+#demo .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 var(--pad) 19px;border-top:1px solid var(--control)}
+.tabs button{padding:12px 4px;min-height:44px;font-size:13px}
+.tabs button:hover{text-decoration:underline}
+.tabs button[aria-pressed=true]{background:var(--primary);color:var(--on-primary);font-weight:650}
+#demo.organic{background:var(--canvas)}
+.organic .spread{grid-template-columns:50% 1fr}
+.organic .plate{border-radius:52% 48% 43% 57% / 61% 42% 58% 39%;min-height:265px}
+.organic .copy h2{font-size:clamp(29px,5cqw,44px)}
+.organic .rail{border:0}
+.organic .tabs button[aria-pressed=true]{background:transparent;color:var(--primary);box-shadow:inset 0 3px currentColor}
+#demo.experimental{background:var(--canvas)}
+.experimental .rail{border-bottom:3px solid var(--ink)}
+.experimental .rail b{font:900 27px/1.15 Arial,"Noto Sans SC",sans-serif;letter-spacing:-.07em}
+.experimental .rail b:before{display:none}
+.experimental .spread{grid-template-columns:43% 1fr;padding-block:18px}
+.experimental .number{font:900 clamp(99px,21cqw,151px)/.83 Arial,sans-serif;letter-spacing:-.11em;color:var(--primary);margin-left:-.06em}
+.experimental .copy h2{font:900 clamp(29px,7cqw,60px)/1.08 "Noto Sans SC",Arial,sans-serif;letter-spacing:-.07em}
+html[lang=en] .experimental .copy h2{font-size:clamp(30px,5.3cqw,49px)}
+.graphic{color:var(--primary)}
+#demo.futurist{background:var(--nav);color:var(--on-nav)}
+.futurist .rail b:before{background:var(--nav-accent)}
+.futurist .rail{border-bottom:1px solid color-mix(in srgb,var(--on-nav) 30%,transparent)}
+.futurist .spread{grid-template-columns:48% 1fr}
+.orbit{position:relative;overflow:clip;min-height:290px;display:grid;place-items:center}
+.orbit:before,.orbit:after{position:absolute;content:"";width:92%;aspect-ratio:1;border:1px solid var(--nav-accent);border-radius:50%;opacity:.55;max-width:275px}
+.orbit:before{aspect-ratio:2;width:100%;max-width:330px;transform:rotate(-26deg)}
+.orbit .plate{width:73%;max-width:223px;aspect-ratio:1;border-radius:50%}
+.futurist .copy h2{font:500 clamp(30px,5.3cqw,48px)/1.16 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:0}
+.futurist .by,.futurist .kicker,.futurist .foot{color:var(--nav-accent)}
+.futurist .copy p{font:15px/1.8 "Segoe UI","Microsoft YaHei",sans-serif}
+@media(prefers-reduced-motion:no-preference){
+  .futurist .orbit .plate,.organic .plate{animation:appear .24s ease-out}
+  @keyframes appear{from{opacity:.6;transform:translateY(5px)}}
+}
+@media(max-width:990px){
+  .frame{padding-inline:23px}main{grid-template-columns:165px minmax(0,1fr);gap:24px}
+  aside{padding-right:14px}.bar{flex-wrap:wrap}.bar label{gap:6px}.bar #hint{max-width:21em}
+  #chips,#extra{gap:9px}#demo{--pad:23px}
+}
+@media(max-width:820px){
+  main{display:block;padding-top:17px}aside{padding:0;border:none;display:flex;align-items:center;gap:9px;margin-bottom:17px}
+  #directions,#note{display:none}#compact{display:block;flex:1;min-width:0}
+  #directionLabel{padding:0}
+  .mast{padding:14px 0}.mast h1{font-size:20px}.bar{gap:10px}.bar #hint{max-width:none}
+}
+@media(max-width:620px){
+  .frame{padding-inline:15px}.mast h1{font-size:18px;gap:7px}.mast small{font-size:12px}
+  #demo{--pad:17px;min-height:0}
+  .bar label{width:100%;gap:10px;font-size:14px}.bar select{flex:1;min-width:0}
+  #current{font-size:21px}#compact,.bar select{font-size:16px}
+  .tokenbar{gap:6px}.tokenbar h3,#message{font-size:12px}
+  #chips,#extra{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .chip{font-size:12px}.chip i{height:37px}.chip code{font-size:11px}
+  #demo .rail{min-height:58px;gap:8px}.rail b{font-size:18px}.rail small{font-size:10px}
+  #demo .spread{display:flex;flex-direction:column;gap:18px;padding-block:17px}
+  .copy{gap:11px}.copy h2{font-size:33px}.copy p{max-width:none;font-size:15px}
+  .editorial .plate{order:-1;min-height:208px}.editorial .copy p{line-height:1.65}
+  .foot{gap:6px;min-height:57px;font-size:13px}.foot .ctrl{gap:14px}.foot button{font-size:13px}
+  .gridline{grid-template-columns:15% 41% 25% 19%;padding:7px 4px;font-size:12px}
+  .gridline span:nth-child(4){display:none}.entry{gap:10px;flex-direction:column;align-items:stretch}.entry .plate{width:100%;height:165px}
+  .head h2{font-size:17px}.labels{font-size:11px}.head button{font-size:12px}
+  .eastBody{grid-template-columns:28% 64%;gap:15px 8%;padding-block:15px}
+  .eastBody .copy{grid-column:1/-1}.eastBody .copy p{line-height:1.65}
+  .tall{gap:7px}.tall small{font-size:12px}.tall h2{font-size:25px}
+  html[lang=en] .tall{grid-column:1/-1}html[lang=en] .eastBody .plate{grid-column:1/-1;width:70%;margin:auto}
+  .techbody{display:block}.techbody nav{display:grid;grid-template-columns:1fr 1fr;border:0}
+  .techbody nav button{padding:9px 12px;font-size:13px}.techbar{font-size:12px;padding:16px}.techbody .detail{gap:8px;padding:14px}
+  .techmeta{font-size:12px;gap:9px}.commercial .display{min-height:215px;padding:15px}.commercial .cover{max-width:145px}
+  .organic .plate{min-height:225px}
+  #demo .tabs button{font-size:12px;line-height:1.4}
+  .experimental .copy{display:grid;grid-template-columns:auto 1fr;gap:6px 17px}.experimental .number{font-size:76px;grid-row:span 2}
+  .experimental .copy h2{font-size:29px}.experimental .graphic{height:210px}
+  .orbit{min-height:244px}.orbit:after{max-width:227px}.orbit .plate{max-width:189px}
+}

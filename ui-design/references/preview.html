@@ -3,225 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>界面配色 · 12 套主题</title>
+<meta name="color-scheme" content="light">
+<title>Codex UI Design 2.0</title>
 <link rel="stylesheet" href="palettes.css">
-<style>
-*{box-sizing:border-box}
-body{margin:0;color:#262521;background:#f9f8f5;font:14px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
-button,select{color:inherit;background:none;font:inherit;cursor:pointer;border:0;padding:0}
-button:focus-visible,select:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-h1,h2,h3,p{margin:0}
-.wrap{max-width:1220px;margin:0 auto;padding:0 40px 32px}
-header,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
-header{padding:25px 0 22px;border-bottom:1px solid #d8d6cf}
-h1{font-size:23px;display:flex;align-items:center;gap:12px;letter-spacing:.03em}
-.note,.label{color:#6a6862;font-size:13px}
-.note b{font-weight:600;color:#272622}
-main{display:grid;grid-template-columns:206px minmax(0,1fr);gap:clamp(30px,4vw,64px);padding-top:30px}
-aside{border-right:1px solid #dedcd5;padding-right:24px}
-.label{font-size:12px;letter-spacing:.08em;font-weight:600;padding:0 9px 9px}
-.label:not(:first-child){margin-top:21px;padding-top:20px;border-top:1px solid #dedcd5}
-.theme{display:flex;align-items:center;width:100%;gap:12px;padding:8px 10px;min-height:41px;margin-bottom:1px;border-radius:5px}
-.theme:hover{background:#efeee9}
-.theme[aria-pressed=true]{font-weight:650;background:#e9e7df}
-.theme[aria-pressed=true]::after{content:"";width:5px;height:10px;border:solid var(--primary);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-3px 4px 0 auto}
-.mini{width:36px;height:20px;display:grid;grid-template-columns:2fr 1fr 1fr;overflow:hidden;border-radius:3px;background:var(--nav)}
-.mini::before,.mini::after{content:"";grid-column:2;background:var(--primary)}
-.mini::after{grid-column:3;background:var(--nav-accent)}
-.mobile{display:none}
-h2{font-size:30px;letter-spacing:.025em;line-height:1.32;color:var(--primary)}
-.info{display:flex;gap:16px;align-items:baseline}
-#usage{color:#686661;font-size:14px}
-.steps{display:flex;gap:12px;align-items:center;font-variant-numeric:tabular-nums;font-size:13px}
-.steps button{border:1px solid #ccc9c0;width:33px;height:33px;border-radius:50%;display:grid;place-items:center}
-.steps button:hover{background:#e9e7df}
-.steps svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7}
-.sample{margin:22px 0 25px;background:var(--canvas);color:var(--ink);border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #26252116}
-.brand{background:var(--nav);color:var(--on-nav);padding:17px 4.2%;font-size:13px}
-.brand strong{font-size:16px;display:flex;align-items:center;gap:11px;font-weight:600}
-.brand svg{color:var(--nav-accent)}
-.brand span{color:var(--nav-accent)}
-.work{padding:24px 4.2% 30px}
-h3{font-size:21px;font-weight:650}
-.summary{margin:3px 0 0;color:var(--muted);font-size:13px}
-#filter{background:var(--primary);color:var(--on-primary);padding:9px 16px;border-radius:5px;font-size:14px;font-weight:600}
-#filter:hover{background:var(--primary-hover)}
-#filter:active{background:var(--primary-pressed)}
-#filter:focus-visible{outline-color:var(--focus)}
-.worklist{background:var(--surface);border:1px solid var(--line);margin-top:18px;border-radius:5px;overflow:hidden}
-table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed;font-variant-numeric:tabular-nums}
-th,td{padding:14px 16px;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-size:12px;font-weight:500;padding-block:10px}
-th:first-child{width:37%}
-th:nth-child(2){width:20%}
-th:nth-child(3){width:27%}
-th:last-child,td:last-child{text-align:right}
-tr:last-child td{border:0}
-tbody tr:first-child{background:var(--selected)}
-td:first-child{font-weight:600}
-td:last-child{color:var(--accent);font-size:13px}
-td:nth-child(2){color:var(--muted)}
-.meter{display:flex;align-items:center;gap:8px;font-size:13px}
-.track{background:var(--line);height:5px;flex:1;border-radius:2px;overflow:hidden}
-.track b{height:100%;display:block;background:var(--primary)}
-.meter span{min-width:39px;text-align:right}
-h4{font-size:16px;margin:0}
-#message{font-size:12px;color:#686661}
-#chips{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:14px}
-.chip{text-align:left;font-size:13px}
-.chip i{display:block;height:52px;background:var(--color);box-shadow:inset 0 0 0 1px #25241f18;border-radius:4px;margin-bottom:7px}
-.chip:hover i{outline:1px solid #78756e;outline-offset:2px}
-.chip code{display:block;font:12px/1.8 Consolas,monospace;color:#64615c}
-@media(max-width:1000px){
-.wrap{padding-inline:24px}main{grid-template-columns:176px minmax(0,1fr);gap:26px}aside{padding-right:16px}
-th,td{padding-inline:10px}.info{display:block}#usage{display:block;margin-top:3px}#chips{gap:7px}
-}
-@media(max-width:820px){
-main{display:block;padding-top:18px}aside{display:none}.mobile{display:flex;align-items:center;gap:14px;font-size:13px;margin-bottom:20px}
-select{border:1px solid #807d75;padding:8px 10px;background:white;border-radius:4px;flex:1;font-size:16px}
-header{padding:18px 0}h1{font-size:20px}h2{font-size:25px}.note{font-size:12px}
-}
-@media(max-width:580px){
-.wrap{padding-inline:16px}.note span,.due{display:none}.brand{font-size:12px;padding-block:14px}.brand strong{font-size:14px}
-.info #usage{font-size:13px}.sample{margin:16px 0 21px}.work{padding:18px 12px 16px}h3{font-size:18px}
-.steps{gap:8px;font-size:12px}.steps button{width:32px;height:32px}
-#filter{font-size:13px;padding:9px 11px}.worklist{margin-top:12px}th,td{padding:12px 8px;font-size:13px}
-th:first-child{width:45%}th:nth-child(3){width:32%}th{font-size:12px}td:last-child{font-size:12px}
-.meter{gap:4px;font-size:12px}.meter span{min-width:32px}#chips{grid-template-columns:repeat(4,1fr);gap:12px 10px}.chip i{height:40px}
-}
-@media(max-width:370px){.track{display:none}.meter{justify-content:center}th:nth-child(3){width:22%;text-align:center}.steps span{display:none}th:first-child{width:52%}}
-</style>
+<link rel="stylesheet" href="gallery.css">
+<script defer src="gallery.js"></script>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <h1><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path fill="#9F543A" d="M1 4h9v24H1z"/><path fill="#C59960" d="M12 4h8v24h-8z"/><path fill="#364A3F" d="M22 4h9v24h-9z"/></svg>界面配色</h1>
-  <div class="note"><span>前端设计参考　/　</span><b>12 套主题</b></div>
-</header>
-<main>
-  <aside id="themes" aria-label="配色方案"></aside>
-  <section id="preview" data-ui="sage" aria-label="界面效果">
-    <label class="mobile">切换主题
-    <select id="choice">
-      <optgroup label="参考配色">
-        <option value="sage" data-hint="复盘 · 研究分析">鼠尾草绿</option>
-        <option value="civic" data-hint="政务 · 公共服务">政务亮蓝</option>
-        <option value="vermilion" data-hint="机构 · 纪念专题">庄重朱红</option>
-        <option value="space" data-hint="路演 · 成果展示">深空黑金</option>
-        <option value="coral" data-hint="商业 · 双边协作">青碧珊瑚</option>
-        <option value="ochre" data-hint="文博 · 档案阅读">赭石暖棕</option>
-      </optgroup>
-      <optgroup label="延展配色">
-        <option value="emerald" data-hint="生态 · 可持续发展">生态翠绿</option>
-        <option value="navy" data-hint="金融 · 法律服务">藏青鎏金</option>
-        <option value="indigo" data-hint="技术 · 开发工具">靛紫科技</option>
-        <option value="klein" data-hint="设计 · 创意品牌">克莱因蓝</option>
-        <option value="plum" data-hint="文化 · 生活方式">暮光梅紫</option>
-        <option value="morandi" data-hint="办公 · 高频操作">莫兰迪灰</option>
-      </optgroup>
-    </select></label>
-    <div class="row">
-      <div class="info" aria-live="polite"><h2 id="title"></h2><span id="usage"></span></div>
-      <div class="steps">
-        <button type="button" id="prev" aria-label="上一套"><svg viewBox="0 0 20 20"><path d="M13 4l-6 6 6 6"/></svg></button>
-        <span id="counter"></span>
-        <button type="button" id="next" aria-label="下一套"><svg viewBox="0 0 20 20"><path d="M7 4l6 6-6 6"/></svg></button>
+<div class="frame">
+  <header class="mast">
+    <h1><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 4h8v24H1z" fill="#1d2425"/><path d="M12 4h8v24h-8z" fill="#bc492d"/><path d="M21 5l7-2 4 24-7 2z" fill="#ab874a"/></svg>Codex UI Design <small>2.0</small></h1>
+    <button id="language" type="button">English</button>
+  </header>
+  <main>
+    <aside>
+      <h2 id="directionLabel"></h2>
+      <nav id="directions" aria-labelledby="directionLabel"></nav>
+      <select id="compact" aria-labelledby="directionLabel"></select>
+      <p id="note"></p>
+    </aside>
+    <div class="workspace">
+      <div class="bar">
+        <div><h2 id="current"></h2><p id="hint"></p></div>
+        <label><span id="paletteLabel"></span><select id="palette"></select></label>
+      </div>
+      <div id="sample" data-ui="newsprint">
+        <section id="demo" aria-label="山海志"></section>
+        <div class="tokenbar"><h3 id="tokens"></h3><span id="message" role="status"></span></div>
+        <div id="chips"></div>
+        <details>
+          <summary id="more"></summary>
+          <div id="extra"></div>
+          <div id="controls"></div>
+        </details>
       </div>
     </div>
-    <div class="sample">
-      <div class="brand row"><strong><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3h8v8H2zm0 10h8v8H2zm10-10h10v4H12zm0 7h10v4H12zm0 7h10v4H12z"/></svg>项目工作台</strong><span>12 月　/　示例数据</span></div>
-      <div class="work">
-        <div class="row">
-          <div><h3>本月项目</h3><p class="summary" id="summary" aria-live="polite"></p></div>
-          <button id="filter" type="button" aria-pressed="false">只看进行中</button>
-        </div>
-        <div class="worklist">
-          <table aria-label="项目进度">
-            <thead><tr><th>项目名称</th><th class="due">计划交付</th><th>完成度</th><th>状态</th></tr></thead>
-            <tbody id="projects"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-    <div class="row"><h4>核心色值</h4><span id="message" role="status">点击色块复制色值</span></div>
-    <div id="chips"></div>
-  </section>
-</main>
+  </main>
 </div>
-<script>
-'use strict';
-const el = id => document.getElementById(id);
-const choice = el('choice'), options = Array.from(choice.options), panel = el('preview');
-const roles = [['canvas','页面底色'],['surface','内容底色'],['primary','主色'],['accent','强调色'],['nav','导航底色'],['ink','正文'],['muted','辅助文字']];
-const projects = [['年度报告编制','12 月 28 日',85],['客户服务调研','12 月 26 日',60],['合同档案整理','12 月 30 日',35],['季度数据核验','12 月 18 日',100]];
-let selected = 0, activeOnly = false;
-for (const group of choice.children) {
-  const label = document.createElement('div');
-  label.className = 'label';
-  label.textContent = group.label;
-  el('themes').append(label);
-  for (const item of group.children) {
-    const btn = document.createElement('button');
-    btn.className = 'theme';
-    btn.dataset.ui = item.value;
-    btn.innerHTML = '<span class="mini" aria-hidden="true"></span>';
-    btn.append(item.text);
-    btn.onclick = () => choose(item.index);
-    el('themes').append(btn);
-  }
-}
-async function copy(hex) {
-  const m = el('message');
-  try {
-    await navigator.clipboard.writeText(hex);
-    m.textContent = '已复制 ' + hex;
-  } catch {
-    m.textContent = hex;
-    const range = document.createRange();
-    range.selectNodeContents(m);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-  }
-}
-function choose(index) {
-  selected = (index + options.length) % options.length;
-  const current = options[selected];
-  panel.dataset.ui = current.value;
-  choice.selectedIndex = selected;
-  el('title').textContent = current.text;
-  el('usage').textContent = current.dataset.hint;
-  el('counter').textContent = String(selected + 1).padStart(2,'0') + ' / ' + options.length;
-  document.querySelectorAll('.theme').forEach((btn,i) => btn.setAttribute('aria-pressed', String(i === selected)));
-  const style = getComputedStyle(panel);
-  el('chips').replaceChildren();
-  el('message').textContent = '点击色块复制色值';
-  for (const [role, name] of roles) {
-    const hex = style.getPropertyValue('--' + role).trim();
-    const chip = document.createElement('button');
-    chip.className = 'chip';
-    chip.style.setProperty('--color', hex);
-    chip.setAttribute('aria-label','复制' + name + ' ' + hex);
-    chip.innerHTML = '<i></i>' + name + '<code>' + hex + '</code>';
-    chip.onclick = () => copy(hex);
-    el('chips').append(chip);
-  }
-}
-function showProjects() {
-  const rows = projects.filter(p => !activeOnly || p[2] < 100);
-  el('summary').textContent = '共 ' + rows.length + ' 项　进行中 ' + rows.filter(p => p[2] < 100).length + ' 项';
-  el('filter').textContent = activeOnly ? '显示全部' : '只看进行中';
-  el('filter').setAttribute('aria-pressed',String(activeOnly));
-  el('projects').innerHTML = rows.map(([name,date,pct]) =>
-    '<tr><td>' + name + '</td><td class="due">' + date + '</td><td><div class="meter"><div class="track"><b style="width:' + pct + '%"></b></div><span>' + pct + '%</span></div></td><td>' + (pct === 100 ? '已完成' : '进行中') + '</td></tr>'
-  ).join('');
-}
-el('prev').onclick = () => choose(selected - 1);
-el('next').onclick = () => choose(selected + 1);
-choice.onchange = () => choose(choice.selectedIndex);
-el('filter').onclick = () => { activeOnly = !activeOnly; showProjects(); };
-choose(0);
-showProjects();
-</script>
+<noscript>请在浏览器启用 JavaScript。 Enable JavaScript to use this demo.</noscript>
 </body>
 </html>

@@ -1,9 +1,8 @@
-/* 每套可独立使用。业务页面只取所选主题，变量名可映射到现有设计系统。
-   前六套基于参考配色拓展，其他角色按界面可读性调整。
-   后六套由题名推演。line 仅分隔内容，识别控件边界用 control。
-   accent 搭配浅底，nav-accent 搭配 nav。状态颜色由业务定义。 */
+/* Copy one block into your own theme. 仅复制所选主题。
+   line is decorative. Use control for visible boundaries.
+   accent on light surfaces, nav-accent on nav. See palettes.md. */
 
-/* 01 鼠尾草绿 · 复盘 · 研究分析 */
+/* 01 鼠尾草绿 · Sage */
 [data-ui="sage"] {
   --canvas: #F2F5F1; --surface: #FFFFFD; --selected: #E1ECE5;
   --ink: #1D2D26; --muted: #506259; --line: #D4DFD7; --control: #75877B;
@@ -13,7 +12,7 @@
   --nav: #2E433A; --on-nav: #FFFFFF; --nav-accent: #DADEAB;
 }
 
-/* 02 政务亮蓝 · 政务 · 公共服务 */
+/* 02 政务亮蓝 · Civic blue */
 [data-ui="civic"] {
   --canvas: #F2F5FA; --surface: #FFFFFF; --selected: #E3ECFC;
   --ink: #162641; --muted: #4B607B; --line: #D5DEED; --control: #7386A3;
@@ -23,7 +22,7 @@
   --nav: #2047A2; --on-nav: #FFFFFF; --nav-accent: #CDE4FF;
 }
 
-/* 03 庄重朱红 · 机构 · 纪念专题 */
+/* 03 庄重朱红 · Vermilion */
 [data-ui="vermilion"] {
   --canvas: #F9F4F1; --surface: #FFFEF9; --selected: #F5E6DF;
   --ink: #361F1E; --muted: #715654; --line: #E6D8D2; --control: #967A74;
@@ -33,7 +32,7 @@
   --nav: #721C1B; --on-nav: #FFFFFF; --nav-accent: #F3D395;
 }
 
-/* 04 深空黑金 · 路演 · 成果展示 */
+/* 04 深空黑金 · Space black & gold */
 [data-ui="space"] {
   --canvas: #F4F4F5; --surface: #FFFFFF; --selected: #E7E7EB;
   --ink: #1D1E25; --muted: #595C6B; --line: #DCDDE3; --control: #80818E;
@@ -43,7 +42,7 @@
   --nav: #191C23; --on-nav: #FFFFFF; --nav-accent: #E7C985;
 }
 
-/* 05 青碧珊瑚 · 商业 · 双边协作 */
+/* 05 青碧珊瑚 · Teal & coral */
 [data-ui="coral"] {
   --canvas: #F1F6F6; --surface: #FFFFFF; --selected: #DFEDEF;
   --ink: #172F33; --muted: #4B656A; --line: #D0E0E2; --control: #6F878D;
@@ -53,7 +52,7 @@
   --nav: #234B53; --on-nav: #FFFFFF; --nav-accent: #FFBAA4;
 }
 
-/* 06 赭石暖棕 · 文博 · 档案阅读 */
+/* 06 赭石暖棕 · Warm ochre */
 [data-ui="ochre"] {
   --canvas: #F6F1E8; --surface: #FFFDF7; --selected: #F0E5D3;
   --ink: #36281C; --muted: #705D4B; --line: #E2D6C4; --control: #94806C;
@@ -63,7 +62,7 @@
   --nav: #593C1E; --on-nav: #FFFFFF; --nav-accent: #EBD09D;
 }
 
-/* 07 生态翠绿 · 生态 · 可持续发展 */
+/* 07 生态翠绿 · Emerald */
 [data-ui="emerald"] {
   --canvas: #F1F7F1; --surface: #FDFFFC; --selected: #DEF0E0;
   --ink: #173426; --muted: #48634F; --line: #D0E3D3; --control: #668772;
@@ -73,7 +72,7 @@
   --nav: #123F2D; --on-nav: #FFFFFF; --nav-accent: #D4ED9E;
 }
 
-/* 08 藏青鎏金 · 金融 · 法律服务 */
+/* 08 藏青鎏金 · Navy & gold */
 [data-ui="navy"] {
   --canvas: #F3F4F7; --surface: #FFFFFF; --selected: #E4EAF3;
   --ink: #17263A; --muted: #526077; --line: #D6DDE6; --control: #74839A;
@@ -83,7 +82,7 @@
   --nav: #14253D; --on-nav: #FFFFFF; --nav-accent: #E7C585;
 }
 
-/* 09 靛紫科技 · 技术 · 开发工具 */
+/* 09 靛紫科技 · Indigo */
 [data-ui="indigo"] {
   --canvas: #F5F5FA; --surface: #FFFFFF; --selected: #EAE8FA;
   --ink: #272541; --muted: #5F5B76; --line: #DDDBEB; --control: #817D9F;
@@ -93,7 +92,7 @@
   --nav: #28234D; --on-nav: #FFFFFF; --nav-accent: #CDC4FF;
 }
 
-/* 10 克莱因蓝 · 设计 · 创意品牌 */
+/* 10 克莱因蓝 · Klein blue */
 [data-ui="klein"] {
   --canvas: #F5F6FC; --surface: #FFFFFF; --selected: #E4E9FF;
   --ink: #14182A; --muted: #515975; --line: #D8DDF1; --control: #7782A2;
@@ -103,7 +102,7 @@
   --nav: #001F70; --on-nav: #FFFFFF; --nav-accent: #FFE38D;
 }
 
-/* 11 暮光梅紫 · 文化 · 生活方式 */
+/* 11 暮光梅紫 · Twilight plum */
 [data-ui="plum"] {
   --canvas: #F9F4F7; --surface: #FFFDFE; --selected: #F1E3EE;
   --ink: #362133; --muted: #70566B; --line: #E8D8E4; --control: #93788D;
@@ -113,7 +112,7 @@
   --nav: #41213E; --on-nav: #FFFFFF; --nav-accent: #EFC3CD;
 }
 
-/* 12 莫兰迪灰 · 办公 · 高频操作 */
+/* 12 莫兰迪灰 · Morandi gray */
 [data-ui="morandi"] {
   --canvas: #F3F2F0; --surface: #FFFFFF; --selected: #E8E6E1;
   --ink: #282827; --muted: #605F5B; --line: #DDDAD5; --control: #85827C;
@@ -121,4 +120,104 @@
   --primary-hover: #414443; --primary-pressed: #303232;
   --accent: #814D39; --focus: #525454;
   --nav: #383A39; --on-nav: #FFFFFF; --nav-accent: #E3D4BD;
+}
+
+/* 13 宣纸墨色 · Ink on rice paper */
+[data-ui="ink"] {
+  --canvas: #F4F1E8; --surface: #FCFBF6; --selected: #E8E5D9;
+  --ink: #242622; --muted: #5B6057; --line: #DCD9CC; --control: #7B8074;
+  --primary: #373E37; --on-primary: #FFFFFF;
+  --primary-hover: #292E29; --primary-pressed: #1D201D;
+  --accent: #993D2C; --focus: #373E37;
+  --nav: #262D28; --on-nav: #FFFFFF; --nav-accent: #EAB69F;
+}
+
+/* 14 京都秋暮 · Kyoto dusk */
+[data-ui="kyoto"] {
+  --canvas: #F8F0E5; --surface: #FFFBF3; --selected: #F3E2CD;
+  --ink: #39251F; --muted: #705447; --line: #E4D3BC; --control: #917365;
+  --primary: #9C3D26; --on-primary: #FFFFFF;
+  --primary-hover: #7F301F; --primary-pressed: #66261C;
+  --accent: #654E26; --focus: #9C3D26;
+  --nav: #4E2C24; --on-nav: #FFFFFF; --nav-accent: #F4C189;
+}
+
+/* 15 北欧晨雾 · Nordic mist */
+[data-ui="fog"] {
+  --canvas: #EFF4F7; --surface: #FBFEFF; --selected: #E1EAF1;
+  --ink: #1E3443; --muted: #475F70; --line: #D0DDE5; --control: #708495;
+  --primary: #41627A; --on-primary: #FFFFFF;
+  --primary-hover: #315269; --primary-pressed: #253F50;
+  --accent: #6A546F; --focus: #41627A;
+  --nav: #294454; --on-nav: #FFFFFF; --nav-accent: #CCEAF1;
+}
+
+/* 16 巴黎旧报 · Paris newsprint */
+[data-ui="newsprint"] {
+  --canvas: #F6F0DF; --surface: #FFF9EB; --selected: #EFE3CC;
+  --ink: #241F1B; --muted: #675745; --line: #E2D6C1; --control: #8D7964;
+  --primary: #4D3B2C; --on-primary: #FFFFFF;
+  --primary-hover: #3D2B1B; --primary-pressed: #2B2016;
+  --accent: #963A26; --focus: #4D3B2C;
+  --nav: #2B241D; --on-nav: #FFFFFF; --nav-accent: #EDCC96;
+}
+
+/* 17 月球表面 · Lunar surface */
+[data-ui="lunar"] {
+  --canvas: #F0F1F5; --surface: #FDFDFF; --selected: #E3E5EF;
+  --ink: #1C2029; --muted: #555D6B; --line: #D5D8E4; --control: #747C8B;
+  --primary: #434F68; --on-primary: #FFFFFF;
+  --primary-hover: #344057; --primary-pressed: #252E42;
+  --accent: #60468C; --focus: #434F68;
+  --nav: #202738; --on-nav: #FFFFFF; --nav-accent: #D5DAFA;
+}
+
+/* 18 沙漠日落 · Desert sunset */
+[data-ui="dune"] {
+  --canvas: #FAF1E7; --surface: #FFFCF6; --selected: #F5E2CC;
+  --ink: #36251F; --muted: #6F5442; --line: #E7D4BF; --control: #90745E;
+  --primary: #954A29; --on-primary: #FFFFFF;
+  --primary-hover: #7C3C20; --primary-pressed: #5E2B18;
+  --accent: #6D5220; --focus: #954A29;
+  --nav: #46291D; --on-nav: #FFFFFF; --nav-accent: #F3CB83;
+}
+
+/* 19 午夜图书馆 · Midnight library */
+[data-ui="midnight"] {
+  --canvas: #F2F2F0; --surface: #FEFEFD; --selected: #E5E8E5;
+  --ink: #1D292E; --muted: #495D60; --line: #D8DDDC; --control: #6E817F;
+  --primary: #263F43; --on-primary: #FFFFFF;
+  --primary-hover: #1F3236; --primary-pressed: #17262A;
+  --accent: #745321; --focus: #263F43;
+  --nav: #112328; --on-nav: #FFFFFF; --nav-accent: #E4C488;
+}
+
+/* 20 春日花园 · Spring garden */
+[data-ui="garden"] {
+  --canvas: #F5F6EA; --surface: #FFFFF8; --selected: #E4EBD7;
+  --ink: #243321; --muted: #505F47; --line: #D9DFCC; --control: #738663;
+  --primary: #4D693C; --on-primary: #FFFFFF;
+  --primary-hover: #38512B; --primary-pressed: #2A3C20;
+  --accent: #944560; --focus: #4D693C;
+  --nav: #2D412E; --on-nav: #FFFFFF; --nav-accent: #F3C9D7;
+}
+
+/* 21 东京街头 · Tokyo streets */
+[data-ui="tokyo"] {
+  --canvas: #F1F0ED; --surface: #FEFEFC; --selected: #EBE6E2;
+  --ink: #1F1D1D; --muted: #605B58; --line: #DBD7D1; --control: #837D79;
+  --primary: #AD271C; --on-primary: #FFFFFF;
+  --primary-hover: #922118; --primary-pressed: #741A12;
+  --accent: #423832; --focus: #AD271C;
+  --nav: #222222; --on-nav: #FFFFFF; --nav-accent: #FFB7A5;
+}
+
+/* 22 黑白摄影 · Monochrome */
+[data-ui="mono"] {
+  --canvas: #F2F2F2; --surface: #FFFFFF; --selected: #E7E7E7;
+  --ink: #151515; --muted: #585858; --line: #D6D6D6; --control: #7D7D7D;
+  --primary: #262626; --on-primary: #FFFFFF;
+  --primary-hover: #191919; --primary-pressed: #080808;
+  --accent: #424242; --focus: #262626;
+  --nav: #141414; --on-nav: #FFFFFF; --nav-accent: #E8E8E8;
 }
