@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>界面压力测试 · UI Design 2.5.0</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4f0;color:#222824;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1190px;margin:auto;padding:26px 4%}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,4vw,32px);font-weight:650}h2{font-size:19px}
+small,.sub{font-size:13px;color:#535d58}
+button,select,input{font:inherit;color:inherit;min-height:44px;accent-color:#344f3b}
+button,select{cursor:pointer;background:#fff;border:1px solid #747e76;padding:7px 13px;border-radius:4px;max-width:100%}
+button:disabled{cursor:default;opacity:.65}
+button[aria-pressed=true],.action{background:#284535;color:white}
+button[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid #90330d;outline-offset:3px}
+.row,nav,.pair{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row{justify-content:space-between}
+nav{margin:20px 0 28px;padding-block:14px;border-block:1px solid #c3c8c4}
+nav button{border:0;font-weight:600;background:transparent}
+[hidden]{display:none!important}
+h1:before{content:"";display:inline-block;width:12px;height:22px;background:#a74626;margin-right:12px}
+.bar{margin:16px 0}
+.surface{background:white;padding:20px;border:1px solid #d7dcd7;margin:16px 0;overflow-wrap:anywhere}
+.status{color:#793817;font-weight:600}
+.total,code{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+.track{overflow:auto;max-height:430px;background:white;border-block:1px solid #87938c}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid #dee2df}
+th{position:sticky;top:0;background:#e1e8e2;z-index:1}
+td:nth-child(n+3):nth-child(-n+5),th:nth-child(n+3):nth-child(-n+5){white-space:nowrap;text-align:right}
+td:nth-child(2){min-width:160px;max-width:260px;overflow-wrap:anywhere}
+td:last-child{min-width:80px}
+tr:has(input:checked){background:#e9f3df}
+td input{width:20px;min-height:20px;margin:10px;scroll-margin:72px}
+td label{display:inline-flex;align-items:center;min-height:44px}
+#tableMsg{margin:8px 0}
+#lamp,#fix{max-width:520px;margin:0 auto}
+.fixture{width:96px;height:110px;margin:24px auto;position:relative}
+.fixture:before{content:"";position:absolute;inset:0 0 54px;background:#73746c;clip-path:polygon(26% 0,74% 0,100% 100%,0 100%)}
+.fixture:after{content:"";position:absolute;inset:56px 23px 0;background:#444c43;clip-path:polygon(46% 0,54% 0,54% 91%,100% 91%,100% 100%,0 100%,0 91%,46% 91%)}
+.lampOn{background:var(--paper);box-shadow:0 0 40px var(--paper)}
+input[type=range]{width:100%}
+#lamp .row{margin-top:12px}
+.old,.fixed{padding:14px 0;display:flex;align-items:center;gap:12px}
+.old code{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fixed code{min-width:0;overflow-wrap:anywhere}
+.fixed button{flex:none}
+#fix label{display:block}
+#caseText{width:100%;border:1px solid #747e76;padding:6px}
+#proof{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:650px){
+main{padding:18px 14px}.row{gap:8px}.surface{padding:15px}
+nav{gap:4px;margin:14px 0}nav button{padding:6px 10px;font-size:14px}
+input,select{font-size:16px}
+.track{overflow:visible;max-height:none;background:none}
+thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+table,tbody,tr,td{display:block}
+tr{padding:12px 0;border-bottom:1px solid #b4bcb6}
+td,td:nth-child(2),td:nth-child(n+3):nth-child(-n+5){max-width:none;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:2px 6px;border:0;white-space:normal;text-align:right;overflow-wrap:anywhere}
+td:before{content:attr(data-name);flex:none;color:#505d55}
+td:nth-child(2){font-weight:650}
+#pager{position:sticky;bottom:0;background:#f5f4f0;padding:10px 0}
+td input{scroll-margin-block:100px 160px}
+.total{overflow-wrap:anywhere}
+}
+</style>
+<main>
+<header class="row"><h1>界面压力测试</h1><small>UI Design 2.5.0　/　合成数据 · 不联网</small></header>
+<nav aria-label="切换业务样例">
+ <button data-view="ledger" aria-pressed="true">跨系统对账</button>
+ <button data-view="lamp" aria-pressed="false">移动设备控制</button>
+ <button data-view="fix" aria-pressed="false">局部精修</button>
+</nav>
+<section id="ledger">
+ <div class="row"><h2>差异复核</h2><span class="sub">单位为人民币元，差额按账面减实收计算</span></div>
+ <div class="row bar">
+  <div class="pair">
+   <label>笔数 <select id="size"><option>0</option><option>1</option><option>24</option><option>25</option><option>26</option><option selected>500</option></select></label>
+   <label>状态 <select id="phase"><option value="ready">已加载</option><option value="loading">加载中</option><option value="error">请求失败</option><option value="partial">部分失败</option></select></label>
+   <label class="pair"><input id="exception" type="checkbox">仅差异或缺失</label>
+  </div>
+  <button id="retry" hidden>重试</button>
+ </div>
+ <div id="tableMsg" role="status"></div>
+ <div class="track" role="region" aria-label="对账数据，宽表可横向滚动" tabindex="0">
+  <table aria-label="跨系统对账明细"><thead><tr><th scope="col">选择</th><th scope="col">对方名称与编号</th><th scope="col">账面</th><th scope="col">实收</th><th scope="col">差额</th><th scope="col">核对结果</th></tr></thead><tbody id="body"></tbody></table>
+ </div>
+ <div id="pager" class="row">
+  <div class="pair"><button id="prev">上一页</button><span id="number"></span><button id="next">下一页</button></div>
+  <span id="selected" role="status"></span><button id="clear">清空选择</button>
+ </div>
+</section>
+<section id="lamp" hidden>
+ <div class="row"><h2>阅读灯</h2><span class="sub">本地模拟设备</span></div>
+ <div class="surface" id="device">
+  <div class="row"><b id="powerState" role="status"></b><button id="power" aria-pressed="true">电源</button></div>
+  <div class="fixture" aria-hidden="true"></div>
+  <div class="row"><label for="brightness">亮度</label><output id="light" for="brightness"></output></div>
+  <input id="brightness" type="range" min="1" max="100" value="65">
+  <div class="row"><label for="warmth">色温</label><output id="temp" for="warmth"></output></div>
+  <input id="warmth" type="range" min="2700" max="6500" step="100" value="3500">
+ </div>
+ <label class="pair"><input type="checkbox" id="offline">模拟断连</label>
+ <p id="deviceMsg" role="status"></p>
+</section>
+<section id="fix" hidden>
+ <h2>长编号与复制按钮</h2>
+ <label for="caseText">编辑测试编号</label><input id="caseText" maxlength="256">
+ <div class="surface">
+  <small>调整前 · 模拟窄屏截断</small><div class="old" aria-hidden="true"><code id="before"></code><span>复制</span></div>
+  <small>调整后 · 编号可折行，按钮保留宽度</small><div class="fixed"><code id="after"></code><button id="copy" class="action">复制</button></div>
+  <output id="proof" role="status"></output>
+ </div>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
+ for(const btn of document.querySelectorAll('[data-view]')){
+  btn.setAttribute('aria-pressed',String(btn===b));
+  $(btn.dataset.view).hidden=btn!==b;
+ }
+});
+const data=Array.from({length:500},(_,i)=>{
+ const id='V-'+String(i+1).padStart(4,'0');
+ const name=i===0?'海岸文化与自然历史展览服务中心（跨地区联合展陈及公共教育项目）东部器材临时保管结算专户':
+ i===1?'Branch-'+('EXAMPLE9'.repeat(12)):i%3?'示例分公司':'North · 北区仓库';
+ const billed=i===0?999999999999:i===1?-508005:i===2?0:i*13791;
+ const actual=i===0?0:i%17===3?null:billed+(i%3-1)*100;
+ return {id,name,billed,actual,delta:actual===null?null:billed-actual};
+});
+const money=n=>n===null?'缺失':(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const selected=new Set();
+let page=0;
+function updateCount(){
+ $('selected').textContent='跨页已选 '+selected.size+' 笔';
+ $('clear').disabled=!selected.size;
+}
+function render(){
+ const phase=$('phase').value, count=+$('size').value;
+ const blocked=phase==='loading'||phase==='error';
+ const rows=blocked?[]:data.slice(0,count).filter(r=>!$('exception').checked||r.delta!==0);
+ const pages=Math.ceil(rows.length/25);
+ page=Math.max(0,Math.min(page,pages-1));
+ const total=rows.reduce((s,r)=>s+(r.delta??0),0),missing=rows.filter(r=>r.delta===null).length;
+ const failed=phase==='partial'?rows.filter(r=>Number(r.id.slice(2))%5===1).length:0;
+ $('retry').hidden=phase!=='error'&&!failed;
+ $('retry').textContent=failed?'仅重试失败项':'重试';
+ const msg=$('tableMsg');
+ msg.className=failed||phase==='error'?'status':'';
+ msg.textContent=phase==='loading'?'正在加载对账记录…':phase==='error'?'读取失败。可重试，选择已保留。':
+ !rows.length?'没有符合条件的记录。':(failed?'复核失败 '+failed+' 笔。':'')+rows.length+' 笔，缺失 '+missing+' 笔。已知差额合计 '+money(total)+'（不含缺失）';
+ msg.dataset.total=blocked?'':String(total);
+ const list=$('body');list.replaceChildren();
+ list.setAttribute('aria-busy',String(phase==='loading'));
+ for(const r of rows.slice(page*25,page*25+25)){
+  const tr=list.insertRow(),td=tr.insertCell(),label=document.createElement('label'),box=document.createElement('input');
+  td.dataset.name='选择';box.type='checkbox';box.value=r.id;box.checked=selected.has(r.id);
+  box.setAttribute('aria-label','选择 '+r.id);
+  box.onchange=()=>{box.checked?selected.add(r.id):selected.delete(r.id);updateCount()};
+  label.append(box);td.append(label);
+  const error=failed&&Number(r.id.slice(2))%5===1;
+  const result=error?'复核失败':r.delta===null?'待补录':r.delta===0?'一致':'有差额';
+  [r.name+' '+r.id,money(r.billed),money(r.actual),money(r.delta),result].forEach((value,i)=>{
+   const c=tr.insertCell();c.dataset.name=['名称','账面','实收','差额','结果'][i];c.textContent=value;
+   if(i===4&&result!=='一致')c.className='status';
+  });
+ }
+ $('number').textContent=(pages?page+1:0)+' / '+pages;
+ $('prev').disabled=page===0;$('next').disabled=page+1>=pages;
+ document.querySelector('.track').scrollTop=0;updateCount();
+}
+$('next').onclick=()=>{page++;render();if($('next').disabled)$('prev').focus()};
+$('prev').onclick=()=>{page--;render();if($('prev').disabled)$('next').focus()};
+$('size').onchange=$('exception').onchange=()=>{page=0;selected.clear();render()};
+$('phase').onchange=render;
+$('retry').onclick=()=>{$('phase').value='ready';render();$('phase').focus()};
+$('clear').onclick=()=>{selected.clear();render();$('size').focus()};
+function lamp(){
+ const offline=$('offline').checked,on=$('power').getAttribute('aria-pressed')==='true';
+ $('power').disabled=offline;
+ $('powerState').textContent=offline?'设备离线':on?'灯已开启':'灯已关闭';
+ $('deviceMsg').textContent=offline?'控制已暂停，重新连接后保留上次设置。':'';
+ $('light').textContent=$('brightness').value+'%';$('temp').textContent=$('warmth').value+' K';
+ for(const id of ['brightness','warmth'])$(id).disabled=offline||!on;
+ $('device').style.setProperty('--paper','hsl('+(38+(+$('warmth').value-2700)*0.045)+' 85% '+(99-+$('brightness').value*.12)+'%)');
+ $('device').classList.toggle('lampOn',!offline&&on);
+}
+$('power').onclick=()=>{$('power').setAttribute('aria-pressed',String($('power').getAttribute('aria-pressed')!=='true'));lamp()};
+$('brightness').oninput=$('warmth').oninput=$('offline').onchange=lamp;
+$('caseText').value='DEMO-'+('ACCT2026'.repeat(12));
+$('caseText').oninput=()=>{
+ $('before').textContent=$('after').textContent=$('caseText').value;
+ $('copy').disabled=!$('caseText').value;$('proof').textContent='';
+};
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('caseText').value);$('proof').textContent='已复制完整编号'}
+ catch{ $('caseText').select();$('proof').textContent='请使用系统复制快捷键' }
+};
+$('caseText').oninput();lamp();render();
+</script>
+</html>
