@@ -1,6 +1,6 @@
 # Universal UI Design · 3.5.0
 
-[中文说明](../README.md) · [English guide](../README.en.md) · [Native ZIP](https://github.com/lsjgg/codex-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip)
+[中文说明](../README.md) · [English guide](../README.en.md) · [Native ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip)
 
 ## 选择入口 / Choose one route
 
@@ -11,7 +11,7 @@
 
 ## 离线安装 / Offline install
 
-Use the [full source archive](https://github.com/lsjgg/codex-ui-design/archive/refs/tags/v3.5.0.zip) for these optional local scripts. Run from its extracted root. No package manager, network, Python, Node or service is required to use the skill. Manual folder copying works if script execution is disabled.
+Use the [full source archive](https://github.com/lsjgg/universal-ui-design/archive/refs/tags/v3.5.0.zip) for these optional local scripts. Run from its extracted root. No package manager, network, Python, Node or service is required to use the skill. Manual folder copying works if script execution is disabled.
 
 ```powershell
 # PowerShell · list, preview, install and check one existing project folder
