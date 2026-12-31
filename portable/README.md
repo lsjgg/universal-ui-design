@@ -1,6 +1,22 @@
-# Universal UI Design · 3.5.0
+# Universal UI Design · 3.6.0
 
-[中文说明](../README.md) · [English guide](../README.en.md) · [Native ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip)
+[中文说明](../README.md) · [English guide](../README.en.md) · [Native ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v3.6.0/ui-design-v3.6.0.zip)
+
+[在线画廊 / Live gallery](https://lsjgg.github.io/universal-ui-design/) · [业务案例 / Cases](https://lsjgg.github.io/universal-ui-design/#expenses)
+
+## 一行安装 / One-line install
+
+```sh
+npx skills add lsjgg/universal-ui-design --skill ui-design
+```
+
+在目标项目运行，按提示选择工具和安装范围。仅 npx 入口需要 Node.js。Run in your project and follow the client and scope prompts. [CLI telemetry](https://skills.sh/docs/cli) is enabled by default. Set `DISABLE_TELEMETRY=1` to opt out. If the CLI is unavailable, use the ZIP or a local installer below.
+
+For a direct Codex project copy / 直接复制到 Codex 项目（自动确认，请先备份本地修改）
+
+```sh
+npx skills add lsjgg/universal-ui-design --skill ui-design --agent codex --copy -y
+```
 
 ## 选择入口 / Choose one route
 
@@ -11,7 +27,7 @@
 
 ## 离线安装 / Offline install
 
-Use the [full source archive](https://github.com/lsjgg/universal-ui-design/archive/refs/tags/v3.5.0.zip) for these optional local scripts. Run from its extracted root. No package manager, network, Python, Node or service is required to use the skill. Manual folder copying works if script execution is disabled.
+Use the [full source archive](https://github.com/lsjgg/universal-ui-design/archive/refs/tags/v3.6.0.zip) for these optional local scripts. Run from its extracted root. No package manager, network, Python, Node or service is required to use the skill. Manual folder copying works if script execution is disabled.
 
 ```powershell
 # PowerShell · list, preview, install and check one existing project folder
