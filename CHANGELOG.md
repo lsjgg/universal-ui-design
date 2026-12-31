@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.0
+
+- Infer a scoped project fingerprint from source conventions and optional read-only observations. Persist only on request.
+- Keep one direction in charge of layout and behavior. Borrow a second direction's trait on a specific surface.
+- Translate supplied reference images into original design choices. The offline gallery samples local raster images, checks title contrast and supports portable UI3 recipes.
+- Preserve Auto, Explore, Refine, the full palette, quality checks and zero mandatory runtime dependencies.
+
+新增项目设计指纹、限定范围的风格融合、图片灵感提取与可复用 UI3 配方。离线预览可在本机分析图片并校正强调色，沿用旧版色板和工作流。
+
 ## 2.5.0
 
 - Add proportional UI checks, a read-only browser probe, 14 layout choices and optional design continuity. Scope small fixes to the affected component.
