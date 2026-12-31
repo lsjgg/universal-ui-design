@@ -1,0 +1,24 @@
+/* Optional. Apply data-scheme to a descendant of the chosen data-ui palette.
+   Shared status pairs also work without loading a palette. */
+[data-scheme="light"] {
+  --success: #24543C; --success-bg: #E5F4E8;
+  --warning: #704000; --warning-bg: #FFF1D3;
+  --danger: #922420; --danger-bg: #FFEAE7;
+  --info: #234D7C; --info-bg: #E7F0FE;
+  --disabled: #51545B; --disabled-bg: #E9EAED;
+  --overlay: rgb(14 19 25 / 48%);
+}
+[data-scheme="dark"] {
+  color-scheme: dark;
+  --canvas: #13161B; --surface: #1B2027; --selected: #303846;
+  --ink: #F5F6FA; --muted: #C4CCD6; --line: #454E5C; --control: #8997AD;
+  --primary: var(--nav-accent); --on-primary: var(--nav);
+  --primary-hover: #FFFFFF; --primary-pressed: #DDE5F2;
+  --accent: var(--nav-accent); --focus: #FFE4A6;
+  --success: #A7EDBC; --success-bg: #153628;
+  --warning: #FFDB93; --warning-bg: #49321B;
+  --danger: #FFB7AF; --danger-bg: #4A2227;
+  --info: #B8D9FF; --info-bg: #1D334E;
+  --disabled: #BEC6D0; --disabled-bg: #333A43;
+  --overlay: rgb(0 0 0 / 68%);
+}

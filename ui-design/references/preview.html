@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>Codex UI Design 2.0</title>
+<meta name="color-scheme" content="light dark">
+<title>Codex UI Design 2.5.0</title>
 <link rel="stylesheet" href="palettes.css">
+<link rel="stylesheet" href="surfaces.css">
 <link rel="stylesheet" href="gallery.css">
 <script defer src="gallery.js"></script>
 </head>
 <body>
 <div class="frame">
   <header class="mast">
-    <h1><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 4h8v24H1z" fill="#1d2425"/><path d="M12 4h8v24h-8z" fill="#bc492d"/><path d="M21 5l7-2 4 24-7 2z" fill="#ab874a"/></svg>Codex UI Design <small>2.0</small></h1>
-    <button id="language" type="button">English</button>
+    <h1><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 4h8v24H1z" fill="#1d2425"/><path d="M12 4h8v24h-8z" fill="#bc492d"/><path d="M21 5l7-2 4 24-7 2z" fill="#ab874a"/></svg>Codex UI Design <small>2.5.0</small></h1>
+    <div class="utilities"><button id="theme" type="button" aria-pressed="false">暗色</button><button id="language" type="button">English</button></div>
   </header>
   <main>
     <aside>
@@ -28,14 +29,18 @@
         <label><span id="paletteLabel"></span><select id="palette"></select></label>
       </div>
       <div id="sample" data-ui="newsprint">
+        <div id="stage" data-scheme="light">
         <section id="demo" aria-label="山海志"></section>
-        <div class="tokenbar"><h3 id="tokens"></h3><span id="message" role="status"></span></div>
+        <div id="reading" class="sr" role="status"></div>
+        <div class="tokenbar"><h3 id="tokens"></h3><button type="button" id="copyAll"></button><span id="message" role="status"></span></div>
         <div id="chips"></div>
         <details>
           <summary id="more"></summary>
           <div id="extra"></div>
+          <div id="states"></div>
           <div id="controls"></div>
         </details>
+        </div>
       </div>
     </div>
   </main>

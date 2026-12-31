@@ -98,7 +98,7 @@ const roles=[
  ['primary-pressed','按下','Pressed'],['focus','焦点','Focus'],['on-nav','深底文字','On nav'],['nav-accent','深底强调','Nav accent']
 ];
 const saved=new Set();
-let mode=0,vol=1,reverse=true,guides=false,manual='',sampleOnly=false;
+let mode=0,vol=1,reverse=true,guides=false,manual='',sampleOnly=false,resultsOpen=false,dark=false;
 const display=v=>t(v.name,v.title);
 const title=()=>t('山海志','Field Journal');
 const season=v=>t(v.season+'季号',v.quarter);
@@ -131,6 +131,10 @@ function render(){
  const c=palettes.find(p=>p[0]===auto);
  $('palette').options[0].textContent=t('跟随流派 · '+c[1],'Auto · '+c[2]);
  $('sample').dataset.ui=manual||auto;
+ $('theme').textContent=t('暗色模式','Dark mode');
+ $('theme').setAttribute('aria-pressed',String(dark));
+ $('stage').dataset.scheme=dark?'dark':'light';
+ document.body.classList.toggle('dark',dark);
  $('demo').className=id;
  renderScreen();renderTokens();renderControls();
 }
@@ -178,6 +182,7 @@ function renderScreen(focus){
  }
  demo.setAttribute('aria-label',title()+' · '+a);
  demo.innerHTML=markup;
+ $('reading').textContent=title()+' · '+a+' · '+season(v);
  if(focus)demo.querySelector('[data-action="'+focus+'"]')?.focus({preventScroll:true});
 }
 $('demo').onclick=event=>{
@@ -188,29 +193,55 @@ $('demo').onclick=event=>{
  else if(k==='guides')guides=!guides;
  else if(k==='save'){if(saved.has(vol))saved.delete(vol);else saved.add(vol)}
  else if(/^[0-3]$/.test(k))vol=Number(k);
- renderScreen(k);
+ renderScreen(k);renderResults();
 };
+async function copyText(value,feedback){
+ const m=$('message');
+ try{await navigator.clipboard.writeText(value);m.textContent=feedback}
+ catch{
+  m.textContent=value;
+  const range=document.createRange();range.selectNodeContents(m);
+  const s=window.getSelection();s.removeAllRanges();s.addRange(range);
+ }
+}
 function renderTokens(){
- const style=getComputedStyle($('sample'));
+ const style=getComputedStyle($('stage'));
+ const resolve=key=>style.getPropertyValue('--'+key).trim();
  $('chips').replaceChildren();$('extra').replaceChildren();$('message').textContent=t('点击色块复制色值','Click to copy');
+ $('copyAll').textContent=t('复制全部 CSS','Copy all CSS');
+ $('copyAll').onclick=()=>{
+  const css=':root {\n'+roles.map(([key])=>'  --'+key+': '+resolve(key)+';').join('\n')+'\n}';
+  copyText(css,t('已复制全部 16 个变量','Copied 16 variables'));
+ };
  roles.forEach(([key,zh,eng],i)=>{
-  const b=document.createElement('button'),hex=style.getPropertyValue('--'+key).trim();
+  const b=document.createElement('button'),hex=resolve(key);
   b.type='button';b.className='chip';b.style.setProperty('--tone',hex);
   b.innerHTML='<i></i>'+t(zh,eng)+'<code>'+hex+'</code>';
   b.title='--'+key;
-  b.onclick=async()=>{
-   const m=$('message');
-   try {await navigator.clipboard.writeText(hex);m.textContent=t('已复制 ','Copied ')+hex}
-   catch {m.textContent=hex;const range=document.createRange();range.selectNodeContents(m);const s=window.getSelection();s.removeAllRanges();s.addRange(range)}
-  };
+  b.setAttribute('aria-label',t('复制 ','Copy ')+t(zh,eng)+' --'+key+' '+hex);
+  b.onclick=()=>copyText(hex,t('已复制 ','Copied ')+hex);
   $(i<7?'chips':'extra').append(b);
  });
 }
-function renderControls(){
- $('controls').innerHTML='<label><input type="checkbox" id="filter">'+t('仅看收藏','Saved only')+'</label><button type="button" id="apply">'+t('查看结果','Show results')+'</button><output id="result"></output>';
- $('filter').checked=sampleOnly;
- $('apply').onclick=()=>{sampleOnly=$('filter').checked;const found=volumes.filter((v,i)=>!sampleOnly||saved.has(i));$('result').textContent=found.length?found.map(display).join(' · '):t('尚无收藏，可在现代商业样例中添加。','Save an issue in the Commercial example first.')};
+function renderResults(){
+ if(!resultsOpen)return;
+ const found=volumes.filter((v,i)=>!sampleOnly||saved.has(i));
+ $('result').textContent=found.length?found.map(display).join(' · '):t('尚无收藏，可在现代商业样例中添加。','Save an issue in the Commercial example first.');
 }
+function renderControls(){
+ $('states').replaceChildren();
+ for(const [role,zh,eng] of [['success','✓ 成功','✓ Success'],['warning','! 待复核','! Review'],['danger','× 失败','× Failed'],['info','ⓘ 提示','ⓘ Info'],['disabled','— 不可用','— Unavailable']]){
+  const s=document.createElement('span');
+  s.textContent=t(zh,eng);s.style.color='var(--'+role+')';s.style.background='var(--'+role+'-bg)';
+  $('states').append(s);
+ }
+ $('controls').innerHTML='<label><input type="checkbox" id="filter">'+t('仅看收藏','Saved only')+'</label><button type="button" id="apply">'+t('查看结果','Show results')+'</button><output id="result" for="filter" aria-live="polite"></output>';
+ $('filter').checked=sampleOnly;
+ $('filter').onchange=()=>{sampleOnly=$('filter').checked;renderResults()};
+ $('apply').onclick=()=>{resultsOpen=true;renderResults()};
+ renderResults();
+}
+$('theme').onclick=()=>{dark=!dark;render()};
 $('language').onclick=()=>{document.documentElement.lang=t('en','zh-CN');renderMenu();render()};
 $('palette').onchange=()=>{manual=$('palette').value;render()};
 $('compact').onchange=()=>{mode=+$('compact').value;render()};
