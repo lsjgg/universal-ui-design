@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Codex UI Design 2.5.0</title>
+<title>Codex UI Design 3.0.0</title>
 <link rel="stylesheet" href="palettes.css">
 <link rel="stylesheet" href="surfaces.css">
 <link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="personal.css">
+<script defer src="personal.js"></script>
 <script defer src="gallery.js"></script>
 </head>
 <body>
 <div class="frame">
   <header class="mast">
-    <h1><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 4h8v24H1z" fill="#1d2425"/><path d="M12 4h8v24h-8z" fill="#bc492d"/><path d="M21 5l7-2 4 24-7 2z" fill="#ab874a"/></svg>Codex UI Design <small>2.5.0</small></h1>
-    <div class="utilities"><button id="theme" type="button" aria-pressed="false">暗色</button><button id="language" type="button">English</button></div>
+    <h1><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 4h8v24H1z" fill="#1d2425"/><path d="M12 4h8v24h-8z" fill="#bc492d"/><path d="M21 5l7-2 4 24-7 2z" fill="#ab874a"/></svg>Codex UI Design <small>3.0.0</small></h1>
+    <div class="utilities"><button id="personal" type="button" aria-expanded="false" aria-controls="studio">个性化</button><button id="theme" type="button" aria-pressed="false">暗色</button><button id="language" type="button">English</button></div>
   </header>
   <main>
     <aside>
@@ -24,6 +26,33 @@
       <p id="note"></p>
     </aside>
     <div class="workspace">
+      <section id="studio" aria-label="个性化" hidden>
+        <div class="choices">
+          <label><span id="borrowLabel"></span><select id="borrow"></select></label>
+          <label><span id="densityLabel"></span><select id="density"></select></label>
+          <button id="chooseImage" type="button"></button>
+          <input id="raster" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+        <div id="sampling" hidden>
+          <div id="swatches"></div>
+          <div id="observations"></div>
+        </div>
+        <div class="studioActions">
+          <span id="adjustment"></span>
+          <button id="forgetImage" type="button" hidden></button>
+          <button id="recipe" type="button" aria-expanded="false" aria-controls="transfer"></button>
+          <button id="resetStyle" type="button"></button>
+        </div>
+        <div id="transfer" hidden>
+          <label for="recipeText" id="recipeLabel"></label>
+          <textarea id="recipeText" rows="3" maxlength="512" autocomplete="off" spellcheck="false"></textarea>
+          <div class="recipeActions">
+            <button id="exportRecipe" type="button"></button>
+            <button id="applyRecipe" type="button"></button>
+          </div>
+        </div>
+        <div id="feedback" role="status"></div>
+      </section>
       <div class="bar">
         <div><h2 id="current"></h2><p id="hint"></p></div>
         <label><span id="paletteLabel"></span><select id="palette"></select></label>

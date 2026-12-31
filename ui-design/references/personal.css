@@ -1,0 +1,61 @@
+#personal{font-size:13px;min-height:44px;font-weight:600;display:flex;gap:8px;align-items:center}
+#personal::before{content:"";width:15px;height:15px;border-radius:50%;border:1.5px solid currentColor;box-shadow:inset 6px 0 currentColor}
+#personal[aria-expanded=true]{text-decoration:underline;text-underline-offset:4px}
+#studio{background:#efeee8;border-block:1px solid #c9c9c0;padding:15px 18px;margin:0 0 21px;color:#2c302b;--sheet:#fff;--edge:#74766e;--caption:#565a51;font-size:13px}
+.dark #studio{background:#222831;border-color:#424d5d;color:#f5f6fa;--sheet:#191f26;--edge:#8c9ab0;--caption:#c4ccd6}
+#studio .choices,.recipeActions,.studioActions,#swatches{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+#studio .choices label{display:flex;gap:9px;align-items:center;min-width:0;flex:1 1 170px}
+#studio .choices label:first-child{flex-grow:2;flex-basis:264px}
+#studio .choices span{white-space:nowrap;font-weight:600}
+#studio select,#recipeText,#chooseImage,.recipeActions button{border:1px solid var(--edge);border-radius:4px;padding:7px 10px;background:var(--sheet);color:inherit;font:inherit}
+#studio select{min-width:0;flex:1}
+#chooseImage{font-weight:600}
+#studio select,#studio button{min-height:38px}
+#studio button:hover,.studioActions button{text-decoration:underline;text-underline-offset:3px}
+.studioActions{margin-top:7px;gap:5px 14px}
+#adjustment{margin-right:auto;color:var(--caption)}
+#sampling{margin-top:13px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--caption) 30%,transparent)}
+#swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+#swatches button{display:flex;align-items:center;gap:8px;text-align:left;background:var(--sheet);border-radius:4px;padding:6px 8px;line-height:1.2}
+#swatches button[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
+#swatches button[aria-pressed=true] i::after{content:"✓";font:700 16px/1 sans-serif;color:var(--on-swatch)}
+#swatches i{display:grid;place-items:center;width:27px;height:29px;border-radius:3px;box-shadow:inset 0 0 0 1px #0002;background:var(--swatch)}
+#swatches small{display:block;color:var(--caption);font-size:12px}
+#swatches code,#adjustment{font-variant-numeric:tabular-nums}
+#observations{margin-top:10px}
+#recipeText{display:block;width:100%;margin:7px 0;font:13px/1.55 Consolas,monospace;resize:vertical}
+#feedback:not(:empty){padding-top:7px}
+#demo[data-density=compact]{--pad:clamp(14px,2.4vw,28px)}
+#demo[data-density=airy]{--pad:clamp(23px,5.6vw,66px)}
+#demo[data-density=compact] .spread{padding-block:14px}
+#demo[data-density=compact] .copy{gap:10px}
+#demo[data-density=compact] button.gridline{min-height:44px}
+#demo[data-density=airy] .copy{gap:26px}
+#demo[data-density=airy] .spread{padding-block:34px}
+#demo[data-density=airy] button.gridline{min-height:60px}
+#demo[data-density=airy] .techbody nav button{padding-block:26px}
+#demo[data-density=compact] .techbody nav button{padding-block:11px}
+#demo[data-density=airy] .eastBody{padding-block:25px}
+#demo[data-tone=custom] :is(h2,.number,.techmeta strong){color:var(--accent)}
+#demo.futurist[data-tone=custom] :is(h2,.kicker){color:var(--orbit-ink)}
+#demo[data-borrow=minimal] :is(h2,.techmeta strong){font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-weight:500;letter-spacing:0}
+#demo[data-borrow=editorial] :is(h2,.techmeta strong){font-family:var(--serif);font-weight:800;letter-spacing:.02em;text-wrap:balance}
+#demo[data-borrow=east-asian] :is(h2,.techmeta strong){border-inline-start:3px double currentColor;padding-inline-start:.25em;letter-spacing:.06em}
+#demo[data-borrow=industrial] :is(.by,.folio,.foot,.rail small,.number,.gridline,.kicker,.tall small,.techmeta){font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0;font-style:normal}
+#demo[data-borrow=commercial] button{font-weight:650;text-decoration:underline;text-underline-offset:4px}
+#demo[data-borrow=organic] :is(.plate,.graphic){border-radius:43% 57% 46% 54% / 54% 42% 58% 46%}
+#demo[data-borrow=experimental] :is(h2,.techmeta strong){font-family:Arial,"Noto Sans SC",sans-serif;letter-spacing:-.05em;font-weight:900;transform:skewX(-5deg)}
+#demo[data-borrow=futurist] :is(.plate,.graphic){clip-path:polygon(0 0,91% 0,100% 9%,100% 100%,9% 100%,0 91%);border-radius:0}
+@media(max-width:620px){
+ #studio{padding:13px}
+ #studio .choices label{flex-basis:100%}
+ #studio select,#recipeText{font-size:16px}
+ #studio button,#studio select{min-height:44px}
+ #studio .choices{gap:9px}
+ #adjustment{width:100%}
+ #demo[data-density=airy]{--pad:20px}
+ #demo[data-borrow=east-asian] h2{letter-spacing:.025em}
+ #demo[data-borrow=industrial] .gridline{font-size:12px}
+ #demo[data-borrow=industrial] .foot{letter-spacing:-.03em}
+}
+@media(forced-colors:active){#swatches button[aria-pressed=true]{border:2px solid Highlight}}

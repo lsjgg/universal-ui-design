@@ -136,7 +136,7 @@ function render(){
  $('stage').dataset.scheme=dark?'dark':'light';
  document.body.classList.toggle('dark',dark);
  $('demo').className=id;
- renderScreen();renderTokens();renderControls();
+ updatePersonal();renderScreen();renderTokens();renderControls();
 }
 function renderScreen(focus){
  const v=volumes[vol],demo=$('demo');
