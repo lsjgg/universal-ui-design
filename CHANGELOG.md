@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.5.0 · Universal UI Design
+
+- Keep the ui-design folder, Codex installer and original invocation. Resolve references relative to the skill and adapt to the tools actually available.
+- Add 30 client profiles plus a shared path, optional PowerShell and POSIX shell installers, standalone skill ZIP, rule templates and short Chinese and English prompts.
+- Transfer the selected look to text-only clients with the gallery's Use in chat action. Include the current color variables only on request.
+- Separate the installer, validation and host documentation from the installed skill. No extra runtime dependency.
+
+跨平台通用版。兼容原有调用与目录，新增独立技能压缩包、多客户端安装器、规则模板与聊天提示词。预览页可复制当前设计选择，宿主缺少文件、视觉或浏览器能力时自动调整工作方式。
+
 ## 3.0.0
 
 - Infer a scoped project fingerprint from source conventions and optional read-only observations. Persist only on request.

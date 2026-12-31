@@ -1,10 +1,18 @@
-# Codex UI Design 3.0.0
+# Universal UI Design 3.5.0
 
 简体中文 · [English](README.en.md) · [MIT](LICENSE) · [Changelog](CHANGELOG.md)
 
-让 Codex 延续项目自己的设计语言。从已有界面提取设计指纹，给主风格借用一处特征，也能把参考图里的明暗、比例和节奏转化成原创界面。
+原 Codex UI Design 的跨平台版本。根据任务选择界面结构，从已有产品提取设计指纹，按需融合风格、分析参考图并验证可用性。保留 `ui-design` 技能名、`$ui-design`、原仓库和安装路径。
 
-![山海志人文版式借用东方细线题签，从灯塔插画取色并校正标题对比度](preview.png)
+[下载技能 ZIP](https://github.com/lsjgg/codex-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip) · [30 个客户端入口与安装说明](portable/README.md) · [中文短提示](portable/prompt.zh.md)
+
+## 选择使用方式
+
+- **已有 Codex 用户**。沿用下方安装方法。仅需更新原目录，无需迁移或重复安装。
+- **支持 Agent Skills 的 GUI / CLI**。下载独立技能 ZIP，使用客户端提供的导入功能，或解压后将整个 `ui-design` 放进对应目录。Claude Code 使用 `.claude/skills/`，GitHub Copilot 使用 `.github/skills/`，Gemini CLI 使用 `.gemini/skills/`。共享目录和其他工具见[兼容表](portable/README.md)。
+- **只能用规则或聊天**。使用[规则片段](portable/RULES.md)，或点击离线预览的「带到其他 AI」，复制中英文提示词后补充任务。可附加当前 16 个颜色变量。无需模型能读本机文件。
+
+![跨工具提示词与山海志预览](preview.png)
 
 ## 先看效果
 
@@ -21,17 +29,31 @@
 
 ## 安装与升级
 
-在 Codex 中发送以下请求。
+从[源码 ZIP](https://github.com/lsjgg/codex-ui-design/archive/refs/tags/v3.5.0.zip) 解压的根目录执行以下命令，任选一种。将路径换成已有项目目录。以 Claude Code 为例。
+
+```powershell
+.\portable\install.ps1 -Target claude -Project "D:\your project"
+```
+
+```sh
+sh portable/install.sh claude --project "/path/to/project"
+```
+
+支持预演和安装后比对，不自动覆盖冲突文件。用 `shared` 选择 `.agents/skills/`。安装目录兼容不表示所有版本均已实机验证，云端、视觉、文件和浏览器访问取决于宿主。
+
+在 Codex 中也可以直接发送以下请求。
 
 ```text
 使用 $skill-installer 从 https://github.com/lsjgg/codex-ui-design/tree/main/ui-design 安装 ui-design
 ```
 
-手动安装时，将解压后的整个 `ui-design` 目录放入 `~/.codex/skills/`，或自定义 `CODEX_HOME` 下的 `skills`。确认路径为 `skills/ui-design/SKILL.md`。安装后开一个新对话。若列表未刷新，重启 Codex。
+Codex 手动安装时，将解压后的整个 `ui-design` 目录放入 `~/.codex/skills/`，或自定义 `CODEX_HOME` 下的 `skills`。确认路径为 `skills/ui-design/SKILL.md`。安装后开一个新对话。若列表未刷新，重启 Codex。
 
-**升级**。保留自己的修改，更新整个 `ui-design` 文件夹。仅替换 SKILL.md 会遗漏指南和预览资源。沿用 `$ui-design` 及三种原有模式。
+**升级**。保留自己的修改，更新整个 `ui-design` 文件夹。仅替换 SKILL.md 会遗漏指南和预览资源。Codex 沿用 `$ui-design` 及三种原有模式。
 
 ## 三种用法
+
+以下示例使用 Codex 语法。其他客户端可用各自的技能选择器或直接描述任务。
 
 | 模式 | 适用场景 | 示例 |
 | --- | --- | --- |

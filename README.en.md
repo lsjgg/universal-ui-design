@@ -1,10 +1,18 @@
-# Codex UI Design 3.0.0
+# Universal UI Design 3.5.0
 
 [简体中文](README.md) · English · [MIT](LICENSE) · [Changelog](CHANGELOG.md)
 
-A lightweight Codex skill for extending an existing design language. Capture project conventions, borrow a specific trait from another direction or translate a reference image into original UI decisions.
+The cross-platform edition of Codex UI Design. Choose a layout for the task, inherit project conventions, blend styles and verify the result. The skill ID `ui-design`, Codex invocation `$ui-design`, repository and existing install paths are unchanged.
 
-![Field Journal with a ruled title and a contrast-adjusted accent sampled from the lighthouse illustration](preview.png)
+[Skill ZIP](https://github.com/lsjgg/codex-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip) · [30 client profiles and setup](portable/README.md) · [Plain English prompt](portable/prompt.en.md)
+
+## Pick an entry point
+
+- **Existing Codex users**. Update your existing folder. No migration or duplicate installation is needed.
+- **Agent Skills clients**. Import the dedicated ZIP where supported or extract the whole `ui-design` folder into a recognized skills directory. For example, use `.claude/skills/` for Claude Code, `.github/skills/` for GitHub Copilot or `.gemini/skills/` for Gemini CLI. See the [compatibility table](portable/README.md) for shared and client-specific paths.
+- **Rules or chat**. Merge a [short rule](portable/RULES.md) or select **Use in chat** in the offline gallery. Copy the prompt in either language and add the task. Include all 16 current color roles only when useful. This works without repository access.
+
+![A portable chat prompt and the Field Journal preview](preview.png)
 
 ## Try the offline gallery
 
@@ -21,17 +29,31 @@ Choose **Personalize** in the header. Start with the Field Journal demo and try 
 
 ## Install or upgrade
 
-Ask Codex to install the skill.
+After extracting the [source archive](https://github.com/lsjgg/codex-ui-design/archive/refs/tags/v3.5.0.zip), run one command from its root. This example targets Claude Code. Use an existing project directory.
+
+```powershell
+.\portable\install.ps1 -Target claude -Project "D:\your project"
+```
+
+```sh
+sh portable/install.sh claude --project "/path/to/project"
+```
+
+Dry runs and verification are available. Conflicting files are never overwritten automatically. Use `shared` for `.agents/skills/`. Verified installation paths do not imply every client version has been run. Cloud, file, image and browser access depend on the host.
+
+In Codex you can also ask the built-in installer.
 
 ```text
 Use $skill-installer to install ui-design from https://github.com/lsjgg/codex-ui-design/tree/main/ui-design
 ```
 
-For a manual install, put the extracted `ui-design` folder in `~/.codex/skills/` or the `skills` folder under your custom `CODEX_HOME`. Check that `skills/ui-design/SKILL.md` exists. Start a new conversation and restart Codex if the skill list has not refreshed.
+For a manual Codex install, put the extracted `ui-design` folder in `~/.codex/skills/` or the `skills` folder under your custom `CODEX_HOME`. Check that `skills/ui-design/SKILL.md` exists. Start a new conversation and restart Codex if the skill list has not refreshed.
 
 **Upgrade**. Back up custom changes and update the entire `ui-design` folder, including all reference and preview files. Keep using `$ui-design` and the same three modes.
 
 ## Three ways to work
+
+Examples use Codex syntax. In other clients, select the skill or describe the task in plain language.
 
 | Mode | When to use it | Example |
 | --- | --- | --- |
