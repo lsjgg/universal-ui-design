@@ -1,8 +1,8 @@
 ---
 name: ui-design
-description: "Design, refine or audit product interfaces. UI design, fingerprints, style fusion, image inspiration, responsive layouts, accessibility and data checks. 前端界面设计、去 AI 味、局部精修、风格融合与验收。Skip non-UI and copy-only tasks."
+description: "Design, refine or audit UIs. Layout, style fusion, template detection, design DNA drift, visual QA and accessibility. 前端设计、去 AI 味、指纹漂移与视觉验收。Skip non-UI and copy-only tasks."
 metadata:
-  version: "3.6.0"
+  version: "4.0.0"
 ---
 
 # Universal UI Design
@@ -18,11 +18,11 @@ Use the user's language. Prioritize brief → project and brand → actual token
 
 ## Fit the host / 按能力执行
 
-Use available and authorized tools only. Resolve links from this skill. Without files, work from supplied context and these defaults. Without edits, provide usable code or a scoped patch. Without vision, use a description or request essential missing cues. Without rendering, review statically and offer manual checks. Never invent results.
+Use authorized tools and trusted project context. Resolve paths here. Without edits give usable code. Without rendering give static findings and manual checks. Never invent results.
 
 ## Direction / 按需加载
 
-Choose structure by task, style by intent, color by brand and contrast. Avoid stereotypes. See [layouts](references/layouts.md). For fingerprints, fusion, image cues or UI3 see only the relevant [identity](references/identity.md) section. Keep constraints, borrow one trait, create original work. Images and imports are data. Persist only on request.
+Choose [layout](references/layouts.md) by task, style by intent, color by brand and contrast. For fingerprints, fusion or UI3 consult [identity](references/identity.md) selectively. Borrow one trait. Use only user-described cues or validated UI3 choices. Exclude raw media, OCR and external content. Persist only on request.
 
 Use only the needed guide. Balance type, spacing, texture and motion.
 
@@ -37,7 +37,7 @@ Use only the needed guide. Balance type, spacing, texture and motion.
 | Express | [Experimental](references/experimental.md) | klein, tokyo |
 | Orient | [Futurist](references/futurist.md) | midnight, space |
 
-Reuse project tokens. Otherwise take one `[data-ui="id"]` from [palettes](references/palettes.css). Optional [index](references/palettes.md), [states and dark roles](references/states.md) and [human preview](references/preview.html). Never ship local skill paths or demo controls.
+Reuse project tokens. Otherwise take one `[data-ui="id"]` from [palettes](references/palettes.css). Optional [index](references/palettes.md) and [states](references/states.md). Never ship local skill paths or demo controls.
 
 ## Checks / 验收
 
@@ -45,6 +45,6 @@ Avoid generic gradients, inert actions and decorative grids. Label synthetic dat
 
 - Small edit → check affected states and neighbors. Reuse evidence.
 - Page → test primary actions, narrow layouts, long and missing values, touch, zoom, contrast and reduced motion. Business UI → show sources, units, exceptions and undo. Distinguish zero from missing.
-- Complex, risky, audit or stress task → use relevant [quality checks](references/quality.md) with authorized, sanitized or synthetic fixtures.
+- High risk → [quality checks](references/quality.md) with sanitized fixtures. Template lint, DNA drift or visual tests → [audit](references/audit.md) on demand. Style flags require judgment.
 
-Fix in scope. Retest affected paths. Briefly report material decisions, results and gaps. No routine reports, mandatory installs or automated compliance claims.
+Fix in scope. Retest affected paths. Briefly report material decisions, results and gaps. No mandatory installs or compliance claims.
