@@ -1,41 +1,46 @@
 ---
 name: ui-design
-description: "Design or refine interfaces, pages, components and themes for web, mobile, mini programs and desktop products. Choose typography, layout, palettes, texture and motion by user task. 前端界面设计、页面开发、换肤、美化和去 AI 味。支持自动选型、方案探索与局部精修。Skip pure logic, API, copy-only and non-UI work."
+description: "Design, refine or audit frontend pages and components for web, mobile, mini programs and desktop. Task-driven layout, palettes, responsive UI, accessibility and realistic data checks. 界面设计、去 AI 味、局部精修、视觉验收、响应式、无障碍与数据压力测试。Skip non-UI, copy-only and API-only tasks."
 metadata:
-  version: "2.0.0"
+  version: "2.5.0"
 ---
 
-# UI Design · 2.0
+# UI Design 2.5
 
-Respond in the user's language. Follow the current brief, then the existing product, then these defaults. 用户指定优先，继承产品规范，缺少约束时再选型。Keep scoped fixes local. A palette is a starting point, never a reason to replace branding.
+Use the user's language. Work from the current brief → applicable project rules and brand → actual theme, components and adjacent screens → task needs → skill defaults. Check for relevant DESIGN.md, AGENTS.md and token sources locally. Keep existing design decisions across pages. If a pattern causes an access or business risk, flag it and prefer a compatible repair. 先复用，避免把旧缺陷固化为规范。
 
-## 选择模式 / Choose a mode
+## Scope & mode / 判断范围
 
-- **Auto 自动** (default for new work). Infer the audience and main task, pick one direction and implement directly. 信息足够时直接做，不先发问卷、方案或多份预览。
-- **Explore 探索** (only on request for alternatives). Compare three directions unless the user specifies another count. Keep content and core actions fixed. Vary at least two structural choices, e.g. hierarchy, navigation, typography, interaction. Respect a request for color-only variants. Briefly explain the trade-off and recommend one. 只要方案时保留现有实现，要求直接落地时实现首选方案。
-- **Refine 精修** (default for existing UI changes). Read nearby screens, tokens, components and breakpoints. Identify specific friction and make the smallest effective visual change. Preserve routes, data, permissions, keyboard order, working states and user edits. 若用户明确要求改版，可在授权范围内重选。Do not load a new style for a simple alignment fix.
+- **Auto 自动** for new work. Infer user, primary action, prerequisite information, device, frequency, density and error cost. Choose one solution and implement directly. No design questionnaire when context suffices.
+- **Refine 精修** for local changes. Reproduce the issue, identify the owner and make the smallest effective edit. Preserve unrelated user work, theme, i18n, data, validation, routes, permissions, focus and working interactions. Avoid library swaps, broad rewrites or unrelated formatting. Explain unavoidable shared dependencies. 改一个按钮不读流派和色库。
+- **Explore 探索** only when alternatives are wanted. Keep the goal, content, data and actions fixed. Compare three options unless a count is specified. Change at least two structural choices (navigation, hierarchy, layout, order, interaction) unless comparing color only. Recommend one with a trade-off. Share fixtures in visual comparisons. Implement only the requested option or the recommended one when asked to proceed.
+- For review only, prioritize observed defects with reproduction steps. 不擅自改代码。Respect explicit redesign scope.
 
-## 决策顺序 / Make the design decisions
+## Structure before style / 按需加载
 
-1. Name the primary action and the information needed before it. Note the device, frequency of use, reading distance, real content, brand assets and the user's desired feeling. Choose one emotional goal and one constraint, e.g. “calm under pressure, 60 rows visible”. 不默认“科技”就用蓝紫，“商业”就用青碧。
-2. Pick the closest row by task. Read **only the linked direction you need**, one per candidate for Explore. Treat these as starting points. If the project supplies a complete direction, use it. 任务优先于行业标签。银行内部对账看工业或极简，对客服务看商业，品牌年刊看人文。
+Pick information structure by task, visual expression by intended feeling, color by brand and contrast. Do not map industries to fixed colors. A bank may need an exception queue, a customer journey or an editorial report. For unclear structure or explicitly requested project design memory see [layout choices and continuity](references/layouts.md). Never auto-create a design file.
 
-| 任务与情绪 / Task and feeling | 设计方向 / Read on demand | 起始配色 / Starting IDs |
+If visual direction is needed, read just its guide (one per candidate in Explore). Match type, spacing, material and motion to content. No decoration or animation is a valid choice.
+
+| Task / 主要任务 | Direction | Possible palettes |
 | --- | --- | --- |
-| 高频录入、查找，安静清晰 / fast, quiet tools | [极简主义 · Minimal](references/minimal.md) | morandi, fog, mono |
-| 阅读、出版、叙事，温暖 / long-form reading | [人文主义 · Editorial](references/editorial.md) | newsprint, ochre, plum |
-| 文化、馆藏、工艺，含蓄 / slow observation | [东方美学 · East Asian](references/east-asian.md) | ink, kyoto, vermilion |
-| 排查、监控、比对，准确 / technical inspection | [数字工业 · Industrial](references/industrial.md) | mono, lunar, indigo |
-| 决策、服务、交易，信任 / confident decisions | [现代商业 · Commercial](references/commercial.md) | navy, civic, coral |
-| 自然、旅行、健康，松弛 / organic exploration | [自然主义 · Organic](references/organic.md) | sage, emerald, garden, dune |
-| 作品、展览、活动，惊喜 / expressive launches | [实验艺术 · Experimental](references/experimental.md) | klein, tokyo, vermilion |
-| 空间、设备、沉浸，专注 / focused, spatial UI | [未来主义 · Futurist](references/futurist.md) | midnight, space, lunar |
+| 快速查找、录入 / scan | [Minimal](references/minimal.md) | morandi, fog, mono |
+| 阅读、叙事 / read | [Editorial](references/editorial.md) | newsprint, ochre, plum |
+| 器物、工艺 / observe | [East Asian](references/east-asian.md) | ink, kyoto, vermilion |
+| 监控、对账 / inspect | [Industrial](references/industrial.md) | mono, lunar, indigo |
+| 办理、交易 / decide | [Commercial](references/commercial.md) | navy, civic, coral |
+| 自然探索 / discover | [Organic](references/organic.md) | sage, emerald, garden, dune |
+| 展览、发布 / express | [Experimental](references/experimental.md) | klein, tokyo, vermilion |
+| 空间、设备 / orient | [Futurist](references/futurist.md) | midnight, space, lunar |
 
-3. Turn the goal into six choices. **情绪 / mood** guides tone. **构图 / layout** sets the first action, grid and density. **字体 / type** defines hierarchy, script coverage and numeric alignment. **色彩 / color** sets surfaces and states. **材质 / material** should support the content. **动效 / motion** communicates cause and effect. Flat surfaces and instant updates are valid choices. Keep these decisions internal unless useful to the user.
-4. Only for a new palette, consult [color index](references/palettes.md) when more options are needed, then extract the selected `[data-ui="id"]` block from [palettes.css](references/palettes.css). Apply semantic tokens in the project's own theme or component API. Do not ship the entire catalog, embed local skill paths, or add a switcher unless requested. 需要人工比较时可离线打开 [设计样例](references/preview.html)。Do not copy the demo's fictional data or layout into the product.
+Prefer product tokens. For a fresh palette, extract only the chosen `[data-ui="id"]` block from [palettes.css](references/palettes.css). Use the [index](references/palettes.md) only to compare roles. For status, charts or dark mode read just the relevant section of [color extensions](references/states.md). Never ship local skill paths, the gallery or unsolicited switchers. The [offline gallery](references/preview.html) is for humans, not routine context.
 
-## 实现与检查 / Implement and check
+## Proportional checks / 按风险验收
 
-- Build around real content. Prefer alignment, meaningful whitespace, rules and grouped controls. Reserve cards for independent objects, badges for useful distinctions. Avoid default gradient heroes, stacked panels, repeated icon tiles, empty charts, invented claims or decorative controls. A distinctive detail should help recognition or use. 有意保留符合品牌的蓝绿、渐变或卡片。
-- Use the existing spacing and type scale. When absent, start near 14–16px for Chinese UI text, 1.5 line height, a 4/8px rhythm and tabular numbers for aligned amounts. Use readable fallbacks. Let mobile reprioritize actions instead of shrinking everything. Respect reduced motion, keyboard focus and touch access.
-- Inspect changed views at relevant sizes with long labels and applicable loading, empty, error, disabled and selected states. Check final contrast after overlays, aiming for ≥4.5∶1 for normal text and ≥3∶1 for large type and essential UI boundaries. Never rely on color alone. Fix observed problems in scope. Reuse valid tests. 不为简单改动生成额外报告。If a new direction was chosen, mention why in one sentence and disclose any check that could not run.
+Start with real content. Remove repeated headers, inert actions, invented metrics and unjustified card grids. Keep purposeful brand elements. Preserve reading order, visible keyboard focus, error recovery and meaningful alternatives to color. Use readable type and tabular figures where appropriate.
+
+- Tiny change → check the affected control, state and immediate neighbors. Reuse passing evidence.
+- Page → render when possible. Exercise the primary path, relevant widths and long, empty or failing content. Check keyboard flow, touch targets, zoom, contrast and reduced motion.
+- Complex, high-impact, audit or stress task → use relevant sections of [quality checks](references/quality.md) for responsive, accessibility, data and visual verification. Prefer existing tools and safe local fixtures. No paid or external dependency required.
+
+Fix in-scope issues and repeat affected checks only. State material decisions, observed results and untested gaps briefly. No routine reports or multiple previews. Never claim compliance from a script.
