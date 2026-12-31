@@ -1,5 +1,14 @@
 # Changelog
 
+## 4.0.0 · Template signals, design DNA and visual checks
+
+- [Try the checks](https://lsjgg.github.io/universal-ui-design/audit.html?lang=en) on a billing total or local HTML and CSS. Optional CLI with lines, fixes, JSON and strict mode.
+- Pair scoped components across matched viewports. Lock selected fields, allow layout tolerance and flag incomplete coverage. Reuse existing Playwright tests with [verify.js](ui-design/references/verify.js).
+- Keep raw reference media outside the agent. The offline sampler hands off validated UI3 choices. No OCR, source image or filename in the prompt. This addresses the W011 input path. External audit results are tracked separately.
+- Preserve ui-design, $ui-design, UI3, existing installers, ZIP and chat use. Optional tools add no required runtime. Isolate Windows user-path tests from installed skills.
+
+新增模板感检测、设计 DNA 对照和自动化视觉验收。图片取色留在浏览器，助手只使用已校验的配方或用户描述。保留旧调用和安装方式。
+
 ## 3.6.0 · Live gallery and business cases
 
 - Install from GitHub with `npx skills add lsjgg/universal-ui-design --skill ui-design`. Original Codex, ZIP, shell and chat routes remain available.

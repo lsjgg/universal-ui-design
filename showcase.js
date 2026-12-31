@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 const repo='https://github.com/lsjgg/universal-ui-design';
-const version='v3.6.0';
+const version='v4.0.0';
 const channels=['expenses','versions','refine'];
 let view='gallery';
 function link(url,label){return '<a href="'+url+'">'+label+'</a>'}
@@ -31,7 +31,7 @@ function mark(container,id){
 function labels(){
  const isCase=channels.includes(view);
  const words={
-  tabGallery:['设计画廊','Gallery'],tabBusiness:['业务案例','Cases'],tabInstall:['一行安装','Install'],
+  tabGallery:['设计画廊','Gallery'],tabBusiness:['业务案例','Cases'],labLink:['界面检测','Checks'],tabInstall:['一行安装','Install'],
   share:['分享方案','Share design'],caseLabel:['业务案例','Cases'],
   expLink:['外币报销','Expenses'],versionLink:['版本核验','Releases'],repairLink:['焦点修复','Focus fix'],
   installTitle:['一行安装 UI Design','Install UI Design'],
@@ -55,6 +55,7 @@ function labels(){
  $('installView').hidden=view!=='install';
  for(const id of ['personal','handoff','share'])$(id).hidden=view!=='gallery';
  $('linkPanel').hidden=true;
+ $('labLink').href='./audit.html'+(en()?'?lang=en':'');
  $('tabBusiness').href=isCase?'#'+view:'#expenses';
  mark('siteNav',isCase?'tabBusiness':view==='install'?'tabInstall':'tabGallery');
  mark('caseNav',['expLink','versionLink','repairLink'][channels.indexOf(view)]);
@@ -128,6 +129,7 @@ function expenses(focus){
 }
 // Actual tagged snapshots of the ui-design folder. Counts exclude repository tools.
 const releases=[
+ ['3.6.0','9832018',25,112073,'交互式画廊','Live gallery'],
  ['3.5.0','09c1b96',25,112135,'跨平台安装','Portable installation'],
  ['3.0.0','f21ba2a',24,104933,'个性化设计','Personalization'],
  ['2.5.0','f0e3c81',20,82923,'质量验收','Quality checks'],
@@ -148,7 +150,7 @@ function versions(focus=false){
  field(t('相较前一版','Change from prior'),delta?'+'+((bytes-delta[3])/1024).toFixed(1)+' KiB':'—')+'</dl>'+
  link(repo+'/releases/tag/v'+v,t('核对发布说明 ↗','Read release notes ↗'))+'</div></div>'+
  '<div class="shell"><code id="pinned">Use $skill-installer to install ui-design from '+url+'</code><button id="copyPinned">'+t('复制指令','Copy prompt')+'</button></div><p id="copyStatus" role="status"></p>'+
- closing(t('数据来自 v2.0.0 至 v3.5.0 的 Git 快照，统计 ui-design 子目录的原始字节，未计入仓库工具。','Historical Git snapshots from v2.0.0 to v3.5.0. Counts use raw bytes in ui-design and exclude repository tools.'),link(url,t('查看原始文件 ↗','View source ↗')));
+ closing(t('数据来自 v2.0.0 至 v3.6.0 的 Git 快照，统计 ui-design 子目录的原始字节，未计入仓库工具。','Historical Git snapshots from v2.0.0 to v3.6.0. Counts use raw bytes in ui-design and exclude repository tools.'),link(url,t('查看原始文件 ↗','View source ↗')));
  $('caseContent').querySelectorAll('[data-release]').forEach(b=>b.onclick=()=>{selectedVersion=+b.dataset.release;versions(true)});
  $('versionPick').onchange=()=>{selectedVersion=Number($('versionPick').value);versions();$('versionPick').focus({preventScroll:true})};
  $('copyPinned').onclick=()=>copyValue($('pinned').textContent,$('pinned'),$('copyStatus'));

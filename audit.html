@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>界面检测 · Universal UI Design</title>
+<link rel="icon" href="data:,">
+<script defer src="./ui-design/references/audit.js"></script>
+<script defer src="./ui-design/references/verify.js"></script>
+<script defer src="./lab.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1160px;padding:0 clamp(16px,4vw,54px) 48px;background:#f7f6f1;color:#211e1b;font:16px/1.55 system-ui,sans-serif}
+header,footer,.bar{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:2px solid}
+header a{text-decoration:none;font-weight:740}
+a{color:inherit;text-underline-offset:4px}
+a:hover{text-decoration:underline}
+b,output,textarea{font:14px/1.6 ui-monospace,Consolas,monospace}
+b{color:#9c341a;margin-right:12px;font-weight:bold}
+h1{letter-spacing:-.045em;font:600 clamp(32px,4vw,52px)/1.2 Georgia,serif;margin:38px 0 10px}
+h2{font-size:20px;margin:0}
+p{color:#5d564e;max-width:69ch;margin:6px 0 18px}
+section,footer{border-top:1px solid #aca9a2;margin-top:28px;padding:20px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sample{background:#fff;border-left:4px solid #322d26;padding:16px 18px;margin-bottom:14px}
+.amount{font:600 28px/1.4 Georgia,serif;letter-spacing:-.03em}
+.amount.changed{font:700 22px/1.4 system-ui;color:#953113}
+small{display:block;color:#59544f;font-size:14px}
+button,select{font:inherit;min-height:44px;border:1px solid #746c62;padding:6px 14px;color:inherit;background:transparent;cursor:pointer;border-radius:4px}
+button:hover{background:#e8e4d9}
+:focus-visible{outline:3px solid #943c22;outline-offset:3px}
+#run,#toggle{background:#26211d;color:white}
+#run:hover,#toggle:hover{background:#574a40}
+output{font-weight:bold;background:#fce1d1;color:#782809;padding:4px 10px}
+output[data-status="PASS"]{background:#dce8d6;color:#214121}
+textarea{display:block;width:100%;resize:vertical;min-height:190px;border:1px solid #82796e;padding:12px;background:#fff;color:#302821}
+ol{margin:0;list-style:none;padding:0}
+li{padding:10px 0;border-bottom:1px dotted #b1a798;overflow-wrap:anywhere}
+#findings{min-width:0}
+.actions{margin-top:12px;justify-content:flex-start}
+#fields{font-size:14px}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:4px}.sample{padding:10px 14px}.actions{margin-bottom:14px}h1{margin-top:24px}}
+</style>
+</head>
+<body>
+<header><a id="home" href="./index.html">← Universal UI Design</a><button id="lang" type="button">English</button></header>
+<main>
+<h1 id="title">界面检测室</h1>
+<p id="intro"></p>
+<section>
+<div class="bar"><h2><b>01</b><span id="dna"></span></h2><output id="result" aria-live="polite"></output></div>
+<p id="context"></p>
+<div class="grid">
+  <div class="sample"><small id="before"></small><div class="amount" id="original">¥ 18,420.50</div></div>
+  <div class="sample"><small id="after"></small><div class="amount changed" id="revision">¥ 18,420.50</div></div>
+</div>
+<div class="bar"><button id="toggle" type="button"></button><span id="fields"></span></div>
+</section>
+<section>
+<div class="bar"><h2><b>02</b><label for="source" id="lint"></label></h2><output id="status" aria-live="polite"></output></div>
+<p id="note"></p>
+<div class="grid">
+  <div>
+    <textarea id="source" maxlength="100000" spellcheck="false" autocomplete="off" aria-describedby="note"></textarea>
+    <div class="bar actions"><select id="kind"><option value="html">HTML</option><option value="css">CSS</option></select><button id="run" type="button"></button><button type="button" id="example"></button></div>
+  </div>
+  <div id="findings"><ol id="issues"></ol></div>
+</div>
+</section>
+</main>
+<footer><a id="guide" href="https://github.com/lsjgg/universal-ui-design/blob/main/ui-design/references/audit.md"></a><small>Universal UI Design · v4.0.0</small></footer>
+</body>
+</html>
