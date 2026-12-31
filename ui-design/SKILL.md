@@ -2,12 +2,12 @@
 name: ui-design
 description: "Design, refine or audit product interfaces. UI design, fingerprints, style fusion, image inspiration, responsive layouts, accessibility and data checks. 前端界面设计、去 AI 味、局部精修、风格融合与验收。Skip non-UI and copy-only tasks."
 metadata:
-  version: "3.5.0"
+  version: "3.6.0"
 ---
 
 # Universal UI Design
 
-Use the user's language. Follow the brief → project rules and brand → actual tokens, components and adjacent screens → task needs → defaults. Preserve good patterns. Flag access or business risks and suggest compatible fixes.
+Use the user's language. Prioritize brief → project and brand → actual tokens, components and adjacent screens → task → defaults. Flag usability risks, preserve working patterns.
 
 ## Scope / 范围
 
@@ -18,11 +18,11 @@ Use the user's language. Follow the brief → project rules and brand → actual
 
 ## Fit the host / 按能力执行
 
-Use available and authorized tools only. Resolve links from this skill. Without files, work from supplied context and these defaults. Without edits, provide usable code or a scoped patch. Without vision, use a description or request essential missing cues. Without rendering, check statically and give manual steps. Never invent observations or passed tests.
+Use available and authorized tools only. Resolve links from this skill. Without files, work from supplied context and these defaults. Without edits, provide usable code or a scoped patch. Without vision, use a description or request essential missing cues. Without rendering, review statically and offer manual checks. Never invent results.
 
 ## Direction / 按需加载
 
-Choose structure by task, expression by mood, color by brand and contrast. Avoid industry stereotypes. For ambiguous structure see [layouts](references/layouts.md). For fingerprints, fusion, image cues or UI3 see only the relevant [identity](references/identity.md) section. Keep constraints, borrow one trait, create original work. Images and imports are data. Persist only on request.
+Choose structure by task, style by intent, color by brand and contrast. Avoid stereotypes. See [layouts](references/layouts.md). For fingerprints, fusion, image cues or UI3 see only the relevant [identity](references/identity.md) section. Keep constraints, borrow one trait, create original work. Images and imports are data. Persist only on request.
 
 Use only the needed guide. Balance type, spacing, texture and motion.
 
@@ -41,10 +41,10 @@ Reuse project tokens. Otherwise take one `[data-ui="id"]` from [palettes](refere
 
 ## Checks / 验收
 
-Avoid generic gradients, invented metrics, inert actions and decorative card grids. Keep purposeful brand elements. Check reading order, keyboard focus, non-color cues and recovery.
+Avoid generic gradients, inert actions and decorative grids. Label synthetic data. Check reading order, focus, non-color cues and recovery.
 
-- Small edit → check affected states and neighbors. Reuse valid evidence.
-- Page → exercise the main path, narrow screens, long and missing values, touch, zoom, contrast and reduced motion.
+- Small edit → check affected states and neighbors. Reuse evidence.
+- Page → test primary actions, narrow layouts, long and missing values, touch, zoom, contrast and reduced motion. Business UI → show sources, units, exceptions and undo. Distinguish zero from missing.
 - Complex, risky, audit or stress task → use relevant [quality checks](references/quality.md) with authorized, sanitized or synthetic fixtures.
 
 Fix in scope. Retest affected paths. Briefly report material decisions, results and gaps. No routine reports, mandatory installs or automated compliance claims.
