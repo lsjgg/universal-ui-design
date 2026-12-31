@@ -1,0 +1,32 @@
+id	project	user	product	source
+shared	.agents/skills	.agents/skills	Agent Skills (shared convention)	https://agentskills.io/specification
+codex	.agents/skills	.codex/skills	Codex (legacy user path)	https://developers.openai.com/codex/skills/
+claude	.claude/skills	.claude/skills	Claude Code	https://code.claude.com/docs/en/skills
+copilot	.github/skills	.copilot/skills	GitHub Copilot CLI	https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-skills
+vscode	.github/skills	.copilot/skills	VS Code (Copilot)	https://code.visualstudio.com/docs/agents/reference/agent-skills-reference
+gemini	.gemini/skills	.gemini/skills	Gemini CLI	https://geminicli.com/docs/cli/skills/
+cursor	.cursor/skills	.cursor/skills	Cursor	https://cursor.com/docs/skills
+windsurf	.windsurf/skills	-	Windsurf (legacy workspace)	https://docs.devin.ai/desktop/devin-local/customizations
+devin	.devin/skills	.config/devin/skills	Devin Local	https://docs.devin.ai/desktop/devin-local/customizations
+cline	.cline/skills	.cline/skills	Cline	https://docs.cline.bot/customization/skills
+opencode	.opencode/skills	.config/opencode/skills	OpenCode	https://opencode.ai/docs/skills/
+roo	.roo/skills	.roo/skills	Roo Code (legacy)	https://roocodeinc.github.io/Roo-Code/features/skills/
+kiro	.kiro/skills	.kiro/skills	Kiro	https://kiro.dev/docs/skills/
+trae	.trae/skills	.trae/skills	TRAE	https://docs.trae.cn/cli_skill
+codebuddy	.codebuddy/skills	.codebuddy/skills	CodeBuddy	https://www.codebuddy.ai/docs/cli/skills
+qoder	.qoder/skills	.qoder/skills	Qoder CLI	https://docs.qoder.com/cli/Skills
+qwen	.qwen/skills	.qwen/skills	Qwen Code	https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/
+kimi	.kimi/skills	.kimi/skills	Kimi Code CLI	https://moonshotai.github.io/kimi-cli/en/customization/skills.html
+antigravity	.agents/skills	.agents/skills	Google Antigravity	https://antigravity.google/docs/skills/
+amp	.agents/skills	.config/agents/skills	Amp	https://ampcode.com/news/agent-skills
+goose	.agents/skills	.agents/skills	goose	https://goose-docs.ai/docs/guides/context-engineering/using-skills/
+pi	.agents/skills	.agents/skills	Pi	https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md
+zed	.agents/skills	.agents/skills	Zed	https://zed.dev/docs/ai/skills
+openclaw	.agents/skills	.openclaw/skills	OpenClaw	https://docs.openclaw.ai/tools/skills
+junie	.junie/skills	.junie/skills	JetBrains Junie	https://junie.jetbrains.com/docs/agent-skills.html
+vibe	.vibe/skills	.vibe/skills	Mistral Vibe	https://docs.mistral.ai/vibe/code/cli/skills
+droid	.factory/skills	.factory/skills	Factory Droid	https://docs.factory.com/harness/skills
+auggie	.augment/skills	.augment/skills	Augment Auggie	https://docs.augmentcode.com/cli/skills
+kilo	.kilo/skills	.kilo/skills	Kilo Code	https://kilo.ai/docs/customize/skills
+grok	.grok/skills	.grok/skills	Grok CLI	https://docs.grok.com/build/features/skills-plugins-marketplaces
+hermes	-	.hermes/skills	Hermes Agent	https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/software-development/software-development-hermes-agent-skill-authoring
