@@ -1,6 +1,6 @@
 interface:
-  display_name: "UI Design · 前端设计"
-  short_description: "按任务选择设计流派、配色与交互，支持自动设计、多方案探索和局部精修"
-  default_prompt: "使用 $ui-design 结合现有品牌、受众和核心操作设计界面，检查可读性和交互状态。"
+  display_name: "UI Design · 前端设计与验收"
+  short_description: "按任务选择界面设计，支持局部精修、数据压力测试、响应式和无障碍检查"
+  default_prompt: "使用 $ui-design 结合项目规范设计或精修界面，按改动范围检查主操作、真实长度数据、响应式与无障碍。"
 policy:
   allow_implicit_invocation: true
