@@ -1,6 +1,6 @@
 # Universal UI Design
 
-[简体中文](README.md) · English · [v3.6.0](https://github.com/lsjgg/universal-ui-design/releases/tag/v3.6.0) · [MIT](LICENSE)
+[简体中文](README.md) · English · [v3.6.0](https://github.com/lsjgg/universal-ui-design/releases/tag/v3.6.0) · [skills.sh](https://skills.sh/lsjgg/universal-ui-design/ui-design) · [MIT](LICENSE)
 
 **Cover the logo. Would people still recognize your product?**
 
