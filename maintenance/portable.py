@@ -36,8 +36,8 @@ def check():
     verify_tree(SKILL)
     need((SKILL/'LICENSE').read_bytes() == (ROOT/'LICENSE').read_bytes(), 'License mismatch')
     text = (SKILL/'SKILL.md').read_text(encoding='utf-8')
-    need(text.startswith('---\nname: ui-design\n') and 'version: "3.5.0"' in text, 'Skill metadata')
-    need('Universal UI Design 3.5.0' in (SKILL/'references/preview.html').read_text(encoding='utf-8'), 'Gallery version')
+    need(text.startswith('---\nname: ui-design\n') and 'version: "3.6.0"' in text, 'Skill metadata')
+    need('Universal UI Design 3.6.0' in (SKILL/'references/preview.html').read_text(encoding='utf-8'), 'Gallery version')
     need(len(TARGETS) == len({t['id'] for t in TARGETS}), 'Duplicate target')
     for t in TARGETS:
         need(re.fullmatch('[a-z0-9-]+', t['id']) and t['source'].startswith('https://'), str(t))
