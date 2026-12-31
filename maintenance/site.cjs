@@ -83,7 +83,7 @@ for(const [,link] of site.matchAll(/(?:src|href)="(\.\/[^"]+)"/g))assert(fs.stat
    }
   }
  }
- await click('labLink');await shown('toggle');
+ await click('labLink');await page.waitForLoadState('load');await shown('toggle');
  assert.equal(await text('title'),'Interface checks');
  assert.equal(await text('result'),'FAIL');await click('toggle');assert.equal(await text('result'),'PASS');
  assert.equal(await text('status'),'WARN');
