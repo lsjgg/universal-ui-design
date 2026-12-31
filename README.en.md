@@ -1,8 +1,8 @@
-# Codex UI Design 2.0
+# Codex UI Design 2.5.0
 
-[简体中文](README.md) · English · [MIT](LICENSE)
+[简体中文](README.md) · English · [MIT](LICENSE) · [Changelog](CHANGELOG.md)
 
-A Codex skill that starts with the task people need to complete. Eight design directions guide layout, type, color, material, motion and mood. Pick from 22 palettes or keep your existing brand and components.
+A lightweight Codex skill that designs by task, respects existing systems and checks interfaces against realistic content and interactions. Includes 8 directions, 22 palettes and 16 semantic variables per palette.
 
 ![Field Journal in the Editorial layout with the Paris newsprint palette](preview.png)
 
@@ -13,7 +13,7 @@ A Codex skill that starts with the task people need to complete. Eight design di
 - Switch to English at the top. The eight examples use the same fictional quarterly journal. Read a story, sort the archive, inspect cover guides or save an issue.
 - Auto pairs a palette with each direction. Pick a specific palette to hold colors constant while comparing composition, type and interaction. Select Auto to restore pairing.
 - Click swatches to copy color values. Expand the controls below them to see all 16 variables. Saved issues last only for the current preview.
-- Version 2.0 keeps the original 12 palettes and adds Ink on rice paper, Kyoto dusk, Nordic mist, Paris newsprint, Lunar surface, Desert sunset, Midnight library, Spring garden, Tokyo streets and Monochrome.
+- Try dark mode, state samples and Copy all CSS. The filter keeps its selection when the language or direction changes.
 
 ## Install or upgrade
 
@@ -25,7 +25,7 @@ Use $skill-installer to install ui-design from https://github.com/lsjgg/codex-ui
 
 For a manual install, put the extracted `ui-design` folder in `~/.codex/skills/` or the `skills` folder under your custom `CODEX_HOME`. Check that `skills/ui-design/SKILL.md` exists. Start a new conversation and restart Codex if the skill list has not refreshed.
 
-**Upgrading from 1.x** — Back up customizations, review differences, then update the entire skill folder. Replacing only SKILL.md leaves out the guides and gallery assets. Existing palette IDs and values are unchanged. Replace any fixed list of 12 palettes in AGENTS.md with the optional snippet below.
+**Upgrade**. Back up local customizations, compare changes and replace the entire `ui-design` folder. Updating SKILL.md alone leaves out the guides. The palette IDs, values and modes from 2.0 remain compatible.
 
 ## Three ways to work
 
@@ -48,7 +48,23 @@ For a manual install, put the extracted `ui-design` folder in `~/.codex/skills/`
 | [Experimental](ui-design/references/experimental.md) | Break one grid rule while keeping navigation clear |
 | [Futurist](ui-design/references/futurist.md) | Keep controls stable around a central object |
 
-The [skill entry](ui-design/SKILL.md) loads guidance on demand. Use the [palette index](ui-design/references/palettes.md) and [CSS variables](ui-design/references/palettes.css) separately if useful. Map only the selected palette into the product. These are light surfaces with optional dark navigation. A full dark mode needs separate design and contrast checks.
+The [skill](ui-design/SKILL.md) loads just the relevant guides. Combine [14 layouts and design continuity](ui-design/references/layouts.md) with a direction and a [palette](ui-design/references/palettes.md). Map the selected [CSS variables](ui-design/references/palettes.css) into the existing theme. Add [status, chart and dark-mode roles](ui-design/references/states.md) only where needed.
+
+## Quality checks and realistic data
+
+Try `$ui-design Audit only. Check reconciliation at 320px with long IDs, negative values, partial failures and keyboard navigation. Report gaps.`
+
+Keep small edits local. For larger changes choose relevant [quality checks](ui-design/references/quality.md) for focus, reflow, data boundaries and recovery. Run the read-only [inspect.js](ui-design/references/inspect.js) expression inside existing local browser tests for diagnostic hints. It returns no page text, performs no clicks and submits no forms.
+
+Open [business examples](maintenance/cases.html) from the extracted repository. This Chinese-language lab includes 500 synthetic records, negative and missing amounts, cross-page selection, partial failure, a mobile reading lamp and a narrow ID fix. All interactions are local simulations.
+
+![Reconciliation stress example](maintenance/cases.png)
+
+### Verification and FAQ
+
+- **Do I need extra tools?** No. A local refinement can use just the entry and relevant project code. Load other material only as needed. Maintain DESIGN.md only when requested and prefer existing sources.
+- **How do I check the repo?** Run `python maintenance/check.py` from the root with Python 3.9+ and its standard library. It checks palettes, variables, index, links and 1,286 contrast pairs. With Node.js, Playwright and Chromium available, optionally run `node maintenance/browser.cjs`. Set `BROWSER_CHANNEL` to an installed browser if needed. See [12 evaluation scenarios](maintenance/scenarios.md).
+- **Does automation prove accessibility?** No. Verify compositing, zoom, touch and screen readers manually. Data stress tests cover UI behavior, not backend throughput. The maintenance directory stays outside the installed skill.
 
 ## Optional AGENTS.md rule
 
@@ -60,7 +76,7 @@ Merge this into your project or personal AGENTS.md, retaining other instructions
 - Use ui-design for new or revised interfaces, layouts, components and palettes. Skip logic-only, API-only and copy-only changes.
 - Default to Auto for new work, Explore for alternatives and Refine for local edits. Honor explicit requests and existing branding.
 - Choose by audience and task. Load only the relevant direction guides. Consider mood, layout, type, color, material and motion.
-- Avoid unmotivated teal gradients, nested panels and decoration. Check readability, target widths, focus and key states.
+- Check responsive layouts, long content, failure states, focus and contrast in proportion to risk. Reuse evidence and name untested areas. Do not auto-create design files.
 ```
 
 [MIT License](LICENSE)
