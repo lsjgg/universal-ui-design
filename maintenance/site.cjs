@@ -10,7 +10,7 @@ const file=name=>fs.readFileSync(path.join(repo,name),'utf8').replaceAll('\r',''
 const offline=file('ui-design/references/preview.html'),site=file('index.html');
 const body=s=>s.split('<aside>')[1].split('</main>')[0];
 assert.equal(body(site),body(offline),'Gallery markup drift');
-assert(site.includes('Universal UI Design <small>3.6.0</small>'));
+assert(site.includes('Universal UI Design <small>4.0.0</small>'));
 for(const [,link] of site.matchAll(/(?:src|href)="(\.\/[^"]+)"/g))assert(fs.statSync(path.join(repo,link)).isFile(),link);
 (async()=>{
  const b=await chromium.launch({channel:process.env.BROWSER_CHANNEL||undefined,headless:true});
@@ -55,7 +55,7 @@ for(const [,link] of site.matchAll(/(?:src|href)="(\.\/[^"]+)"/g))assert(fs.stat
  await click('review');await click('resetClaims');
  assert.equal(await page.locator('[data-claim]').count(),5);
  await click('versionLink');await shown('copyPinned');
- for(const [i,tag] of ['v3.5.0','v3.0.0','v2.5.0','v2.0.0'].entries()){
+ for(const [i,tag] of ['v3.6.0','v3.5.0','v3.0.0','v2.5.0','v2.0.0'].entries()){
   await page.click('[data-release="'+i+'"]');await click('copyPinned');
   assert.equal(await page.evaluate(()=>window.copied),'Use $skill-installer to install ui-design from https://github.com/lsjgg/universal-ui-design/tree/'+tag+'/ui-design');
  }
@@ -78,12 +78,25 @@ for(const [,link] of site.matchAll(/(?:src|href)="(\.\/[^"]+)"/g))assert(fs.stat
      await el('claimPick').selectOption('2');assert.equal((await details()).at(-1),'EUR 0.12');
     }
     if(w===320&&hash==='versions'){
-     await el('versionPick').selectOption('1');assert.match(await text('pinned'),/v3\.0\.0/);
+     await el('versionPick').selectOption('2');assert.match(await text('pinned'),/v3\.0\.0/);
     }
    }
   }
  }
+ await click('labLink');await shown('toggle');
+ assert.equal(await text('title'),'Interface checks');
+ assert.equal(await text('result'),'FAIL');await click('toggle');assert.equal(await text('result'),'PASS');
+ assert.equal(await text('status'),'WARN');
+ await el('source').fill('<img src="trap" onerror="throw 1"><p>safe</p>');await click('run');
+ assert.equal(await text('status'),'PASS');assert.equal(await page.locator('img').count(),0);
+ await el('kind').selectOption('css');await click('example');assert.match(await text('issues'),/L3.+gradients/);
+ for(let language=0;language<2;language++){
+  for(const width of [320,390,680,850,1280]){
+   await page.setViewportSize({width,height:820});await fit('audit '+width);
+  }
+  await click('lang');
+ }
  assert.deepEqual(errors,[]);
- console.log(live?'Public site':'Local site','OK: 5 routes, 2 languages, 7 widths, sharing, conversion, filters, undo, pinned versions, keyboard and copy fallback.');
+ console.log(live?'Public site':'Local site','OK: checks lab, 5 routes, 2 languages, 7 widths, sharing, conversion, filters, undo, pinned versions, keyboard and copy fallback.');
  }finally{await b.close()}
 })().catch(e=>{console.error(e.stack);process.exitCode=1});

@@ -36,8 +36,8 @@ def check():
     verify_tree(SKILL)
     need((SKILL/'LICENSE').read_bytes() == (ROOT/'LICENSE').read_bytes(), 'License mismatch')
     text = (SKILL/'SKILL.md').read_text(encoding='utf-8')
-    need(text.startswith('---\nname: ui-design\n') and 'version: "3.6.0"' in text, 'Skill metadata')
-    need('Universal UI Design 3.6.0' in (SKILL/'references/preview.html').read_text(encoding='utf-8'), 'Gallery version')
+    need(text.startswith('---\nname: ui-design\n') and 'version: "4.0.0"' in text, 'Skill metadata')
+    need('Universal UI Design 4.0.0' in (SKILL/'references/preview.html').read_text(encoding='utf-8'), 'Gallery version')
     need(len(TARGETS) == len({t['id'] for t in TARGETS}), 'Duplicate target')
     for t in TARGETS:
         need(re.fullmatch('[a-z0-9-]+', t['id']) and t['source'].startswith('https://'), str(t))
@@ -68,7 +68,9 @@ def archive(out):
 
 
 def run(shell, ident, project, action='', fail=False, user=False):
-    env = dict(os.environ, HOME=str(project), CODEX_HOME=str(project))
+    home = project if user else project.parent / 'runner'
+    home.mkdir(exist_ok=True)
+    env = dict(os.environ, HOME=str(home), USERPROFILE=str(home), CODEX_HOME=str(home))
     if shell == 'sh':
         cmd = [env.get('UI_DESIGN_SH', 'sh'), 'portable/install.sh', ident]
         cmd += ['--user'] if user else ['--project', str(project)]
@@ -92,12 +94,16 @@ def exercise(shell):
             test.mkdir()
             # Never write into a real home directory.
             user_path = t['user']
-            preview = run(shell,t['id'],test,'dry-run',user=True,fail=user_path=='-')
+            # Windows PowerShell can create startup cache files in USERPROFILE/AppData.
+            profile = base / ('user profile '+t['id'])
+            profile.mkdir()
+            preview = run(shell,t['id'],profile,'dry-run',user=True,fail=user_path=='-')
             if user_path != '-':
                 if t['id']=='codex':
                     user_path='skills'
-                need('/'+user_path+'/ui-design' in preview, 'User route: '+t['id']+' '+preview)
-            need(not list(test.iterdir()),'User preview made changes')
+                need('/'+profile.name+'/'+user_path+'/ui-design' in preview, 'User route: '+t['id']+' '+preview)
+            cache = {'AppData'} if os.name == 'nt' and shell == 'ps' else set()
+            need({p.name for p in profile.iterdir()} <= cache, 'User preview made changes')
             if t['project']=='-':
                 run(shell,t['id'],test,'dry-run',fail=True)
                 continue
