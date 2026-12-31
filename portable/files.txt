@@ -1,3 +1,5 @@
+references/audit.js
+references/audit.md
 agents/openai.yaml
 references/commercial.md
 references/east-asian.md
@@ -21,5 +23,6 @@ references/preview.html
 references/quality.md
 references/states.md
 references/surfaces.css
+references/verify.js
 LICENSE
 SKILL.md

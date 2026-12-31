@@ -1,6 +1,6 @@
-# Universal UI Design · 3.6.0
+# Universal UI Design · 4.0.0
 
-[中文说明](../README.md) · [English guide](../README.en.md) · [Native ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v3.6.0/ui-design-v3.6.0.zip)
+[中文说明](../README.md) · [English guide](../README.en.md) · [Native ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v4.0.0/ui-design-v4.0.0.zip)
 
 [在线画廊 / Live gallery](https://lsjgg.github.io/universal-ui-design/) · [业务案例 / Cases](https://lsjgg.github.io/universal-ui-design/#expenses)
 
@@ -27,7 +27,7 @@ npx skills add lsjgg/universal-ui-design --skill ui-design --agent codex --copy 
 
 ## 离线安装 / Offline install
 
-Use the [full source archive](https://github.com/lsjgg/universal-ui-design/archive/refs/tags/v3.6.0.zip) for these optional local scripts. Run from its extracted root. No package manager, network, Python, Node or service is required to use the skill. Manual folder copying works if script execution is disabled.
+Use the [full source archive](https://github.com/lsjgg/universal-ui-design/archive/refs/tags/v4.0.0.zip) for these optional local scripts. Run from its extracted root. No package manager, network, Python, Node or service is required to use the skill. Manual folder copying works if script execution is disabled.
 
 ```powershell
 # PowerShell · list, preview, install and check one existing project folder
@@ -105,9 +105,9 @@ Only copy or merge one appropriate file. These concise adapters guide behavior w
 | [Continue](https://docs.continue.dev/customize/deep-dives/rules) | Use [continue.md](continue.md) as `.continue/rules/ui-design.md`. |
 | [Aider](https://aider.chat/docs/usage/conventions.html) | From your project use `aider --read /path/to/portable/prompt.en.md` or the Chinese file. |
 
-无文件权限时仅使用已提供的内容。无图像能力时给出文字描述或借用本地预览提取的颜色。无编辑权限时要求返回代码或补丁。无浏览器时区分静态检查与待执行的测试。聊天版不自动读取项目、外部指南或本地图片。
+无文件权限时仅使用已提供的内容。设计灵感仅提供自己的描述或本地预览导出的 UI3 选项。无编辑权限时要求返回代码或补丁。无浏览器时区分静态检查与待执行的测试。聊天版不自动读取项目、外部指南或本地图片。
 
-Without files, supply relevant project details. Without vision, provide written cues or sampled colors. Without editing tools, ask for code or a scoped patch. Without a renderer, request static review plus manual checks. No chat handoff automatically reads a repository, private files or additional references.
+Without files, supply relevant project details. Use your own description or validated UI3 choices for inspiration. Without editing tools, ask for code or a scoped patch. Without a renderer, request static review plus manual checks. No chat handoff automatically reads a repository, private files or additional references.
 
 ## 维护 / Maintenance
 
