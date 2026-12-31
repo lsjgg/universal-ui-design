@@ -2,9 +2,9 @@
 
 简体中文 · [English](README.en.md) · [MIT](LICENSE) · [Changelog](CHANGELOG.md)
 
-原 Codex UI Design 的跨平台版本。根据任务选择界面结构，从已有产品提取设计指纹，按需融合风格、分析参考图并验证可用性。保留 `ui-design` 技能名、`$ui-design`、原仓库和安装路径。
+原 Codex UI Design 的跨平台版本。根据任务选择界面结构，从已有产品提取设计指纹，按需融合风格、分析参考图并验证可用性。仓库已更名为 `universal-ui-design`，技能名 `ui-design`、调用方式 `$ui-design` 和本地安装目录保持不变。
 
-[下载技能 ZIP](https://github.com/lsjgg/codex-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip) · [30 个客户端入口与安装说明](portable/README.md) · [中文短提示](portable/prompt.zh.md)
+[下载技能 ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip) · [30 个客户端入口与安装说明](portable/README.md) · [中文短提示](portable/prompt.zh.md)
 
 ## 选择使用方式
 
@@ -16,7 +16,7 @@
 
 ## 先看效果
 
-[下载源码 ZIP](https://github.com/lsjgg/codex-ui-design/archive/refs/heads/main.zip)，解压后用浏览器打开 `ui-design/references/preview.html`。保留同目录的 CSS 和 JS 文件。无需安装依赖或启动服务。
+[下载源码 ZIP](https://github.com/lsjgg/universal-ui-design/archive/refs/heads/main.zip)，解压后用浏览器打开 `ui-design/references/preview.html`。保留同目录的 CSS 和 JS 文件。无需安装依赖或启动服务。
 
 点击右上角 **个性化**。在《山海志》样例中选择主风格，借用另一种风格的标题、轮廓或交互提示，并调节疏密。试试“人文主义 + 东方美学的细线题签”。主风格和辅风格不同，有 56 种有序搭配。保留原有 8 种流派、22 套色板及 16 个颜色角色。
 
@@ -29,7 +29,7 @@
 
 ## 安装与升级
 
-从[源码 ZIP](https://github.com/lsjgg/codex-ui-design/archive/refs/tags/v3.5.0.zip) 解压的根目录执行以下命令，任选一种。将路径换成已有项目目录。以 Claude Code 为例。
+从[源码 ZIP](https://github.com/lsjgg/universal-ui-design/archive/refs/tags/v3.5.0.zip) 解压的根目录执行以下命令，任选一种。将路径换成已有项目目录。以 Claude Code 为例。
 
 ```powershell
 .\portable\install.ps1 -Target claude -Project "D:\your project"
@@ -44,7 +44,7 @@ sh portable/install.sh claude --project "/path/to/project"
 在 Codex 中也可以直接发送以下请求。
 
 ```text
-使用 $skill-installer 从 https://github.com/lsjgg/codex-ui-design/tree/main/ui-design 安装 ui-design
+使用 $skill-installer 从 https://github.com/lsjgg/universal-ui-design/tree/main/ui-design 安装 ui-design
 ```
 
 Codex 手动安装时，将解压后的整个 `ui-design` 目录放入 `~/.codex/skills/`，或自定义 `CODEX_HOME` 下的 `skills`。确认路径为 `skills/ui-design/SKILL.md`。安装后开一个新对话。若列表未刷新，重启 Codex。

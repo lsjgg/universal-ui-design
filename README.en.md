@@ -2,9 +2,9 @@
 
 [简体中文](README.md) · English · [MIT](LICENSE) · [Changelog](CHANGELOG.md)
 
-The cross-platform edition of Codex UI Design. Choose a layout for the task, inherit project conventions, blend styles and verify the result. The skill ID `ui-design`, Codex invocation `$ui-design`, repository and existing install paths are unchanged.
+The cross-platform edition of Codex UI Design. Choose a layout for the task, inherit project conventions, blend styles and verify the result. The repository is now `universal-ui-design`. The skill ID `ui-design`, Codex invocation `$ui-design` and local install paths are unchanged.
 
-[Skill ZIP](https://github.com/lsjgg/codex-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip) · [30 client profiles and setup](portable/README.md) · [Plain English prompt](portable/prompt.en.md)
+[Skill ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip) · [30 client profiles and setup](portable/README.md) · [Plain English prompt](portable/prompt.en.md)
 
 ## Pick an entry point
 
@@ -16,7 +16,7 @@ The cross-platform edition of Codex UI Design. Choose a layout for the task, inh
 
 ## Try the offline gallery
 
-[Download the source ZIP](https://github.com/lsjgg/codex-ui-design/archive/refs/heads/main.zip), extract it and open `ui-design/references/preview.html` in a browser. Keep the CSS and JS files beside it. No dependencies or server required.
+[Download the source ZIP](https://github.com/lsjgg/universal-ui-design/archive/refs/heads/main.zip), extract it and open `ui-design/references/preview.html` in a browser. Keep the CSS and JS files beside it. No dependencies or server required.
 
 Choose **Personalize** in the header. Start with the Field Journal demo and try Editorial with East Asian ruled titles. Borrow one trait and adjust the spacing without changing the main workflow. There are 56 ordered pairs across 8 directions. The original 22 palettes and 16 color roles remain available.
 
@@ -29,7 +29,7 @@ Choose **Personalize** in the header. Start with the Field Journal demo and try 
 
 ## Install or upgrade
 
-After extracting the [source archive](https://github.com/lsjgg/codex-ui-design/archive/refs/tags/v3.5.0.zip), run one command from its root. This example targets Claude Code. Use an existing project directory.
+After extracting the [source archive](https://github.com/lsjgg/universal-ui-design/archive/refs/tags/v3.5.0.zip), run one command from its root. This example targets Claude Code. Use an existing project directory.
 
 ```powershell
 .\portable\install.ps1 -Target claude -Project "D:\your project"
@@ -44,7 +44,7 @@ Dry runs and verification are available. Conflicting files are never overwritten
 In Codex you can also ask the built-in installer.
 
 ```text
-Use $skill-installer to install ui-design from https://github.com/lsjgg/codex-ui-design/tree/main/ui-design
+Use $skill-installer to install ui-design from https://github.com/lsjgg/universal-ui-design/tree/main/ui-design
 ```
 
 For a manual Codex install, put the extracted `ui-design` folder in `~/.codex/skills/` or the `skills` folder under your custom `CODEX_HOME`. Check that `skills/ui-design/SKILL.md` exists. Start a new conversation and restart Codex if the skill list has not refreshed.
