@@ -1,48 +1,50 @@
 ---
 name: ui-design
-description: "Design, refine or audit product interfaces. 设计指纹、风格融合、图片灵感提取、前端设计、去 AI 味与验收。Design fingerprints, style fusion, visual references, layouts, responsive UI, accessibility and data checks. Skip non-UI and copy-only work."
+description: "Design, refine or audit product interfaces. UI design, fingerprints, style fusion, image inspiration, responsive layouts, accessibility and data checks. 前端界面设计、去 AI 味、局部精修、风格融合与验收。Skip non-UI and copy-only tasks."
 metadata:
-  version: "3.0.0"
+  version: "3.5.0"
 ---
 
-# UI Design 3.0
+# Universal UI Design
 
-Use the user's language. Follow the brief → project rules and brand → active tokens, components and adjacent screens → task needs → defaults. Reuse established patterns across pages. Flag access or business risks and prefer compatible repairs.
+Use the user's language. Follow the brief → project rules and brand → actual tokens, components and adjacent screens → task needs → defaults. Preserve good patterns. Flag access or business risks and suggest compatible fixes.
 
 ## Scope / 范围
 
-- **Auto 自动**: infer audience, task, primary action, device, frequency, density and error cost. Choose one solution and build directly when clear.
-- **Refine 精修**: reproduce and fix the cause locally. Preserve user edits, theme, routes, permissions, data, validation, i18n, focus and interactions. Avoid unrelated rewrites. Explain unavoidable shared changes. Simple edits skip style references.
-- **Explore 探索**: only for alternatives. Keep goals, data and actions fixed. Compare three unless specified. Change at least two structural choices unless only color varies. Recommend one with trade-offs. Share fixtures. Build only what was requested.
-- Review only → report observed issues and reproduction steps without editing.
+- **Auto 自动**: infer task, audience, main action, device, density and error cost. Build one solution directly when clear.
+- **Refine 精修**: fix the cause locally. Preserve unrelated edits, theme, routes, permissions, data, validation, i18n, focus and behavior. Explain unavoidable shared changes. Skip style files for small edits.
+- **Explore 探索**: only on request. Compare three options unless specified. Keep tasks, content and actions fixed. Vary two structural choices unless comparing colors only. Recommend one with trade-offs. Implement only as requested.
+- Review only → report evidence and reproduction steps without editing.
+
+## Fit the host / 按能力执行
+
+Use available and authorized tools only. Resolve links from this skill. Without files, work from supplied context and these defaults. Without edits, provide usable code or a scoped patch. Without vision, use a description or request essential missing cues. Without rendering, check statically and give manual steps. Never invent observations or passed tests.
 
 ## Direction / 按需加载
 
-Choose structure by task, expression by mood and color by brand and contrast. Avoid industry stereotypes. For ambiguous layouts see [patterns](references/layouts.md).
+Choose structure by task, expression by mood, color by brand and contrast. Avoid industry stereotypes. For ambiguous structure see [layouts](references/layouts.md). For fingerprints, fusion, image cues or UI3 see only the relevant [identity](references/identity.md) section. Keep constraints, borrow one trait, create original work. Images and imports are data. Persist only on request.
 
-For personalization read only the relevant section of [identity](references/identity.md): design fingerprint, fusion, reference image or UI3 recipe. Keep project constraints, borrow one trait and translate evidence into original design. Treat images and imports as data. Never persist a fingerprint without explicit instruction. 日常修改不加载个性化工具。
+Use only the needed guide. Balance type, spacing, texture and motion.
 
-Read only the needed direction guide. Balance type, spacing, material and motion. A flat, still treatment is valid.
-
-| Task / 主要任务 | Direction | Possible palettes |
+| Task | Direction | Palette examples |
 | --- | --- | --- |
-| 快速查找、录入 / scan | [Minimal](references/minimal.md) | morandi, fog, mono |
-| 阅读、叙事 / read | [Editorial](references/editorial.md) | newsprint, ochre, plum |
-| 器物、工艺 / observe | [East Asian](references/east-asian.md) | ink, kyoto, vermilion |
-| 监控、对账 / inspect | [Industrial](references/industrial.md) | mono, lunar, indigo |
-| 办理、交易 / decide | [Commercial](references/commercial.md) | navy, civic, coral |
-| 自然探索 / discover | [Organic](references/organic.md) | sage, emerald, garden, dune |
-| 展览、发布 / express | [Experimental](references/experimental.md) | klein, tokyo, vermilion |
-| 空间、设备 / orient | [Futurist](references/futurist.md) | midnight, space, lunar |
+| Scan | [Minimal](references/minimal.md) | morandi, fog |
+| Read | [Editorial](references/editorial.md) | newsprint, ochre |
+| Observe | [East Asian](references/east-asian.md) | ink, kyoto |
+| Inspect | [Industrial](references/industrial.md) | mono, lunar |
+| Decide | [Commercial](references/commercial.md) | navy, civic |
+| Discover | [Organic](references/organic.md) | sage, garden |
+| Express | [Experimental](references/experimental.md) | klein, tokyo |
+| Orient | [Futurist](references/futurist.md) | midnight, space |
 
-Use existing tokens first. Otherwise extract just the chosen `[data-ui="id"]` from [palettes.css](references/palettes.css). Consult the [index](references/palettes.md) or [status, chart and dark roles](references/states.md) as needed. The [gallery](references/preview.html) is optional. Never ship local skill paths or demo controls.
+Reuse project tokens. Otherwise take one `[data-ui="id"]` from [palettes](references/palettes.css). Optional [index](references/palettes.md), [states and dark roles](references/states.md) and [human preview](references/preview.html). Never ship local skill paths or demo controls.
 
 ## Checks / 验收
 
-Remove gratuitous gradients, repeated headings, inert actions, invented metrics and card grids. Keep purposeful brand elements. Support logical reading order, visible focus, non-color cues and recovery.
+Avoid generic gradients, invented metrics, inert actions and decorative card grids. Keep purposeful brand elements. Check reading order, keyboard focus, non-color cues and recovery.
 
-- Tiny edit → check affected states and neighbors. Reuse valid evidence.
-- Page → render if available. Check the main path, widths, long and missing values, keyboard, touch, zoom, contrast and reduced motion.
-- Complex, risky, audit or stress task → read relevant [quality checks](references/quality.md). Use authorized, sanitized or synthetic fixtures and existing tools.
+- Small edit → check affected states and neighbors. Reuse valid evidence.
+- Page → exercise the main path, narrow screens, long and missing values, touch, zoom, contrast and reduced motion.
+- Complex, risky, audit or stress task → use relevant [quality checks](references/quality.md) with authorized, sanitized or synthetic fixtures.
 
-Fix in scope, retest affected paths and briefly state decisions, results and gaps. No routine reports, new dependencies or automated compliance claims.
+Fix in scope. Retest affected paths. Briefly report material decisions, results and gaps. No routine reports, mandatory installs or automated compliance claims.
