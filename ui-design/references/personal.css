@@ -59,3 +59,17 @@
  #demo[data-borrow=industrial] .foot{letter-spacing:-.03em}
 }
 @media(forced-colors:active){#swatches button[aria-pressed=true]{border:2px solid Highlight}}
+#handoff{font-size:13px;min-height:44px;font-weight:600}
+#handoff[aria-expanded=true]{text-decoration:underline;text-underline-offset:4px}
+#handoffPanel{padding:18px;background:#f1f0e9;border-block:1px solid #c9c9bf;margin:0 0 20px}
+#handoffPanel .row{gap:10px;flex-wrap:wrap}
+#handoffPanel h2{font-size:16px}
+#handoffPanel label{display:flex;align-items:center;gap:5px;font-size:13px;min-height:40px}
+#handoffPanel p,#handoffStatus{font-size:13px}
+#handoffText{display:block;width:100%;max-width:100%;margin:12px 0;resize:vertical;font:14px/1.65 "Segoe UI",sans-serif;border:1px solid #787b71;background:#fff;color:#232722;border-radius:4px;padding:10px}
+#copyHandoff{padding:8px 16px;min-height:44px;background:#243126;color:white;border-radius:4px}
+.dark #handoffPanel{background:#222831;border-color:#424d5d}
+.dark #handoffText{background:#171b22;color:#f5f6fa;border-color:#8c9ab0}
+.dark #copyHandoff{background:#f0eddd;color:#252922}
+@media(max-width:620px){#handoffText{font-size:16px}#handoffPanel{padding:12px}.mast .utilities{justify-content:flex-start;margin-inline:0;gap:12px}}
+@media(max-width:360px){.mast h1{font-size:16px}}

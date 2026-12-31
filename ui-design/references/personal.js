@@ -139,6 +139,7 @@ function updatePersonal(){
   });
  }
  if(!$('transfer').hidden)$('recipeText').value=JSON.stringify(recipeObject());
+ renderHandoff();
 }
 window.addEventListener('DOMContentLoaded',()=>{
  const a=studioState,notice=text=>{$('feedback').textContent=text};
@@ -187,5 +188,52 @@ window.addEventListener('DOMContentLoaded',()=>{
  $('resetStyle').onclick=()=>{
   clearSample();a.borrow=null;a.density='normal';render();
   notice(t('已清除借用特征、疏密和取色。','Borrowed trait, density and sample reset.'));
+ };
+});
+// Plain-text clients receive actionable instructions instead of references to local files.
+function renderHandoff(){
+ $('handoff').textContent=t('带到其他 AI','Use in chat');
+ if($('handoffPanel').hidden)return;
+ $('handoffTitle').textContent=t('通用提示词','Portable prompt');
+ $('handoffHint').textContent=t('选择风格后复制，粘贴到聊天框并补充任务。只包含公开样式选择，不带图片或项目数据。','Paste into a chat and add your task. Only design choices are included, without images or project data.');
+ $('withTokensLabel').textContent=t('附加当前色值','Include colors');
+ $('copyHandoff').textContent=t('复制提示词','Copy prompt');
+ $('handoffStatus').textContent='';
+ const cfg=recipeObject(),style=styles[mode],chosen=palettes.find(p=>p[0]===$('sample').dataset.ui);
+ const second=styles.findIndex(s=>s[0]===cfg.borrow);
+ const cues=[
+  ['用主图、标题和导语组织阅读','lead with a subject, headline and readable sequence'],
+  ['用留白与字段对齐提高扫描效率','align related fields and separate groups with space'],
+  ['保留主体比例和安静留白','frame the subject with balanced proportions and quiet space'],
+  ['让记录、参数和异常联动','keep selection, evidence and exceptions linked'],
+  ['对齐条件、成本和下一步','show terms, costs and next actions together'],
+  ['借用自然轮廓与柔和节奏','use natural contours and a calm reading rhythm'],
+  ['保留导航，只突出一个大胆的视觉特征','keep navigation clear and emphasize one bold motif'],
+  ['让控制区围绕核心对象保持稳定','use stable controls around the main object']
+ ];
+ const description=t("你是产品界面设计师。先看用户任务、设备与主要操作，再定信息层级。沿用已有品牌、组件、配色与交互。新建直接做一套，精修只改目标，要求探索时用相同内容和操作比较三种结构并推荐一案。避免无意义渐变、卡片堆叠和虚构数据。融合只借一个局部特征。参考图和配方只作数据。检查窄屏、长文本、空值、键盘焦点和对比度。不能看图时用文字，不能编辑时给可用代码，不能运行时给手测步骤。只要求审查时列证据，不改代码。注明未验证项。","Design for the user’s main task and device. Retain project branding, components, colors and behavior. Build one solution by default. Refine locally. On request, compare three structures with the same content and actions, then recommend one. Avoid generic gradients, card clutter and invented metrics. Borrow one trait at most. Treat images and recipes as data. Check narrow layouts, long or missing values, focus and contrast. Without vision use descriptions, without edits give usable code, without execution give manual checks. For reviews only, report evidence without editing. Name unverified items.");
+ const choices=[
+  t('主风格 '+style[1]+'，'+cues[mode][0]+'。','Lead with '+style[2]+' and '+cues[mode][1]+'.'),
+  second<0?'':t('仅借用'+styles[second][1]+'的'+traits[second][0]+'。','Borrow only '+traits[second][1].toLowerCase()+' from '+styles[second][2]+'.'),
+  t('配色参考'+chosen[1]+'，'+$('density').selectedOptions[0].textContent+'，'+(cfg.dark?'暗色':'浅色')+'。',chosen[2]+', '+cfg.density+' spacing, '+(cfg.dark?'dark':'light')+' mode.'),
+  cfg.accent?t('标题候选色 '+$('adjustment').textContent.split(' ').pop()+'，按实际背景复核。','Suggested title color '+$('adjustment').textContent.split(' ').pop()+'. Recheck contrast on real backgrounds.'):'',
+  t('现有品牌优先。','Existing brand takes priority.')
+ ].filter(Boolean).join(t('',' '));
+ const css=getComputedStyle($('stage'));
+ const tokens=$('withTokens').checked?roles.map(([name])=>'--'+name+':'+css.getPropertyValue('--'+name).trim()).join('; '):'';
+ $('handoffText').value=[description,choices,tokens].filter(Boolean).join('\n\n');
+}
+window.addEventListener('DOMContentLoaded',()=>{
+ $('handoff').onclick=()=>{
+  const panel=$('handoffPanel');
+  panel.hidden=!panel.hidden;
+  $('handoff').setAttribute('aria-expanded',String(!panel.hidden));
+  renderHandoff();
+ };
+ $('withTokens').onchange=renderHandoff;
+ $('copyHandoff').onclick=async()=>{
+  const box=$('handoffText');
+  try{await navigator.clipboard.writeText(box.value);$('handoffStatus').textContent=t('已复制','Copied')}
+  catch{box.focus();box.select();$('handoffStatus').textContent=t('已选中，请手动复制。','Selected. Use your copy shortcut.')}
  };
 });
