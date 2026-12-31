@@ -1,12 +1,18 @@
 # Universal UI Design
 
-[简体中文](README.md) · English · [v3.5.0](https://github.com/lsjgg/universal-ui-design/releases/tag/v3.5.0) · [MIT](LICENSE)
+[简体中文](README.md) · English · [v3.6.0](https://github.com/lsjgg/universal-ui-design/releases/tag/v3.6.0) · [MIT](LICENSE)
 
 **Cover the logo. Would people still recognize your product?**
 
 Universal UI Design helps AI coding agents break out of generic layouts. It starts with what people came to do, then decides what belongs on the first screen, where the eye should go and which action should be within reach. On an existing product, it carries your brand, components and interaction patterns into the next screen.
 
-[Download the skill](https://github.com/lsjgg/universal-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip) · [Find your client](portable/README.md) · [Copy the English prompt](portable/prompt.en.md)
+[Live gallery](https://lsjgg.github.io/universal-ui-design/#gallery?lang=en) · [Business cases](https://lsjgg.github.io/universal-ui-design/#expenses?lang=en) · [Download the skill](https://github.com/lsjgg/universal-ui-design/releases/download/v3.6.0/ui-design-v3.6.0.zip) · [Find your client](portable/README.md) · [Copy the English prompt](portable/prompt.en.md)
+
+```sh
+npx skills add lsjgg/universal-ui-design --skill ui-design
+```
+
+Run this in the target project. Select a client and installation scope when prompted. Node.js and npx are needed only for this route. The [Skills CLI](https://skills.sh/docs/cli) collects anonymous installation telemetry by default. Set `DISABLE_TELEMETRY=1` to opt out. The ZIP and manual routes remain available.
 
 ## One issue, three interfaces
 
@@ -18,7 +24,19 @@ These are working views of *Island Letters*, the same issue of the fictional *Fi
 - **Proof** — An editor selects an issue, turns on cover guides and checks the crop against the publication details.
 - **Browse** — A visitor recognizes each issue by its bold number and graphic motif, then switches topics from the bottom of the screen.
 
-**Try it with the colors locked.** Extract the [skill ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip), open `ui-design/references/preview.html` and choose English. Pick a palette manually, then switch between **Editorial**, **Industrial** and **Experimental**. Holding the colors constant makes the changes in hierarchy and navigation easy to see. The gallery runs offline.
+**Try it with the colors locked.** Extract the [skill ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v3.6.0/ui-design-v3.6.0.zip), open `ui-design/references/preview.html` and choose English. Pick a palette manually, then switch between **Editorial**, **Industrial** and **Experimental**. Holding the colors constant makes the changes in hierarchy and navigation easy to see. The gallery runs offline.
+
+## Try a workflow with traceable data
+
+| Case | Try it | Source |
+| --- | --- | --- |
+| [Travel expenses](https://lsjgg.github.io/universal-ui-design/#expenses?lang=en) | Filter mismatches, find a refund with the wrong sign, mark it reviewed and undo. Try the mobile selector. | [ECB reference rates for 31 December 2025](https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2025/12/20251231.pdf) and five synthetic claims. For demonstration only. |
+| [Historical releases](https://lsjgg.github.io/universal-ui-design/#versions?lang=en) | Compare skill sizes and copy the install prompt for a specific tag. | [Actual releases from v2.0.0 through v3.5.0](https://github.com/lsjgg/universal-ui-design/releases). Sizes are uncompressed Git file bytes. |
+| [A missing focus ring](https://lsjgg.github.io/universal-ui-design/#refine?lang=en) | Compare the old and new outlines. Use Tab and Space to toggle a saved state. | A reconstruction using the colors from [the actual v2.5.0 fix](https://github.com/lsjgg/universal-ui-design/commit/6228c26a2b465e5b7af0bbcbaa52593f88aa98d5). |
+
+![The expense review workspace with a queue, conversion and signed difference](expenses.png)
+
+**Share design** encodes the UI3 choices and language in the URL fragment, including the selected accent. It omits the source image, filename, case inputs and saved items. Sharing is manual. The standalone skill keeps its offline preview. The complete site and case studies are in the source archive.
 
 ## Give your agent a task it can design around
 
@@ -73,6 +91,12 @@ Choose **Personalize** in the gallery to borrow a trait or change density. Sampl
 
 ## Install or upgrade
 
+**One-line project install for Codex**. This selects Codex, copies the skill and accepts the CLI prompts. Back up customizations and avoid duplicating an existing user-level install.
+
+```sh
+npx skills add lsjgg/universal-ui-design --skill ui-design --agent codex --copy -y
+```
+
 **In Codex**, send this prompt.
 
 ```text
@@ -81,7 +105,7 @@ Use $skill-installer to install ui-design from https://github.com/lsjgg/universa
 
 | Environment | Recommended route |
 | --- | --- |
-| Client with skill import | Download the [standalone skill ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip). Import or extract it as your client requires. |
+| Client with skill import | Download the [standalone skill ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v3.6.0/ui-design-v3.6.0.zip). Import or extract it as your client requires. |
 | Claude Code, GitHub Copilot, Gemini CLI, Cursor and more | Find a single location in the [30 client profiles and shared path guide](portable/README.md). Copy the complete `ui-design` folder. |
 | Editor with project rules | Merge the [short rule](portable/RULES.md) or use a client-specific template from the compatibility guide. |
 | Chat only | Start with the [English prompt](portable/prompt.en.md) or [Chinese prompt](portable/prompt.zh.md). Add your task, screenshot or relevant code. |
@@ -127,6 +151,7 @@ Open [maintenance/cases.html](maintenance/cases.html) in the extracted source. T
 - Run `python maintenance/check.py` from the repository root with Python 3.9+ to check palettes, variables, links and 1,286 contrast pairs using the standard library.
 - With Node.js, Playwright and Chromium available, run `node maintenance/browser.cjs`, `node maintenance/personal.cjs` and `node maintenance/handoff.cjs` for the interface, personalization and chat export. Set `BROWSER_CHANNEL` to select an installed browser.
 - Run `python maintenance/portable.py` to check the manifest, rules and prompts. See the [maintenance guide](portable/README.md) and [12 evaluation scenarios](maintenance/scenarios.md).
+- Run `node maintenance/site.cjs` for local checks or append `--live` for the public site. No images or transactions are submitted.
 - The optional [style sampler](ui-design/references/fingerprint.js) and [UI probe](ui-design/references/inspect.js) provide diagnostic hints. Real touch input, screen readers, zoom and complex backgrounds still need manual checks. Data fixtures exercise the UI, not server throughput.
 
 </details>

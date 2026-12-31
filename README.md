@@ -1,12 +1,18 @@
 # Universal UI Design
 
-简体中文 · [English](README.en.md) · [v3.5.0](https://github.com/lsjgg/universal-ui-design/releases/tag/v3.5.0) · [MIT](LICENSE)
+简体中文 · [English](README.en.md) · [v3.6.0](https://github.com/lsjgg/universal-ui-design/releases/tag/v3.6.0) · [MIT](LICENSE)
 
 **遮住 Logo，用户还能认出你的产品吗？**
 
 Universal UI Design 是一款面向 AI 编程助手的跨平台 UI 去模板化设计 Skill。它先判断用户打开页面要做什么，再决定首屏放什么、视线怎么走、操作放在哪。给已有产品加页面时，它会沿用你的品牌、组件和交互习惯。
 
-[下载独立技能包](https://github.com/lsjgg/universal-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip) · [查看兼容与安装指南](portable/README.md) · [复制中文短提示](portable/prompt.zh.md)
+[在线体验画廊](https://lsjgg.github.io/universal-ui-design/) · [业务案例](https://lsjgg.github.io/universal-ui-design/#expenses) · [下载独立技能包](https://github.com/lsjgg/universal-ui-design/releases/download/v3.6.0/ui-design-v3.6.0.zip) · [查看兼容与安装指南](portable/README.md) · [复制中文短提示](portable/prompt.zh.md)
+
+```sh
+npx skills add lsjgg/universal-ui-design --skill ui-design
+```
+
+在目标项目中执行，按提示选择客户端及安装范围。仅此入口需要 Node.js 和 npx。[Skills CLI](https://skills.sh/docs/cli) 默认发送匿名安装统计，可设置 `DISABLE_TELEMETRY=1` 退出。也可直接使用 ZIP 或手动安装。
 
 ## 同一期杂志，三种界面
 
@@ -18,7 +24,19 @@ Universal UI Design 是一款面向 AI 编程助手的跨平台 UI 去模板化�
 - **校样**　编辑先选期次，再打开封面安全区，核对图像裁切和出版信息。
 - **选刊**　让大号刊号和几何图形成为识别线索，底部直接切换专题。
 
-**自己试一次。** 解压[技能包](https://github.com/lsjgg/universal-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip)，打开 `ui-design/references/preview.html`，手动选定一套配色，然后依次切换「人文主义」「数字工业」「实验艺术」。锁定配色后，信息层级和操作路径的差异更容易看清。整个预览可以离线使用。
+**自己试一次。** 解压[技能包](https://github.com/lsjgg/universal-ui-design/releases/download/v3.6.0/ui-design-v3.6.0.zip)，打开 `ui-design/references/preview.html`，手动选定一套配色，然后依次切换「人文主义」「数字工业」「实验艺术」。锁定配色后，信息层级和操作路径的差异更容易看清。整个预览可以离线使用。
+
+## 业务案例，先试一次真实操作
+
+| 案例 | 试试看 | 数据来源 |
+| --- | --- | --- |
+| [外币报销复核](https://lsjgg.github.io/universal-ui-design/#expenses) | 筛选差异，找出退款方向相反的记录，标记复核后撤销。试着在手机上切换报销单。 | [欧洲央行 2025 年 12 月 31 日参考汇率](https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2025/12/20251231.pdf)与 5 笔合成报销单。只作交互演示。 |
+| [历史版本核验](https://lsjgg.github.io/universal-ui-design/#versions) | 比较技能目录大小，选定版本，复制对应的固定版本安装指令。 | 本项目 [v2.0.0 到 v3.5.0 的真实 Git 发布记录](https://github.com/lsjgg/universal-ui-design/releases)。统计未压缩文件字节。 |
+| [找回消失的焦点](https://lsjgg.github.io/universal-ui-design/#refine) | 比较白底白框和独立焦点色。按 Tab 定位按钮，再按空格切换收藏。 | [v2.5.0 的实际修复提交](https://github.com/lsjgg/universal-ui-design/commit/6228c26a2b465e5b7af0bbcbaa52593f88aa98d5)，按原始颜色重现。 |
+
+![外币报销复核，两栏分别处理单据选择与汇率、差额的逐项核对](expenses.png)
+
+画廊的**分享方案**会把 UI3 配方和语言写入链接片段，包含你选用的强调色。不会携带原图、文件名、业务输入或收藏。复制后再自行分享。技能包中的离线预览仍可独立运行，完整网站和业务样例在源码包中。
 
 ## 去模板化，从用户要做的事开始
 
@@ -72,6 +90,12 @@ $ui-design 设计一个每天要核对 500 笔流水的工作台。
 
 ## 安装与升级
 
+**Codex 项目级一行安装**。在目标项目根目录运行。命令会选择 Codex、复制技能并跳过交互确认。已有定制请先备份，避免与用户级安装重复。
+
+```sh
+npx skills add lsjgg/universal-ui-design --skill ui-design --agent codex --copy -y
+```
+
 **Codex 用户**可以直接发送下面这句。
 
 ```text
@@ -80,7 +104,7 @@ $ui-design 设计一个每天要核对 500 笔流水的工作台。
 
 | 使用环境 | 推荐入口 |
 | --- | --- |
-| 支持导入 Skill 的客户端 | 下载[独立技能 ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip)，按客户端要求导入或解压。 |
+| 支持导入 Skill 的客户端 | 下载[独立技能 ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v3.6.0/ui-design-v3.6.0.zip)，按客户端要求导入或解压。 |
 | Claude Code、GitHub Copilot、Gemini CLI、Cursor 等 | 按[30 个客户端配置与共享目录](portable/README.md)选择一个安装位置，复制完整的 `ui-design` 文件夹。 |
 | 支持项目规则的编辑器 | 合并[精简规则](portable/RULES.md)，或采用兼容指南中的专用模板。 |
 | 普通聊天窗口 | 复制[中文短提示](portable/prompt.zh.md)或[英文短提示](portable/prompt.en.md)，再附上任务、截图或必要代码。 |
@@ -126,6 +150,7 @@ sh portable/install.sh claude --project "/path/to/project"
 - 在仓库根目录运行 `python maintenance/check.py`，用 Python 3.9+ 标准库检查配色、变量、链接及 1,286 组对比度。
 - 已有 Node.js、Playwright 和 Chromium 时，可分别运行 `node maintenance/browser.cjs`、`node maintenance/personal.cjs` 和 `node maintenance/handoff.cjs`，检查界面、个性化和聊天导出。可用 `BROWSER_CHANNEL` 指定已安装的浏览器。
 - `python maintenance/portable.py` 检查安装清单、规则和提示词。详见[维护说明](portable/README.md)和[12 项评测场景](maintenance/scenarios.md)。
+- `node maintenance/site.cjs` 检查本地静态站，加 `--live` 检查已部署页面。测试不上传图片或发起真实交易。
 - [样式采样](ui-design/references/fingerprint.js)和[界面检查](ui-design/references/inspect.js)是可选的只读脚本。它们提供排查线索。真实触控、读屏、缩放与复杂叠色仍需人工验证。数据样例用于检查界面表现，不衡量服务器吞吐量。
 
 </details>

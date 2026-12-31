@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.6.0 · Live gallery and business cases
+
+- Install from GitHub with `npx skills add lsjgg/universal-ui-design --skill ui-design`. Original Codex, ZIP, shell and chat routes remain available.
+- Explore the [bilingual live gallery](https://lsjgg.github.io/universal-ui-design/), copy design links, and try expense review, release verification and a real focus-ring repair.
+- Keep the static site and case data outside the installed skill. No new mandatory runtime dependencies.
+
+新增一行安装、中英文在线交互画廊、可分享的设计方案和三项业务案例。公开汇率配合合成报销单，发布记录与修复案例可回溯到原始提交。
+
 ## 3.5.0 · Universal UI Design
 
 - Keep the ui-design folder, Codex installer and original invocation. Resolve references relative to the skill and adapt to the tools actually available.

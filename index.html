@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Universal UI Design · 交互式设计画廊</title>
+<meta name="description" content="Compare eight interactive design directions, blend styles, sample local images and try real workflow examples. 8 种流派、22 套配色与可操作的业务案例。">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./ui-design/references/palettes.css">
+<link rel="stylesheet" href="./ui-design/references/surfaces.css">
+<link rel="stylesheet" href="./ui-design/references/gallery.css">
+<link rel="stylesheet" href="./ui-design/references/personal.css">
+<script defer src="./ui-design/references/personal.js"></script>
+<script defer src="./ui-design/references/gallery.js"></script>
+<link rel="stylesheet" href="./showcase.css">
+<script defer src="./showcase.js"></script>
+</head>
+<body>
+<div class="frame">
+  <header class="mast">
+    <h1><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 4h8v24H1z" fill="#1d2425"/><path d="M12 4h8v24h-8z" fill="#bc492d"/><path d="M21 5l7-2 4 24-7 2z" fill="#ab874a"/></svg>Universal UI Design <small>3.6.0</small></h1>
+    <div class="utilities"><button id="share" type="button">分享方案</button><button id="handoff" type="button" aria-expanded="false" aria-controls="handoffPanel">带到其他 AI</button><button id="personal" type="button" aria-expanded="false" aria-controls="studio">个性化</button><button id="theme" type="button" aria-pressed="false">暗色</button><button id="language" type="button">English</button></div>
+  </header>
+  <nav id="siteNav" aria-label="导航">
+    <a id="tabGallery" href="#gallery">设计画廊</a>
+    <a id="tabBusiness" href="#expenses">业务案例</a>
+    <a id="tabInstall" href="#install">安装</a>
+    <a id="repoLink" href="https://github.com/lsjgg/universal-ui-design">GitHub ↗</a>
+  </nav>
+  <div id="linkPanel" hidden><span id="shareText" role="status"></span><input id="shareUrl" readonly aria-label="URL"></div>
+  <main id="galleryView">
+    <aside>
+      <h2 id="directionLabel"></h2>
+      <nav id="directions" aria-labelledby="directionLabel"></nav>
+      <select id="compact" aria-labelledby="directionLabel"></select>
+      <p id="note"></p>
+    </aside>
+    <div class="workspace">
+      <section id="handoffPanel" aria-labelledby="handoff" hidden>
+        <div class="row"><h2 id="handoffTitle">通用提示词</h2><label><input type="checkbox" id="withTokens"> <span id="withTokensLabel">附加当前色值</span></label></div>
+        <p id="handoffHint"></p>
+        <textarea id="handoffText" readonly rows="6" spellcheck="false" aria-labelledby="handoffTitle"></textarea>
+        <div class="row"><button id="copyHandoff" type="button"></button><span id="handoffStatus" role="status"></span></div>
+      </section>
+      <section id="studio" aria-label="个性化" hidden>
+        <div class="choices">
+          <label><span id="borrowLabel"></span><select id="borrow"></select></label>
+          <label><span id="densityLabel"></span><select id="density"></select></label>
+          <button id="chooseImage" type="button"></button>
+          <input id="raster" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+        <div id="sampling" hidden>
+          <div id="swatches"></div>
+          <div id="observations"></div>
+        </div>
+        <div class="studioActions">
+          <span id="adjustment"></span>
+          <button id="forgetImage" type="button" hidden></button>
+          <button id="recipe" type="button" aria-expanded="false" aria-controls="transfer"></button>
+          <button id="resetStyle" type="button"></button>
+        </div>
+        <div id="transfer" hidden>
+          <label for="recipeText" id="recipeLabel"></label>
+          <textarea id="recipeText" rows="3" maxlength="512" autocomplete="off" spellcheck="false"></textarea>
+          <div class="recipeActions">
+            <button id="exportRecipe" type="button"></button>
+            <button id="applyRecipe" type="button"></button>
+          </div>
+        </div>
+        <div id="feedback" role="status"></div>
+      </section>
+      <div class="bar">
+        <div><h2 id="current"></h2><p id="hint"></p></div>
+        <label><span id="paletteLabel"></span><select id="palette"></select></label>
+      </div>
+      <div id="sample" data-ui="newsprint">
+        <div id="stage" data-scheme="light">
+        <section id="demo" aria-label="山海志"></section>
+        <div id="reading" class="sr" role="status"></div>
+        <div class="tokenbar"><h3 id="tokens"></h3><button type="button" id="copyAll"></button><span id="message" role="status"></span></div>
+        <div id="chips"></div>
+        <details>
+          <summary id="more"></summary>
+          <div id="extra"></div>
+          <div id="states"></div>
+          <div id="controls"></div>
+        </details>
+        </div>
+      </div>
+    </div>
+  </main>
+  <section id="businessView" hidden>
+    <div id="caseNav">
+      <h2 id="caseLabel"></h2>
+      <nav aria-labelledby="caseLabel">
+        <a id="expLink" href="#expenses"></a>
+        <a id="versionLink" href="#versions"></a>
+        <a id="repairLink" href="#refine"></a>
+      </nav>
+    </div>
+    <article id="caseContent"></article>
+  </section>
+  <section id="installView" hidden aria-labelledby="installTitle">
+    <h2 id="installTitle"></h2>
+    <p id="installInfo"></p>
+    <div class="shell"><code id="installCommand">npx skills add lsjgg/universal-ui-design --skill ui-design</code><button id="copyCmd" type="button"></button></div>
+    <p role="status" id="installStatus"></p>
+    <p id="installNote"></p>
+    <div id="downloadLine"></div>
+  </section>
+  <footer><a id="releaseLink" href="https://github.com/lsjgg/universal-ui-design/releases/tag/v3.6.0">Universal UI Design v3.6.0</a><span id="privacy"></span><a href="https://github.com/lsjgg/universal-ui-design/blob/main/LICENSE">MIT ↗</a></footer>
+</div>
+<noscript>请在浏览器启用 JavaScript。 Enable JavaScript to use this demo.</noscript>
+</body>
+</html>

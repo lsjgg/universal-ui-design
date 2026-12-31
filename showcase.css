@@ -1,0 +1,109 @@
+/* The site loads the same CSS, scripts and sample content as the offline skill. */
+[hidden]{display:none!important}
+body{--page:#fafaf8;--paper:#fff;--title:#22251f;--ink2:#585e54;--border:#d8dad2;--stroke:#71776d;--wash:#edeee8;--signal:#974226;--solid:#244338;--on:#fff;--good:#1e6546}
+body.dark{--page:#13161b;--paper:#1b2027;--title:#f5f6fa;--ink2:#c4ccd6;--border:#424b58;--stroke:#8997ad;--wash:#2b333e;--signal:#ffb392;--solid:#d1e5d4;--on:#17291d;--good:#97e7c5}
+body{color:var(--title);background:var(--page)}
+a{color:inherit;text-underline-offset:.24em}
+a:focus-visible, input:focus-visible{outline:3px solid var(--shell-focus);outline-offset:3px}
+.mast{padding:17px 0 9px;border:0}
+#share,#language,#theme,#handoff,#personal{font-size:13px;min-height:44px}
+#share{text-decoration:underline;text-underline-offset:4px}
+#siteNav,#caseNav nav,footer,#downloadLine,.shell,.ledgerHead,.caseBottom,.toolRow,.optRow,#linkPanel{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#siteNav{gap:clamp(16px,3vw,38px);border-block:1px solid var(--border)}
+#siteNav a,#caseNav a{display:flex;align-items:center;min-height:47px;color:var(--ink2);text-decoration:none;font-weight:500;padding:0 1px}
+#siteNav a:hover,#caseNav a:hover{text-decoration:underline}
+#siteNav a[aria-current=page],#caseNav a[aria-current=page]{font-weight:700;color:var(--title);box-shadow:inset 0 -3px var(--signal)}
+#repoLink{margin-left:auto;font-family:Consolas,monospace}
+#linkPanel{padding-top:12px;font-size:13px;color:var(--ink2)}
+#linkPanel input{flex:1;min-width:130px;padding:8px;border:1px solid var(--stroke);border-radius:3px;color:var(--title);background:var(--paper)}
+#businessView{display:grid;grid-template-columns:202px minmax(0,1fr);gap:clamp(25px,4vw,58px);padding-block:29px 18px}
+#caseNav{padding-right:22px;border-right:1px solid var(--border)}
+#caseNav h2{font-size:13px;letter-spacing:.06em;padding:5px 10px 17px}
+#caseNav nav{display:grid;gap:5px}
+#caseNav a{padding:11px 12px;gap:12px;line-height:1.45;min-height:59px;border-radius:3px}
+#caseNav a:before{content:attr(data-no);font:13px Consolas,monospace;opacity:.85}
+#caseNav a[aria-current=page]{background:var(--solid);color:var(--on);box-shadow:none}
+#caseContent,#installView{min-width:0;overflow-wrap:anywhere}
+#caseContent h2,#installView h2{font-size:clamp(23px,3vw,33px);letter-spacing:-.025em;line-height:1.25;margin:4px 0 10px;text-wrap:balance}
+.eyebrow{font:600 12px/1.6 Consolas,monospace;color:var(--signal);letter-spacing:.08em}
+.intro,#installInfo{color:var(--ink2);font-size:15px;max-width:50em}
+.caseBottom{margin-top:22px;padding:17px 0 0;border-top:1px solid var(--border);justify-content:space-between;color:var(--ink2);font-size:13px}
+.caseBottom p{flex:1 1 370px}
+.caseBottom a{color:var(--title)}
+#caseContent button,.shell button,#downloadLine a{font:inherit;color:inherit;min-height:44px;padding:8px 14px;border:1px solid var(--stroke);border-radius:4px;line-height:1.45}
+#caseContent button:hover,#downloadLine a:hover,.shell button:hover{text-decoration:underline;text-underline-offset:.2em}
+#caseContent button.primary,.shell button,#downloadLine a:first-child{color:var(--on);background:var(--solid);border-color:var(--solid)}
+#caseContent button[aria-pressed=true]{font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.ledgerHead{margin:20px 0 12px;justify-content:space-between;gap:5px;font-size:13px;color:var(--ink2)}
+#caseContent label{display:flex;align-items:center;min-height:44px;gap:7px;cursor:pointer}
+#caseContent input[type=checkbox]{width:18px;height:18px;accent-color:var(--solid)}
+.ledger{display:grid;grid-template-columns:1.1fr minmax(265px,.94fr);border:1px solid var(--border);background:var(--paper);font-variant-numeric:tabular-nums}
+.queue{border-right:1px solid var(--border)}
+#caseContent .queue button{border:0;border-bottom:1px solid var(--border);border-radius:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:15px 18px;width:100%;text-align:left}
+#caseContent .queue button:focus-visible{outline-offset:-4px}
+#caseContent .queue button:last-child{border-bottom:0}
+#caseContent .queue button[aria-pressed=true]{background:var(--wash);box-shadow:inset 3px 0 var(--solid);text-decoration:none}
+#caseContent .queue button[aria-pressed=true] strong{text-decoration:underline;text-underline-offset:4px}
+.queue small{font-size:12px;color:var(--ink2)}
+.queue :nth-child(even):is(small){text-align:right}
+.flag{color:var(--signal)!important}
+.done{color:var(--good)!important}
+.money{text-align:right;white-space:nowrap}
+.inspector{padding:clamp(18px,2.3vw,32px);align-self:center}
+.inspector h3{font-size:20px;margin:5px 0 12px}
+.inspector dl{margin:0 0 16px}
+.inspector dl div{display:flex;align-items:baseline;justify-content:space-between;gap:7px;flex-wrap:wrap;padding-block:6px}
+.inspector dt{color:var(--ink2);font-size:13px}
+.inspector dd{margin:0;font-variant-numeric:tabular-nums}
+.inspector dl div:last-child{border-top:1px solid var(--border);margin-top:8px;font-weight:700}
+.inspector a{display:inline-grid;min-height:44px;align-items:center;color:var(--solid)}
+#expenseLive,#installStatus,#copyStatus{font-size:13px;color:var(--good);margin-top:10px}
+#expenseLive:empty,#installStatus:empty,#copyStatus:empty{margin:0}
+#caseContent .plain{padding:0;border:0;text-decoration:underline;text-underline-offset:3px;color:var(--ink2)}
+.toolbox{margin-top:25px;border-block:1px solid var(--border);padding:23px 0}
+.toolbox h3{font-size:18px}
+.optRow{gap:18px;margin:12px 0}
+#caseContent input[type=radio]{width:17px;height:17px;accent-color:var(--solid)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:24px}
+.compare>section{padding:clamp(16px,2.2vw,30px);background:var(--paper)}
+.compare h3{font-size:17px}
+.compare p{margin:10px 0 14px;color:var(--ink2)}
+.proof{display:grid;place-items:center;min-height:132px;background:#fff;color:#17263a;border:1px solid #d6dde6}
+.proof span{padding:10px 18px;background:#233d60;color:white;outline:3px solid white;outline-offset:3px;border-radius:5px}
+.proof.fixed span{outline-color:#233d60}
+#caseContent .try:focus-visible{outline:3px solid #233d60;outline-offset:3px}
+#caseContent .try{background:#233d60;color:white;border-color:#233d60}
+.toolRow{gap:10px 18px;margin-top:15px}
+#caseContent .toolRow output{color:var(--ink2)}
+#installView{max-width:820px;margin:clamp(32px,7vw,78px) auto}
+.shell{padding:16px 18px;margin-top:24px;border:1px solid var(--border);background:var(--paper);border-radius:5px;justify-content:space-between}
+.shell code{font:15px/1.7 Consolas,monospace;overflow-wrap:anywhere;flex:1 1 410px;user-select:all}
+#installNote{margin:16px 0 22px;color:var(--ink2);font-size:14px}
+#downloadLine a{display:inline-flex;align-items:center;text-decoration:none}
+footer{margin-top:30px;padding:18px 0;color:var(--ink2);font-size:12px;border-top:1px solid var(--border);justify-content:space-between}
+@media(max-width:990px){#businessView{grid-template-columns:165px minmax(0,1fr);gap:24px}#caseNav{padding-right:12px}}
+@media(max-width:820px){
+ #businessView{display:block;padding-top:8px}#caseNav{border:0;padding:0;margin-bottom:21px}
+ #caseNav h2{display:none}#caseNav nav{display:flex;gap:2px 8px;flex-wrap:wrap}
+ #caseNav a{min-height:44px;padding:8px 9px;font-size:13px}#caseNav a:before{display:none}
+ .utilities{gap:6px 14px;flex-wrap:wrap}
+}
+@media(max-width:680px){
+ #siteNav{gap:14px;font-size:13px}.mast{gap:2px}.mast .utilities{margin-inline:0}
+ .ledger,.compare{grid-template-columns:1fr}.queue{border-bottom:1px solid var(--border);border-right:0}
+ #caseContent .queue button{padding:10px 13px}
+ .inspector{padding:17px}.toolRow{gap:8px}.shell{padding:12px}
+ #downloadLine{gap:8px}.intro,#installInfo{font-size:14px}
+ #siteNav a{min-height:44px}.utilities{justify-content:flex-start}
+}
+@media(max-width:380px){#siteNav{gap:10px}#caseNav nav{gap:2px}#caseNav a{padding-inline:6px}.utilities{gap:4px 10px}}
+@media(forced-colors:active){[aria-current=page],button[aria-pressed=true]{border:2px solid Highlight!important}}
+
+.ledger.versions{margin-top:24px}
+#caseContent .compactCase{display:none}
+@media(max-width:680px){
+ #caseContent .compactCase{display:grid;gap:6px;margin:14px 0 8px}
+ .compactCase select{width:100%;min-width:0;max-width:100%;padding:8px;border-radius:4px;border:1px solid var(--stroke);background:var(--paper);color:var(--title);font-size:16px;min-height:44px}
+ .ledger .queue{display:none}
+ .ledger.versions{margin-top:0}
+}
