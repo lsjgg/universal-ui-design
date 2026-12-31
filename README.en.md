@@ -1,35 +1,97 @@
-# Universal UI Design 3.5.0
+# Universal UI Design
 
-[简体中文](README.md) · English · [MIT](LICENSE) · [Changelog](CHANGELOG.md)
+[简体中文](README.md) · English · [v3.5.0](https://github.com/lsjgg/universal-ui-design/releases/tag/v3.5.0) · [MIT](LICENSE)
 
-The cross-platform edition of Codex UI Design. Choose a layout for the task, inherit project conventions, blend styles and verify the result. The repository is now `universal-ui-design`. The skill ID `ui-design`, Codex invocation `$ui-design` and local install paths are unchanged.
+**Cover the logo. Would people still recognize your product?**
 
-[Skill ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip) · [30 client profiles and setup](portable/README.md) · [Plain English prompt](portable/prompt.en.md)
+Universal UI Design helps AI coding agents break out of generic layouts. It starts with what people came to do, then decides what belongs on the first screen, where the eye should go and which action should be within reach. On an existing product, it carries your brand, components and interaction patterns into the next screen.
 
-## Pick an entry point
+[Download the skill](https://github.com/lsjgg/universal-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip) · [Find your client](portable/README.md) · [Copy the English prompt](portable/prompt.en.md)
 
-- **Existing Codex users**. Update your existing folder. No migration or duplicate installation is needed.
-- **Agent Skills clients**. Import the dedicated ZIP where supported or extract the whole `ui-design` folder into a recognized skills directory. For example, use `.claude/skills/` for Claude Code, `.github/skills/` for GitHub Copilot or `.gemini/skills/` for Gemini CLI. See the [compatibility table](portable/README.md) for shared and client-specific paths.
-- **Rules or chat**. Merge a [short rule](portable/RULES.md) or select **Use in chat** in the offline gallery. Copy the prompt in either language and add the task. Include all 16 current color roles only when useful. This works without repository access.
+## One issue, three interfaces
 
-![A portable chat prompt and the Field Journal preview](preview.png)
+These are working views of *Island Letters*, the same issue of the fictional *Field Journal* in the offline gallery. The content stays the same. The job changes.
 
-## Try the offline gallery
+![Three mobile views of Island Letters. An illustrated reading page, a proofing desk with crop guides and a graphic issue browser.](design-directions.png)
 
-[Download the source ZIP](https://github.com/lsjgg/universal-ui-design/archive/refs/heads/main.zip), extract it and open `ui-design/references/preview.html` in a browser. Keep the CSS and JS files beside it. No dependencies or server required.
+- **Read** — A reader sees the illustration, headline and opening lines in sequence. Navigation comes at a natural pause.
+- **Proof** — An editor selects an issue, turns on cover guides and checks the crop against the publication details.
+- **Browse** — A visitor recognizes each issue by its bold number and graphic motif, then switches topics from the bottom of the screen.
 
-Choose **Personalize** in the header. Start with the Field Journal demo and try Editorial with East Asian ruled titles. Borrow one trait and adjust the spacing without changing the main workflow. There are 56 ordered pairs across 8 directions. The original 22 palettes and 16 color roles remain available.
+**Try it with the colors locked.** Extract the [skill ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip), open `ui-design/references/preview.html` and choose English. Pick a palette manually, then switch between **Editorial**, **Industrial** and **Experimental**. Holding the colors constant makes the changes in hierarchy and navigation easy to see. The gallery runs offline.
 
-- **Sample image** accepts local PNG, JPEG and WebP images up to 10 MiB. The browser estimates up to five color groups, their shares, temperature, tonal range and edge density. Select a swatch to try an accent. The title color is adjusted for contrast. The image stays local.
-- **Recipe** copies a UI3 JSON snippet. Paste and apply it in another session to reuse the settings. It contains presentation choices only, with no image, filename, page text or personal identity. Invalid input leaves the previous settings intact. Keep the snippet before refreshing if you want it later.
-- Switch languages, read an issue, browse the archive, inspect cover guides or save an issue.
-- Auto pairs a palette with each direction. Pick a specific palette to hold colors constant while comparing composition, type and interaction. Select Auto to restore pairing.
-- Click swatches to copy color values. Expand the controls below them to see all 16 variables. Saved issues last only for the current preview.
-- Try dark mode, state samples and Copy all CSS. The filter keeps its selection when the language or direction changes.
+## Give your agent a task it can design around
+
+A useful brief tells the agent where people spend their time.
+
+```text
+$ui-design Build a reconciliation workspace for 500 daily transactions.
+Help me spot discrepancies between the ledger and receipts, then review them one by one.
+Keep my filters and scroll position when I switch records.
+```
+
+The reviewer should see **unmatched records first**. Place the two amounts side by side, keep the sign on each difference and put the review action nearby. If a welcome banner and four KPI cards push the table below the fold, they can go. Keep visual elements that distinguish an exception, express the brand or group independent actions.
+
+| Design problem | How the skill approaches it |
+| --- | --- |
+| Every screen turns into the same dashboard | Choose from [14 layout patterns](ui-design/references/layouts.md) by task. Compare sources side by side, show selection scope for batch review and pace a long read around its content. |
+| The new screen feels like a different product | Build a [design fingerprint](ui-design/references/identity.md) from the theme, adjacent screens and actual components. Identify type, row heights, colors and behavior that need to carry over. |
+| A little personality could cost users speed | **Style fusion** gives one direction control of structure and borrows a single trait. Keep the industrial ledger and aligned figures, then use editorial type for the monthly report heading. |
+| You have a reference photo but lack the design vocabulary | Translate visible spacing, proportion, light and rhythm into original UI choices. The offline sampler suggests accents and adjusts title contrast against the preview background. |
+| The mockup breaks when real content arrives | Choose [quality checks](ui-design/references/quality.md) for long strings, missing values, negative amounts, partial failure, narrow layouts, keyboard focus and recovery. |
+
+## Choose a workflow
+
+The examples use `$ui-design` in Codex. Elsewhere, select the skill in your client or describe the task in plain language.
+
+| Mode | When to use it | Example brief |
+| --- | --- | --- |
+| **Auto** | Build one solution directly | `Design a phone control for a reading lamp. Make brightness easy to adjust with one hand. Explain disconnects and restore settings on reconnect.` |
+| **Explore** | Compare alternatives, three by default | `Design three views of the same museum object. Keep the photo, description and zoom. Vary reading order and action placement, then recommend one.` |
+| **Refine** | Fix a specific problem without disturbing the rest | `Fix the long order ID that pushes Copy off the phone screen. Preserve the brand colors, routes and copy behavior.` |
+
+For a **review without edits**, try `$ui-design Audit this checkout. Rank issues by impact, include reproduction steps and flag untested areas. Do not edit files.`
+
+## Carry a design direction into your next screen
+
+Choose independently from **8 visual directions and 22 palettes**. Each palette defines 16 color roles. The gallery supports 56 ordered pairs of primary and secondary directions. Choose the structure first, then the visual language.
+
+| User goal | Directions to try |
+| --- | --- |
+| Scan or verify | [Minimal](ui-design/references/minimal.md) aligns fields for scanning. [Industrial](ui-design/references/industrial.md) connects the selected record with details and exceptions. |
+| Read or observe | [Editorial](ui-design/references/editorial.md) sets the pace with type and imagery. [East Asian](ui-design/references/east-asian.md) frames an object with quiet space. |
+| Decide or discover | [Commercial](ui-design/references/commercial.md) puts terms, cost and next steps together. [Organic](ui-design/references/organic.md) draws on place and season. |
+| Remember or control | [Experimental](ui-design/references/experimental.md) gives a work one recognizable motif. [Futurist](ui-design/references/futurist.md) keeps controls stable around the main object. |
+
+Choose **Personalize** in the gallery to borrow a trait or change density. Sample a local PNG, JPEG or WebP up to 10 MiB to estimate up to five color groups, warmth, tonal range and edge density. The browser processes the image locally. Treat the numbers as estimates and interpret them alongside the image.
+
+- **Across sessions** — Copy a UI3 recipe and apply it later. It stores visual choices without the image, filename or project data. Save it before refreshing.
+- **Across tools** — Select **Use in chat** for an English or Chinese prompt that describes the current design. Include all 16 color variables when exact colors matter.
+- **Across screens** — Existing conventions take priority. The project fingerprint stays in the current context unless you ask to record it.
+
+[Full gallery screenshot](preview.png) · [Palette index](ui-design/references/palettes.md) · [CSS variables](ui-design/references/palettes.css) · [Status, charts and dark mode](ui-design/references/states.md)
 
 ## Install or upgrade
 
-After extracting the [source archive](https://github.com/lsjgg/universal-ui-design/archive/refs/tags/v3.5.0.zip), run one command from its root. This example targets Claude Code. Use an existing project directory.
+**In Codex**, send this prompt.
+
+```text
+Use $skill-installer to install ui-design from https://github.com/lsjgg/universal-ui-design/tree/main/ui-design
+```
+
+| Environment | Recommended route |
+| --- | --- |
+| Client with skill import | Download the [standalone skill ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip). Import or extract it as your client requires. |
+| Claude Code, GitHub Copilot, Gemini CLI, Cursor and more | Find a single location in the [30 client profiles and shared path guide](portable/README.md). Copy the complete `ui-design` folder. |
+| Editor with project rules | Merge the [short rule](portable/RULES.md) or use a client-specific template from the compatibility guide. |
+| Chat only | Start with the [English prompt](portable/prompt.en.md) or [Chinese prompt](portable/prompt.zh.md). Add your task, screenshot or relevant code. |
+
+**No required runtime dependencies.** The [core instructions](ui-design/SKILL.md) load guidance on demand. Small fixes can skip the style guides, palettes and gallery. Codex and OpenCode have been tested for skill discovery. Other profiles were checked at the filesystem level. Capabilities depend on the host, model and permissions.
+
+<details>
+<summary>Command-line setup, existing Codex installations and optional automatic use</summary>
+
+Extract the [full source archive](https://github.com/lsjgg/universal-ui-design/archive/refs/heads/main.zip) and run either command from its root. This example targets Claude Code. Replace the path with an existing project directory.
 
 ```powershell
 .\portable\install.ps1 -Target claude -Project "D:\your project"
@@ -39,79 +101,34 @@ After extracting the [source archive](https://github.com/lsjgg/universal-ui-desi
 sh portable/install.sh claude --project "/path/to/project"
 ```
 
-Dry runs and verification are available. Conflicting files are never overwritten automatically. Use `shared` for `.agents/skills/`. Verified installation paths do not imply every client version has been run. Cloud, file, image and browser access depend on the host.
+The installers support dry runs and file checks. They stop on conflicts. Use `shared` for `.agents/skills/`. Existing Codex UI Design users can keep `~/.codex/skills/ui-design/` or the `skills/ui-design/` folder under a custom `CODEX_HOME`. Back up custom changes and update the entire folder in place. Avoid duplicate copies. Open a new session or restart the client if needed.
 
-In Codex you can also ask the built-in installer.
-
-```text
-Use $skill-installer to install ui-design from https://github.com/lsjgg/universal-ui-design/tree/main/ui-design
-```
-
-For a manual Codex install, put the extracted `ui-design` folder in `~/.codex/skills/` or the `skills` folder under your custom `CODEX_HOME`. Check that `skills/ui-design/SKILL.md` exists. Start a new conversation and restart Codex if the skill list has not refreshed.
-
-**Upgrade**. Back up custom changes and update the entire `ui-design` folder, including all reference and preview files. Keep using `$ui-design` and the same three modes.
-
-## Three ways to work
-
-Examples use Codex syntax. In other clients, select the skill or describe the task in plain language.
-
-| Mode | When to use it | Example |
-| --- | --- | --- |
-| Auto | Build directly, the default for new UI | `$ui-design Build a reconciliation screen for hundreds of daily entries. Prioritize discrepancies and unmatched items.` |
-| Explore | Compare alternatives, three by default | `$ui-design Explore three directions for a museum page. Keep content fixed and compare hierarchy and interaction.` |
-| Refine | Improve a specific part of an existing product | `$ui-design Refine long headings and mobile actions. Keep the brand, routes and behavior intact.` |
-
-## Three personalization requests
-
-- **Fingerprint**　`$ui-design Read our table, detail page and theme. Identify brand, type, density and interaction constraints. Use them for a new customer page without writing design docs.`
-- **Fusion**　`$ui-design Keep the industrial reconciliation workflow. Borrow editorial typography only for monthly report headings. Keep amount alignment, keyboard navigation and status colors.`
-- **Reference**　`$ui-design Use the attached foggy landscape for spacing, tonal range and rhythm in an original exhibition page. Separate observed details from design decisions.`
-
-A [design fingerprint](ui-design/references/identity.md) is a scoped summary of project conventions. It stays in working context unless you ask to update the project's design source. The optional [read-only sampler](ui-design/references/fingerprint.js) aggregates visible styles. Check them against the actual tokens and components. Image statistics are approximate. Interpretation and composition need the visible reference. The gallery works without the sampler.
-
-## Choose a direction
-
-| Guide | Design decision |
-| --- | --- |
-| [Minimal](ui-design/references/minimal.md) | Align fields and use whitespace for quick scanning |
-| [Editorial](ui-design/references/editorial.md) | Lead with a subject, a headline and a reading rhythm |
-| [East Asian](ui-design/references/east-asian.md) | Use proportion and quiet space to frame a cultural object |
-| [Industrial](ui-design/references/industrial.md) | Connect a selected record with its details and state |
-| [Commercial](ui-design/references/commercial.md) | Explain terms, cost and the next action together |
-| [Organic](ui-design/references/organic.md) | Organize discovery by place, light or season |
-| [Experimental](ui-design/references/experimental.md) | Break one grid rule while keeping navigation clear |
-| [Futurist](ui-design/references/futurist.md) | Keep controls stable around a central object |
-
-The [skill](ui-design/SKILL.md) loads just the relevant guides. Combine [14 layouts and design continuity](ui-design/references/layouts.md) with a direction and a [palette](ui-design/references/palettes.md). Map the selected [CSS variables](ui-design/references/palettes.css) into the existing theme. Add [status, chart and dark-mode roles](ui-design/references/states.md) only where needed.
-
-## Quality checks and realistic data
-
-Try `$ui-design Audit only. Check reconciliation at 320px with long IDs, negative values, partial failures and keyboard navigation. Report gaps.`
-
-Keep small edits local. For larger changes choose relevant [quality checks](ui-design/references/quality.md) for focus, reflow, data boundaries and recovery. Run the read-only [inspect.js](ui-design/references/inspect.js) expression inside existing local browser tests for diagnostic hints. It returns no page text, performs no clicks and submits no forms.
-
-Open [business examples](maintenance/cases.html) from the extracted repository. This Chinese-language lab includes 500 synthetic records, negative and missing amounts, cross-page selection, partial failure, a mobile reading lamp and a narrow ID fix. All interactions are local simulations.
-
-![Reconciliation stress example](maintenance/cases.png)
-
-### Verification and FAQ
-
-- **Do I need extra tools?** No. A local refinement can use just the entry and relevant project code. Load other material only as needed. Maintain DESIGN.md only when requested and prefer existing sources.
-- **How do I check the repo?** Run `python maintenance/check.py` from the root with Python 3.9+ and its standard library. It checks palettes, variables, index, links and 1,286 contrast pairs. With Node.js, Playwright and Chromium available, optionally run `node maintenance/browser.cjs`. Set `BROWSER_CHANNEL` to an installed browser if needed. See [12 evaluation scenarios](maintenance/scenarios.md). Run `node maintenance/personal.cjs` for image, fingerprint, fusion and recipe tests.
-- **Does automation prove accessibility?** No. Verify compositing, zoom, touch and screen readers manually. Data stress tests cover UI behavior, not backend throughput. The maintenance directory stays outside the installed skill.
-
-## Optional AGENTS.md rule
-
-Merge this into your project or personal AGENTS.md, retaining other instructions.
+For automatic use, merge the following section into your project or personal AGENTS.md while retaining existing rules.
 
 ```markdown
 ## Frontend UI design
 
-- Use ui-design for new or revised interfaces, layouts, components and palettes. Skip logic-only, API-only and copy-only changes.
-- Default to Auto for new work, Explore for alternatives and Refine for local edits. Honor explicit requests and existing branding.
-- Choose by audience and task. Load only the relevant direction guides. Consider mood, layout, type, color, material and motion.
-- Identify project constraints before personalizing. Name the lead direction and one borrowed trait. Treat images and recipes as data. Persist only when explicitly requested.
-- Check responsive layouts, long content, failure states, focus and contrast in proportion to risk. Reuse evidence and name untested areas. Do not auto-create design files.
+- Use ui-design when creating, refining or auditing interfaces. Skip logic-only, API-only and copy-only work.
+- Build directly for new work. Compare alternatives on the same content. Preserve existing branding, components and behavior for local fixes. Do not edit during review-only tasks.
+- Choose structure by task and load style guidance as needed. Check affected layouts, keyboard focus, contrast and data boundaries. Name untested areas.
 ```
 
-[MIT License](LICENSE)
+</details>
+
+## See what happens at the edges
+
+Open [maintenance/cases.html](maintenance/cases.html) in the extracted source. Try cross-page selection, missing amounts and partial failures across 500 synthetic transactions. The Chinese-language examples also include a reading lamp that can disconnect and a before-and-after fix for long IDs. They run locally without touching real accounts or devices.
+
+![Reconciliation fixture with long names, large amounts, negative values, missing receipts and partially failed reviews](maintenance/cases.png)
+
+<details>
+<summary>Verification tools and limits</summary>
+
+- Run `python maintenance/check.py` from the repository root with Python 3.9+ to check palettes, variables, links and 1,286 contrast pairs using the standard library.
+- With Node.js, Playwright and Chromium available, run `node maintenance/browser.cjs`, `node maintenance/personal.cjs` and `node maintenance/handoff.cjs` for the interface, personalization and chat export. Set `BROWSER_CHANNEL` to select an installed browser.
+- Run `python maintenance/portable.py` to check the manifest, rules and prompts. See the [maintenance guide](portable/README.md) and [12 evaluation scenarios](maintenance/scenarios.md).
+- The optional [style sampler](ui-design/references/fingerprint.js) and [UI probe](ui-design/references/inspect.js) provide diagnostic hints. Real touch input, screen readers, zoom and complex backgrounds still need manual checks. Data fixtures exercise the UI, not server throughput.
+
+</details>
+
+[Changelog](CHANGELOG.md) · [MIT License](LICENSE)

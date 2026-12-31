@@ -1,35 +1,96 @@
-# Universal UI Design 3.5.0
+# Universal UI Design
 
-简体中文 · [English](README.en.md) · [MIT](LICENSE) · [Changelog](CHANGELOG.md)
+简体中文 · [English](README.en.md) · [v3.5.0](https://github.com/lsjgg/universal-ui-design/releases/tag/v3.5.0) · [MIT](LICENSE)
 
-原 Codex UI Design 的跨平台版本。根据任务选择界面结构，从已有产品提取设计指纹，按需融合风格、分析参考图并验证可用性。仓库已更名为 `universal-ui-design`，技能名 `ui-design`、调用方式 `$ui-design` 和本地安装目录保持不变。
+**遮住 Logo，用户还能认出你的产品吗？**
 
-[下载技能 ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip) · [30 个客户端入口与安装说明](portable/README.md) · [中文短提示](portable/prompt.zh.md)
+Universal UI Design 是一款面向 AI 编程助手的跨平台 UI 去模板化设计 Skill。它先判断用户打开页面要做什么，再决定首屏放什么、视线怎么走、操作放在哪。给已有产品加页面时，它会沿用你的品牌、组件和交互习惯。
 
-## 选择使用方式
+[下载独立技能包](https://github.com/lsjgg/universal-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip) · [查看兼容与安装指南](portable/README.md) · [复制中文短提示](portable/prompt.zh.md)
 
-- **已有 Codex 用户**。沿用下方安装方法。仅需更新原目录，无需迁移或重复安装。
-- **支持 Agent Skills 的 GUI / CLI**。下载独立技能 ZIP，使用客户端提供的导入功能，或解压后将整个 `ui-design` 放进对应目录。Claude Code 使用 `.claude/skills/`，GitHub Copilot 使用 `.github/skills/`，Gemini CLI 使用 `.gemini/skills/`。共享目录和其他工具见[兼容表](portable/README.md)。
-- **只能用规则或聊天**。使用[规则片段](portable/RULES.md)，或点击离线预览的「带到其他 AI」，复制中英文提示词后补充任务。可附加当前 16 个颜色变量。无需模型能读本机文件。
+## 同一期杂志，三种界面
 
-![跨工具提示词与山海志预览](preview.png)
+下面是离线样例《山海志》同一期《岛屿来信》的实际界面。内容相同，读者、编辑和逛展的人需要的入口各不相同。
 
-## 先看效果
+![《岛屿来信》的三种移动端布局。阅读页用插画和导语开篇，校样页提供期次与封面安全区，选刊页用大号刊号和图形导航。](design-directions.png)
 
-[下载源码 ZIP](https://github.com/lsjgg/universal-ui-design/archive/refs/heads/main.zip)，解压后用浏览器打开 `ui-design/references/preview.html`。保留同目录的 CSS 和 JS 文件。无需安装依赖或启动服务。
+- **阅读**　插画、标题和导语依次出现，把翻页操作留在读完一段文字的位置。
+- **校样**　编辑先选期次，再打开封面安全区，核对图像裁切和出版信息。
+- **选刊**　让大号刊号和几何图形成为识别线索，底部直接切换专题。
 
-点击右上角 **个性化**。在《山海志》样例中选择主风格，借用另一种风格的标题、轮廓或交互提示，并调节疏密。试试“人文主义 + 东方美学的细线题签”。主风格和辅风格不同，有 56 种有序搭配。保留原有 8 种流派、22 套色板及 16 个颜色角色。
+**自己试一次。** 解压[技能包](https://github.com/lsjgg/universal-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip)，打开 `ui-design/references/preview.html`，手动选定一套配色，然后依次切换「人文主义」「数字工业」「实验艺术」。锁定配色后，信息层级和操作路径的差异更容易看清。整个预览可以离线使用。
 
-- **图片取色**。在本机选择 PNG、JPEG 或 WebP（最多 10 MiB）。浏览器估计最多 5 组色彩的占比、冷暖、明暗跨度与边缘密度。点击色块试用，标题色按实际预览背景校正。原图不会被上传或嵌入配方。
-- **设计配方**。复制 UI3 JSON，另开一次预览，粘贴并应用即可复用。只保存当前设计选择，不包含图片、文件名、页面内容或个人身份。无效输入不会覆盖已有设置。刷新页面前需自行保留想复用的配方。
-- 同一组虚构期刊可按文章阅读、按目录检索、查看封面校样、收藏或按季节浏览。
-- 默认根据流派匹配配色。手动选择一套后再切换流派，就能单独比较布局、字体和交互。选回“跟随流派”恢复自动匹配。
-- 可切换中英文，点击色块复制色值，展开下方区域查看全部 16 个变量。收藏仅用于当前预览。
-- 试试暗色模式、业务状态和“复制全部 CSS”。可见焦点与筛选结果会跟随当前选择和语言。
+## 去模板化，从用户要做的事开始
+
+试着把「对账页做得高级一点」换成下面这条需求。
+
+```text
+$ui-design 设计一个每天要核对 500 笔流水的工作台。
+先让我发现账面和实收的差异，再逐笔复核。切换记录时保留筛选和滚动位置。
+```
+
+复核人员打开页面，应该先看到**未匹配的记录**。账面金额和实收金额并排，差额保留正负号，复核按钮就在手边。欢迎横幅和四张统计卡片如果把这些内容挤出首屏，就该让位。能帮助识别异常、表达品牌或组织独立操作的视觉元素则值得保留。
+
+| 你遇到的问题 | Skill 会怎样处理 |
+| --- | --- |
+| 每次新建页面都像同一套后台 | 从[14 种信息布局](ui-design/references/layouts.md)中按任务选择。逐笔核对用并排比较，批量审核突出选中范围，长文阅读优先安排节奏。 |
+| 新加一页，像换了一个产品 | 提取[设计指纹](ui-design/references/identity.md)，对照主题、相邻页面和真实组件，确认哪些字号、行高、颜色和交互必须延续。 |
+| 想要个性，又担心影响效率 | **风格融合**让主风格负责结构，只借一个局部特征。例如保留工业风表格与数字对齐，只给月报标题借用杂志排版。 |
+| 喜欢一张照片的氛围，说不出设计术语 | 将可见的留白、比例、明暗和节奏转成界面选择。离线取色能给出候选强调色，并按预览背景校正标题对比度。 |
+| 设计稿很漂亮，上线就被数据撑坏 | 根据改动范围做[界面验收](ui-design/references/quality.md)，检查长文本、空值、负数、部分失败、窄屏重排、键盘焦点和错误恢复。 |
+
+## 选择工作方式
+
+以下示例使用 Codex 的 `$ui-design`。其他客户端可通过技能选择器调用，或直接描述任务。
+
+| 模式 | 什么时候用 | 可以直接这样说 |
+| --- | --- | --- |
+| **Auto 自动** | 从零开始，直接实现 | `做一个手机阅读灯控制页。单手可调亮度，设备断连时解释原因，重连后保留设置。` |
+| **Explore 探索** | 想比较几个方向，默认三种 | `为同一件馆藏做三个详情页方案。保留图片、说明和放大功能，改变阅读顺序与操作位置，推荐一个。` |
+| **Refine 精修** | 局部修改，保护已有行为 | `只修手机上长订单号挤掉复制按钮的问题。保留品牌色、路由和复制逻辑。` |
+
+也可以**只审查，不改代码**。例如 `$ui-design 审查这个结算页，按影响列出问题、复现步骤和未测项。不要修改文件。`
+
+## 把喜欢的方向留给下一个页面
+
+**8 种设计流派和 22 套配色**可以独立选择，每套配色定义 16 个颜色角色。选择一种主风格，再从其他流派借用一个特征，共有 56 种搭配。
+
+| 想让用户…… | 可参考的设计方向 |
+| --- | --- |
+| 快速查找或精确复核 | [极简主义](ui-design/references/minimal.md) 用对齐和间距帮助扫描。[数字工业](ui-design/references/industrial.md) 让列表、参数与异常联动。 |
+| 沉浸阅读或观察细节 | [人文主义](ui-design/references/editorial.md) 安排图文节奏。[东方美学](ui-design/references/east-asian.md) 给主体留出观察空间。 |
+| 做出选择或自然探索 | [现代商业](ui-design/references/commercial.md) 交代条件、成本和下一步。[自然主义](ui-design/references/organic.md) 借用环境与季节线索。 |
+| 记住作品或操控对象 | [实验艺术](ui-design/references/experimental.md) 突出一个鲜明特征。[未来主义](ui-design/references/futurist.md) 围绕对象保持控制区稳定。 |
+
+在离线预览里打开 **个性化**，选择借用特征与疏密。可用本地 PNG、JPEG 或 WebP 图片取色（最大 10 MiB），查看最多五组颜色的估计占比、冷暖、明暗与边缘密度。图片只在浏览器本地处理，统计结果需要结合原图判断。
+
+- **跨会话复用**　复制 UI3 设计配方，下次粘贴并应用。配方只记录视觉选择，不包含原图、文件名或业务数据。刷新前请自行保存。
+- **跨工具使用**　点击「带到其他 AI」，复制当前方向的中文或英文提示词。需要精确传色时再勾选附加颜色变量。
+- **跨页面延续**　已有项目以实际设计规范为准。指纹默认只在当前任务中使用，明确要求后才记录到项目设计文档。
+
+[查看完整预览界面](preview.png) · [配色索引](ui-design/references/palettes.md) · [CSS 变量](ui-design/references/palettes.css) · [业务状态、图表与暗色模式](ui-design/references/states.md)
 
 ## 安装与升级
 
-从[源码 ZIP](https://github.com/lsjgg/universal-ui-design/archive/refs/tags/v3.5.0.zip) 解压的根目录执行以下命令，任选一种。将路径换成已有项目目录。以 Claude Code 为例。
+**Codex 用户**可以直接发送下面这句。
+
+```text
+使用 $skill-installer 从 https://github.com/lsjgg/universal-ui-design/tree/main/ui-design 安装 ui-design
+```
+
+| 使用环境 | 推荐入口 |
+| --- | --- |
+| 支持导入 Skill 的客户端 | 下载[独立技能 ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v3.5.0/ui-design-v3.5.0.zip)，按客户端要求导入或解压。 |
+| Claude Code、GitHub Copilot、Gemini CLI、Cursor 等 | 按[30 个客户端配置与共享目录](portable/README.md)选择一个安装位置，复制完整的 `ui-design` 文件夹。 |
+| 支持项目规则的编辑器 | 合并[精简规则](portable/RULES.md)，或采用兼容指南中的专用模板。 |
+| 普通聊天窗口 | 复制[中文短提示](portable/prompt.zh.md)或[英文短提示](portable/prompt.en.md)，再附上任务、截图或必要代码。 |
+
+日常使用**无强制运行依赖**。[核心指令](ui-design/SKILL.md)按需读取相关指南。小改动可跳过流派库、配色表和预览。Codex 与 OpenCode 已实测技能识别，其余配置验证了安装路径。可用能力取决于客户端、模型和权限。
+
+<details>
+<summary>命令行安装、原 Codex 用户升级及自动调用</summary>
+
+从[完整源码](https://github.com/lsjgg/universal-ui-design/archive/refs/heads/main.zip)解压后的根目录运行其中一条命令。以下以 Claude Code 为例，请换成已有项目目录。
 
 ```powershell
 .\portable\install.ps1 -Target claude -Project "D:\your project"
@@ -39,79 +100,34 @@
 sh portable/install.sh claude --project "/path/to/project"
 ```
 
-支持预演和安装后比对，不自动覆盖冲突文件。用 `shared` 选择 `.agents/skills/`。安装目录兼容不表示所有版本均已实机验证，云端、视觉、文件和浏览器访问取决于宿主。
+安装器支持预演和文件比对，遇到冲突会停止。使用 `shared` 可以选择 `.agents/skills/`。原 Codex UI Design 用户可继续使用 `~/.codex/skills/ui-design/` 或自定义 `CODEX_HOME` 下的 `skills/ui-design/`。先保留自定义内容，再更新整个技能文件夹，避免重复安装。新开会话，必要时重启客户端。
 
-在 Codex 中也可以直接发送以下请求。
-
-```text
-使用 $skill-installer 从 https://github.com/lsjgg/universal-ui-design/tree/main/ui-design 安装 ui-design
-```
-
-Codex 手动安装时，将解压后的整个 `ui-design` 目录放入 `~/.codex/skills/`，或自定义 `CODEX_HOME` 下的 `skills`。确认路径为 `skills/ui-design/SKILL.md`。安装后开一个新对话。若列表未刷新，重启 Codex。
-
-**升级**。保留自己的修改，更新整个 `ui-design` 文件夹。仅替换 SKILL.md 会遗漏指南和预览资源。Codex 沿用 `$ui-design` 及三种原有模式。
-
-## 三种用法
-
-以下示例使用 Codex 语法。其他客户端可用各自的技能选择器或直接描述任务。
-
-| 模式 | 适用场景 | 示例 |
-| --- | --- | --- |
-| Auto 自动 | 新建，默认直接实现 | `$ui-design 做一个财务对账页。每天处理数百行，先看差额和未匹配项。` |
-| Explore 探索 | 需要多个设计方向，默认三种 | `$ui-design Explore 给博物馆藏品页做三个方案，图文内容保持相同，比较阅读顺序和交互。` |
-| Refine 精修 | 局部修改，默认保留现有设计 | `$ui-design Refine 改善手机上的长标题和按钮层级。保留品牌色、路由和业务逻辑。` |
-
-## 三种个性化请求
-
-- **指纹**　`$ui-design 读现有表格和详情页，找出不能变的品牌、字号、行高与交互规则。沿用它们新增客户详情页。不要写设计文档。`
-- **融合**　`$ui-design 保留工业风对账工作台，只给月报标题借用杂志排版。金额对齐、键盘路径与状态色保持不变。`
-- **参考图**　`$ui-design 从附图的雾景提取留白、明暗和节奏，设计原创的展览页。说明哪些来自观察，哪些是设计判断。`
-
-[设计指纹](ui-design/references/identity.md) 是项目约定的摘要，默认只用于当前任务。若明确要求跨会话保留，优先更新项目已有设计规范。可选[只读采样脚本](ui-design/references/fingerprint.js) 仅汇总可见元素的样式。采样值需要与实际组件和主题源核对。图片统计为近似结果，图像含义和构图仍需结合可见参考判断。离线预览无需运行采样脚本。
-
-## 如何选型
-
-| 流派 | 设计判断 |
-| --- | --- |
-| [极简主义](ui-design/references/minimal.md) | 高频查找，用行列对齐和留白缩短扫描路径 |
-| [人文主义](ui-design/references/editorial.md) | 内容阅读，用主图、标题、导语和注释安排节奏 |
-| [东方美学](ui-design/references/east-asian.md) | 器物与人文展陈，优先保留主体比例与观察空间 |
-| [数字工业](ui-design/references/industrial.md) | 工程校验或排查，联动记录、参数与选中状态 |
-| [现代商业](ui-design/references/commercial.md) | 对客服务，把条件、代价和下一步放在一起 |
-| [自然主义](ui-design/references/organic.md) | 旅行与自然观察，从地点、光线或季节组织内容 |
-| [实验艺术](ui-design/references/experimental.md) | 展览和作品发布，保留清晰导航，突出一个视觉特征 |
-| [未来主义](ui-design/references/futurist.md) | 空间与设备操作，以稳定的控制区承托核心对象 |
-
-[技能入口](ui-design/SKILL.md) 按需读取相关指南。[14 种布局与设计延续](ui-design/references/layouts.md) 可独立搭配流派和[配色](ui-design/references/palettes.md)。在现有主题中映射选中的一套 [CSS 变量](ui-design/references/palettes.css)，按需补充[业务状态、图表和暗色](ui-design/references/states.md)。
-
-## 界面自检与数据压力测试
-
-试试 `$ui-design 只审查对账页。用 320px、长编号、负数、部分失败和键盘操作验证，标明未测项。`
-
-轻量改动只检查受影响控件。整页改版按风险选择[视觉验收](ui-design/references/quality.md)，覆盖焦点遮挡、窄屏重排、数据边界、可读性和异常恢复。只读 [inspect.js](ui-design/references/inspect.js) 可在已有本地浏览器测试里检查当前画面。它返回定位线索，不采集页面文案，不会自动点击或提交。
-
-[业务样例](maintenance/cases.html) 可随源码离线打开。对账样例用 500 笔合成数据演示大额、负值、空值、跨页选择和部分失败。另有移动端阅读灯和长编号修复前后对比。所有操作只在本地模拟，不连接真实账户或设备。
-
-![对账页压力测试](maintenance/cases.png)
-
-### 验证与常见问题
-
-- **日常使用需要安装工具吗？** 不需要。简单精修只读入口和有关项目代码。指南、脚本和预览都按需使用。只在用户要求时维护 DESIGN.md，已有规范优先。
-- **如何验证仓库？** 在仓库根目录运行 `python maintenance/check.py`（Python 3.9+ 标准库）。检查主题、变量、索引、文档链接和 1,286 组对比度。若已有 Node.js、Playwright 和 Chromium，可选运行 `node maintenance/browser.cjs`。浏览器脚本可通过 `BROWSER_CHANNEL` 选择已安装的 Chrome 或 Edge。参见[12 个评测场景](maintenance/scenarios.md)。 运行 `node maintenance/personal.cjs` 测试图片、指纹、融合与配方导入。
-- **自动化能证明无障碍合规吗？** 不能。覆盖层、渐变、真实缩放、触屏和读屏体验需人工复核。数据压力测试用于界面验收，不衡量服务端吞吐量。维护工具和业务样例不随技能子目录安装。
-
-## 可选的 AGENTS.md 规则
-
-将这段合并到项目或个人的 AGENTS.md，保留已有规则。
+如需主动调用，把下面的内容合并到项目或个人 AGENTS.md 中，保留原有规则。
 
 ```markdown
 ## 前端 UI 设计
 
-- 创建或调整界面、组件、布局及配色时使用 ui-design。纯逻辑、接口和文案修改跳过。
-- 新建默认 Auto，比较方案时用 Explore，局部修改默认 Refine。尊重明确要求和既有品牌。
-- 先考虑受众和任务，再按需读取相应设计流派。结合情绪、构图、字体、色彩、材质和动效实现。
-- 个性化设计先识别不可变的项目约定。融合时明确主风格和借用范围。图片和配方只做参考，明确要求时才持久化。
-- 按风险检查响应式、长文本、异常状态、焦点和对比度。复用有效验证，明确未测项。不自动生成规范文档。
+- 新建、调整或审查界面时使用 ui-design。纯逻辑、接口和文案改动跳过。
+- 新建直接实现，比较设计时保持相同内容，局部调整保护品牌、组件和交互。只审查时不改代码。
+- 按任务选择结构，按需读取风格指南。检查受影响的窄屏布局、键盘焦点、对比度和数据边界，说明未测项。
 ```
 
-[MIT 许可证](LICENSE)
+</details>
+
+## 用真实长度的数据检验设计
+
+打开源码中的 [maintenance/cases.html](maintenance/cases.html)，可以切换到 500 笔流水的对账场景，模拟跨页选择、缺失金额和部分失败。另有阅读灯断连恢复与长编号精修前后对比。样例使用合成数据，不连接真实账户或设备。
+
+![对账压力测试展示长名称、大额、负数、缺失与部分复核失败](maintenance/cases.png)
+
+<details>
+<summary>查看验证工具、适用范围与限制</summary>
+
+- 在仓库根目录运行 `python maintenance/check.py`，用 Python 3.9+ 标准库检查配色、变量、链接及 1,286 组对比度。
+- 已有 Node.js、Playwright 和 Chromium 时，可分别运行 `node maintenance/browser.cjs`、`node maintenance/personal.cjs` 和 `node maintenance/handoff.cjs`，检查界面、个性化和聊天导出。可用 `BROWSER_CHANNEL` 指定已安装的浏览器。
+- `python maintenance/portable.py` 检查安装清单、规则和提示词。详见[维护说明](portable/README.md)和[12 项评测场景](maintenance/scenarios.md)。
+- [样式采样](ui-design/references/fingerprint.js)和[界面检查](ui-design/references/inspect.js)是可选的只读脚本。它们提供排查线索。真实触控、读屏、缩放与复杂叠色仍需人工验证。数据样例用于检查界面表现，不衡量服务器吞吐量。
+
+</details>
+
+[版本记录](CHANGELOG.md) · [MIT 许可证](LICENSE)
