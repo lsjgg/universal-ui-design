@@ -1,6 +1,6 @@
 interface:
-  display_name: "UI Design · 个性化设计与验收"
-  short_description: "提取项目设计指纹与图片灵感，融合界面风格，保留既有品牌并按需验收"
-  default_prompt: "使用 $ui-design 结合项目规范和提供的参考设计界面，保留核心交互并检查可读性。"
+  display_name: "Universal UI Design · 跨平台设计"
+  short_description: "跨工具沿用项目风格，支持界面创建、个性化融合、局部精修与质量验收"
+  default_prompt: "使用 $ui-design 结合当前项目和可用工具设计界面，保留品牌与核心操作，并说明实际验证结果。"
 policy:
   allow_implicit_invocation: true
