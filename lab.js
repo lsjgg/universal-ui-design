@@ -54,7 +54,7 @@
       run:['检查代码','Check code'],example:['加载示例','Load example'],guide:['查看命令行与自动验收用法 ↗','CLI and visual test guide ↗']
     };
     for(const [id,pair] of Object.entries(terms)) el(id).textContent=t(...pair);
-    el('home').href = './index.html#gallery'+(en?'?lang=en':'');
+    el('home').href = './index.html#home?lang='+(en?'en':'zh');
     el('kind').setAttribute('aria-label',t('输入类型','Source type'));
     document.title = el('title').textContent+' · Universal UI Design';
     compare();

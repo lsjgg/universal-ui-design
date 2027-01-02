@@ -1,16 +1,33 @@
 # Universal UI Design
 
-[简体中文](README.md) · English · [v4.0.0](https://github.com/lsjgg/universal-ui-design/releases/tag/v4.0.0) · [skills.sh](https://skills.sh/lsjgg/universal-ui-design/ui-design) · [MIT](LICENSE)
+[简体中文](README.md) · English　　[Website](https://lsjgg.github.io/universal-ui-design/#home?lang=en) · [Gallery](https://lsjgg.github.io/universal-ui-design/#gallery?lang=en) · [UI checks](https://lsjgg.github.io/universal-ui-design/audit.html?lang=en) · [v4.0.0](https://github.com/lsjgg/universal-ui-design/releases/tag/v4.0.0) · [MIT](LICENSE)
 
-**Cover the logo. Would people still recognize your product?**
+**Give your UI a voice of its own.** This open-source skill helps Codex, Claude Code and other coding agents choose a layout for the task, follow your existing design system and catch visual regressions.
 
-Universal UI Design helps AI coding agents break out of generic layouts. It starts with what people came to do, then decides what belongs on the first screen, where the eye should go and which action should be within reach. On an existing product, it carries your brand, components and interaction patterns into the next screen.
+**One prompt, one refund posted backwards.** The receipt says −€86. The ledger says +€86. Would you start with the totals or compare the amounts next to the receipt?
 
-[Live gallery](https://lsjgg.github.io/universal-ui-design/#gallery?lang=en) · [Business cases](https://lsjgg.github.io/universal-ui-design/#expenses?lang=en) · [Download the skill](https://github.com/lsjgg/universal-ui-design/releases/download/v4.0.0/ui-design-v4.0.0.zip) · [Find your client](portable/README.md) · [Copy the English prompt](portable/prompt.en.md)
+[![Same-model expense review screens. Without the skill, the table footer shows a €172 discrepancy. With the skill, −86 and +86 appear side by side below the receipt.](comparison.png)](https://lsjgg.github.io/universal-ui-design/#compare?lang=en)
+
+[Compare full-size screens](https://lsjgg.github.io/universal-ui-design/#compare?lang=en) · [Try the interactive case](https://lsjgg.github.io/universal-ui-design/#expenses?lang=en) · [Source without the skill](baseline.html) · [Source with the skill](guided.html)
+
+<details>
+<summary>Copy the original prompt and see how the samples were generated</summary>
+
+```text
+Design the expense review screen for a finance team. Show five travel claims in EUR, including a refund of −86.00 posted as +86.00 and a missing amount. Help the reviewer spot the error, check the evidence and flag the claim.
+```
+
+We ran the same model once in each of two independent contexts. A used no design skill. B loaded `ui-design` v4.0.0. Both were asked for a static English HTML/CSS screen with system fonts and no external assets. The same browser rendered the original outputs at 1200 × 800. Names, dates and other unspecified data are synthetic and vary between runs. Both found the €172 difference. This example illustrates a layout choice. It cannot establish performance across tasks.
+
+</details>
+
+### Install
 
 ```sh
 npx skills add lsjgg/universal-ui-design --skill ui-design
 ```
+
+[Standalone ZIP](https://github.com/lsjgg/universal-ui-design/releases/download/v4.0.0/ui-design-v4.0.0.zip) · [Client guide](portable/README.md) · [Chat prompt](portable/prompt.en.md) · [skills.sh](https://skills.sh/lsjgg/universal-ui-design/ui-design)
 
 Run this in the target project. Select a client and installation scope when prompted. Node.js and npx are needed only for this route. The [Skills CLI](https://skills.sh/docs/cli) collects anonymous installation telemetry by default. Set `DISABLE_TELEMETRY=1` to opt out. The ZIP and manual routes remain available.
 

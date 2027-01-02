@@ -64,6 +64,7 @@ function labels(){
  if(view==='refine')repair();
  document.title='Universal UI Design · '+
    (isCase?$('caseNav').querySelector('[aria-current]').textContent:$(view==='install'?'tabInstall':'tabGallery').textContent);
+ projectHome.display(view,en());
 }
 // Published ECB reference rates, expressed as foreign currency per euro.
 // Claims are invented. All calculations use integer minor units, rounded half away from zero.
@@ -174,8 +175,9 @@ function repair(){
 }
 function route(){
  const [key,query]=location.hash.slice(1).split('?');
- view=channels.includes(key)||key==='install'?key:'gallery';
+ view=channels.includes(key)||['install','gallery','compare'].includes(key)?key:'home';
  const params=new URLSearchParams(query);
+ if(!key && !location.hash) params.set('lang',navigator.language.startsWith('zh')?'zh':'en');
  if(params.has('lang')){
   document.documentElement.lang=params.get('lang')==='en'?'en':'zh-CN';
   renderMenu();
@@ -192,6 +194,10 @@ function route(){
   }catch{warning=t('分享配方无效，保留当前设计。','Invalid shared recipe. Kept the current settings.')}
  }
  render();labels();
+ if(view==='compare') {
+  $('compare').scrollIntoView();
+  $('compare').focus({preventScroll:true});
+ } else window.scrollTo(0,0);
  if(warning){$('linkPanel').hidden=false;$('shareText').textContent=warning;$('shareUrl').hidden=true}
 }
 $('share').onclick=async()=>{

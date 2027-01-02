@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-ui="navy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense review · Daybook</title>
+<style>
+[data-ui="navy"] {
+  --canvas:#f3f4f7; --surface:#fff; --selected:#e4eaf3;
+  --ink:#17263a; --muted:#526077; --line:#d6dde6; --control:#74839a;
+  --primary:#233d60; --on-primary:#fff; --primary-hover:#1c3150;
+  --primary-pressed:#12243d; --accent:#775419; --focus:#233d60;
+  --nav:#14253d; --on-nav:#fff; --nav-accent:#e7c585;
+  --success:#24543c; --warning:#704000; --danger:#922420; --danger-bg:#ffeae7;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; color:var(--ink); background:var(--surface);
+  font:15px/1.4 "Segoe UI",Arial,sans-serif; font-variant-numeric:tabular-nums;
+  min-width:1200px;
+}
+h1,h2,h3,p,dl,dd,figure { margin:0 }
+svg { flex:none; display:block }
+.i {
+  width:20px; height:20px; fill:none; stroke:currentColor;
+  stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round;
+}
+.line { display:flex; align-items:center }
+.spread { display:flex; align-items:center; justify-content:space-between }
+.sprites { position:absolute; width:0; height:0 }
+.mast { height:64px; padding:0 36px; background:var(--nav); color:white }
+.brand { gap:10px; font-weight:650; font-size:22px; letter-spacing:-.65px }
+.path { gap:13px; margin-left:25px; padding-left:25px; color:#d7dfea; border-left:1px solid #536278; font-size:14px }
+.path .i { width:15px; color:#95a4b7 }
+.account { gap:11px; font-size:14px; font-weight:500 }
+.account small { font-size:13px; color:#d7dfea; font-weight:400; padding-right:22px; margin-right:10px; border-right:1px solid #536278 }
+.avatar { display:grid; place-items:center; height:32px; width:32px; border-radius:50%; background:var(--selected); color:var(--primary); font-size:13px; font-weight:650 }
+main { display:grid; grid-template-columns: minmax(738px,1fr) 462px; min-height:calc(100vh - 64px) }
+.intro { height:142px; padding:35px 36px 0 }
+h1 { font-size:34px; line-height:44px; letter-spacing:-1.25px; font-weight:650 }
+.period { gap:8px; font-size:14px; font-weight:500; color:var(--muted) }
+.period .i { height:17px; width:17px }
+.meta { margin-top:9px; color:var(--muted); gap:13px }
+.meta b { font-weight:600; color:var(--ink) }
+.dot { display:block; width:3px; height:3px; background:var(--control); border-radius:50% }
+table { border-spacing:0; table-layout:fixed; width:100%; text-align:left; white-space:nowrap; border-top:1px solid var(--line) }
+td,th { padding:0; border-bottom:1px solid var(--line) }
+thead th { height:46px; font-size:13px; font-weight:600; color:var(--muted) }
+tbody th,tbody td { height:99px; font-weight:400 }
+td:first-child, th:first-child { padding-left:36px }
+td:last-child, th:last-child { padding-left:35px }
+th:nth-child(3),th:nth-child(4),td:nth-child(3),td:nth-child(4) { text-align:right }
+.claim { gap:15px }
+.claim .i { width:23px; height:23px; stroke-width:1.65; color:var(--muted) }
+.claim strong { font-weight:600 }
+tbody small { margin-top:4px; display:block; color:var(--muted); font-size:13px }
+td:nth-child(3),td:nth-child(4) { font-size:16px; font-weight:500 }
+.check { position:relative; gap:7px; font-size:14px; font-weight:500; color:var(--success) }
+.check .i { width:17px; height:17px; stroke-width:2 }
+.missing,.check.warn { color:var(--warning); font-size:14px }
+.picked { background:var(--selected) }
+.picked th { box-shadow:inset 4px 0 0 var(--primary) }
+.picked .claim .i { color:var(--primary) }
+.picked td:nth-child(3), .picked td:nth-child(4) { font-weight:650 }
+.error,.picked td:nth-child(4) { color:var(--danger) }
+.picked .check { font-weight:600 }
+.check .arrow { position:absolute; right:17px; width:18px; height:18px; color:var(--primary) }
+aside { padding:38px 36px 38px 35px; border-left:1px solid var(--line); background:var(--canvas) }
+h2 { font-size:23px; line-height:32px; font-weight:650; letter-spacing:-.65px }
+.ref { font-size:14px; color:var(--muted); font-weight:600 }
+.file { gap:7px; margin-top:8px; font-size:14px; line-height:20px; color:var(--muted) }
+.file .i { width:16px; height:16px }
+.paper {
+  width:350px; margin:24px auto 0; background:#fff;
+  filter:drop-shadow(0 1px 1px #16273c20) drop-shadow(0 5px 9px #16273c10);
+  color:#202a33; font:14px/1.35 Consolas,"Courier New",monospace;
+  padding:22px 24px 16px; position:relative;
+}
+.edge { position:absolute; bottom:-5px; left:0; width:100%; height:5px }
+.ticket-head { padding-bottom:17px; border-bottom:1px dashed #96a0a7 }
+.rail { gap:7px; font:bold italic 19px/24px Arial,sans-serif; letter-spacing:-.8px; color:#1b433d }
+.ticket-head span { font-weight:bold; font-size:12px; letter-spacing:1px }
+.details { padding:13px 0 }
+.details div { line-height:26px }
+.details dt { color:#4d5860 }
+.refund { border-top:1px dashed #96a0a7; padding-top:13px; font-size:15px; font-weight:bold }
+.refund mark { color:#202a33; padding:1px 5px; font-size:19px; background:#ffecae }
+.barcode { margin:17px auto 0; width:176px; height:29px; color:#29333b }
+.diagnosis { margin-top:39px }
+h3 { font-size:19px; font-weight:650; gap:9px; line-height:27px; letter-spacing:-.4px }
+h3 .i { color:var(--danger); height:21px; width:21px; stroke-width:2 }
+.pair { display:grid; grid-template-columns:1fr 1fr; margin-top:20px }
+.pair div+div { border-left:1px solid #c8d0db; padding-left:28px }
+.pair dt { font-size:14px; color:var(--muted) }
+.pair dd { margin-top:3px; font-size:26px; line-height:34px; letter-spacing:-.6px; font-weight:600 }
+.impact { margin-top:15px; font-size:15px; color:var(--muted) }
+.impact strong { color:var(--ink); font-weight:600 }
+.action { margin-top:25px; padding-top:23px; border-top:1px solid #cbd3df }
+.flag { display:flex; gap:9px; justify-content:center; align-items:center; height:48px; position:relative; background:var(--primary); color:white; font-size:16px; font-weight:600; border-radius:7px; cursor:pointer }
+.flag input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer }
+.flag:hover { background:var(--primary-hover) }
+.flag:active { background:var(--primary-pressed) }
+.flag:focus-within { outline:3px solid var(--focus); outline-offset:3px }
+.remove,.flagged { display:none }
+.flag input:checked ~ .add,.flag:has(input:checked) .add, main:has(#flag:checked) .arrow { display:none }
+.flag input:checked ~ .remove,main:has(#flag:checked) .flagged { display:inline }
+.flagged { color:var(--primary); font-weight:600 }
+.flag input:checked ~ svg { fill:currentColor }
+</style>
+</head>
+<body>
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+  <symbol id="stay" viewBox="0 0 24 24"><path d="M2 19v-8h20v8M2 16h20M5 11V5h14v6M8 11V8h3v3m2 0V8h3v3"/></symbol>
+  <symbol id="rail" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="15.5" rx="3.2"/><path d="M5 11h14M5 6h14M8 14.5h.5m7 0h.5M8.5 18 5 22m10.5-4 3.5 4M7 20h10"/></symbol>
+  <symbol id="taxi" viewBox="0 0 24 24"><path d="m3 12 2.6-6h12.8l2.6 6v6H3zm0 0h18M5 18v2m14-2v2M6 15h1m10 0h1M3 11l-1-1m19 1 1-1M10 3h4"/></symbol>
+  <symbol id="meal" viewBox="0 0 24 24"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18m12 0V3c-3 1.5-4 5.5-4 10h4"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="m4 16 3 1 4-5-8-5 2-2 10 3 4-4c3-3 5 0 2 3l-4 4 2 9-2 2-4-8-5 4 1 3-1 1-5-5z"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
+  <symbol id="issue" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.4v5.8m0 3.3v.1"/></symbol>
+  <symbol id="warn" viewBox="0 0 24 24"><path d="M10.5 4a1.7 1.7 0 0 1 3 0l8 14a1.7 1.7 0 0 1-1.5 2.5H4A1.7 1.7 0 0 1 2.5 18zM12 9v4.3m0 3.3v.1"/></symbol>
+  <symbol id="clip" viewBox="0 0 24 24"><path d="m20 11-9 9a5.3 5.3 0 0 1-7.5-7.5l10-10A3.7 3.7 0 0 1 19 8L9 18a2 2 0 0 1-3-3l9-9"/></symbol>
+  <symbol id="flag-icon" viewBox="0 0 24 24"><path d="M5 21V4c6-4 8 4 15 0v10c-7 4-9-4-15 0"/></symbol>
+</svg>
+<header class="mast spread">
+  <div class="line">
+    <div class="brand line">
+      <svg width="31" height="30" viewBox="0 0 31 30" aria-hidden="true"><path d="M1 3 13.5 9v19L1 22z" fill="#fff"/><path d="M17 9 30 2.7v7.5l-13 6.3zm0 11.4 13-6.3v7.5L17 28z" fill="var(--nav-accent)"/></svg>
+      Daybook
+    </div>
+    <div class="path line">Finance <svg class="i" aria-hidden="true"><use href="#chevron"/></svg> Expenses</div>
+  </div>
+  <div class="account line"><small>Sample data</small><span class="avatar" aria-hidden="true">HL</span>Hannah Lee</div>
+</header>
+<main>
+  <section aria-labelledby="title">
+    <div class="intro">
+      <div class="spread">
+        <h1 id="title">Expense review</h1>
+        <div class="period line"><svg class="i" aria-hidden="true"><use href="#calendar"/></svg>June 2026</div>
+      </div>
+      <div class="meta line">5 travel claims <span class="dot"></span><b>2 need review</b></div>
+    </div>
+    <table aria-label="June travel claims in EUR">
+      <colgroup><col style="width:27%"><col style="width:18%"><col style="width:15%"><col style="width:16%"><col style="width:24%"></colgroup>
+      <thead><tr><th scope="col">Claim</th><th scope="col">Employee</th><th scope="col">Receipt (EUR)</th><th scope="col">Posted (EUR)</th><th scope="col">Check</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row"><div class="claim line"><svg class="i" aria-hidden="true"><use href="#stay"/></svg><div><strong>Hotel stay</strong><small>TR-4029</small></div></div></th>
+          <td>Luca Rossi<small>13 Jun</small></td><td>+284.00</td><td>+284.00</td>
+          <td><span class="check line"><svg class="i" aria-hidden="true"><use href="#ok"/></svg>Matched</span></td>
+        </tr>
+        <tr class="picked" aria-current="true">
+          <th scope="row"><div class="claim line"><svg class="i" aria-hidden="true"><use href="#rail"/></svg><div><strong>Rail refund</strong><small>TR-4028<span class="flagged"> · Flagged</span></small></div></div></th>
+          <td>Nina Weber<small>12 Jun</small></td><td>−86.00</td><td>+86.00</td>
+          <td><span class="check line error"><svg class="i" aria-hidden="true"><use href="#issue"/></svg>Sign error<svg class="i arrow" aria-hidden="true"><use href="#chevron"/></svg></span></td>
+        </tr>
+        <tr>
+          <th scope="row"><div class="claim line"><svg class="i" aria-hidden="true"><use href="#taxi"/></svg><div><strong>Airport taxi</strong><small>TR-4027</small></div></div></th>
+          <td>Owen Reed<small>11 Jun</small></td><td>+42.50</td><td>+42.50</td>
+          <td><span class="check line"><svg class="i" aria-hidden="true"><use href="#ok"/></svg>Matched</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><div class="claim line"><svg class="i" aria-hidden="true"><use href="#meal"/></svg><div><strong>Travel meal</strong><small>TR-4026</small></div></div></th>
+          <td>Mia Chen<small>10 Jun</small></td><td>+31.20</td><td><span class="missing">Missing</span></td>
+          <td><span class="check line warn"><svg class="i" aria-hidden="true"><use href="#warn"/></svg>Incomplete</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><div class="claim line"><svg class="i" aria-hidden="true"><use href="#plane"/></svg><div><strong>Flight</strong><small>TR-4025</small></div></div></th>
+          <td>David Silva<small>09 Jun</small></td><td>+196.80</td><td>+196.80</td>
+          <td><span class="check line"><svg class="i" aria-hidden="true"><use href="#ok"/></svg>Matched</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <aside aria-labelledby="evidence">
+    <div class="spread"><h2 id="evidence">Claim evidence</h2><span class="ref">TR-4028</span></div>
+    <p class="file line"><svg class="i" aria-hidden="true"><use href="#clip"/></svg>nordbahn-refund-4028.pdf</p>
+    <figure class="paper" aria-label="Rail refund receipt for TR-4028">
+      <div class="ticket-head spread">
+        <div class="rail line">
+          <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path fill="currentColor" d="m0 19 7-16h6l4 9 4-9h7l-7 16h-6l-4-9-4 9z"/></svg>Nordbahn
+        </div>
+        <span>REFUND RECEIPT</span>
+      </div>
+      <dl class="details">
+        <div class="spread"><dt>Reference</dt><dd>NB-73812</dd></div>
+        <div class="spread"><dt>Issued</dt><dd>12 Jun 2026</dd></div>
+        <div class="spread"><dt>Passenger</dt><dd>Nina Weber</dd></div>
+        <div class="spread"><dt>Route</dt><dd>Berlin → Hamburg</dd></div>
+      </dl>
+      <div class="refund spread">Refund (EUR)<mark>−86.00</mark></div>
+      <svg class="barcode" viewBox="0 0 176 29" aria-hidden="true">
+        <path stroke="currentColor" d="M.5 0v29m4-29v29m8-29v29m3-29v29m7-29v29m4-29v29m4-29v29m10-29v29m3-29v29m10-29v29m3-29v29m8-29v29m4-29v29m13-29v29m3-29v29m6-29v29m9-29v29m3-29v29m4-29v29m7-29v29m8-29v29m3-29v29m11-29v29m8-29v29m4-29v29m9-29v29m6-29v29m8-29v29m4-29v29"/>
+        <path stroke="currentColor" stroke-width="3" d="M8 0v29m11-29v29m16-29v29m13-29v29m13-29v29m12-29v29m4-29v29m18-29v29m15-29v29m8-29v29m12-29v29m10-29v29m13-29v29m14-29v29"/>
+      </svg>
+      <svg class="edge" aria-hidden="true"><defs><pattern id="cut" patternUnits="userSpaceOnUse" width="10" height="5"><path d="M0 0h10L5 5z" fill="#fff"/></pattern></defs><rect width="100%" height="5" fill="url(#cut)"/></svg>
+    </figure>
+    <section class="diagnosis" aria-labelledby="issue-title">
+      <h3 class="line" id="issue-title"><svg class="i" aria-hidden="true"><use href="#issue"/></svg>Refund posted as a charge</h3>
+      <dl class="pair">
+        <div><dt>Receipt (EUR)</dt><dd>−86.00</dd></div>
+        <div><dt>Posted (EUR)</dt><dd class="error">+86.00</dd></div>
+      </dl>
+      <p class="impact">This overstates the claim by <strong>172.00 EUR</strong>.</p>
+    </section>
+    <div class="action">
+      <label class="flag">
+        <input id="flag" type="checkbox" aria-label="Flag claim TR-4028 for a sign error">
+        <svg class="i" aria-hidden="true"><use href="#flag-icon"/></svg>
+        <span class="add">Flag claim</span><span class="remove">Remove flag</span>
+      </label>
+    </div>
+  </aside>
+</main>
+</body>
+</html>

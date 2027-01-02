@@ -1,16 +1,33 @@
 # Universal UI Design
 
-简体中文 · [English](README.en.md) · [v4.0.0](https://github.com/lsjgg/universal-ui-design/releases/tag/v4.0.0) · [skills.sh](https://skills.sh/lsjgg/universal-ui-design/ui-design) · [MIT](LICENSE)
+简体中文 · [English](README.en.md)　　[官网](https://lsjgg.github.io/universal-ui-design/#home?lang=zh) · [设计画廊](https://lsjgg.github.io/universal-ui-design/#gallery?lang=zh) · [界面检测](https://lsjgg.github.io/universal-ui-design/audit.html) · [v4.0.0](https://github.com/lsjgg/universal-ui-design/releases/tag/v4.0.0) · [MIT](LICENSE)
 
-**遮住 Logo，用户还能认出你的产品吗？**
+**让 AI 做的界面有自己的样子。** 这个开源 Skill 帮 Codex、Claude Code 等编程助手按用户任务安排布局，沿用项目已有的视觉风格，并在交付前检查细节。
 
-Universal UI Design 是一款面向 AI 编程助手的跨平台 UI 去模板化设计 Skill。它先判断用户打开页面要做什么，再决定首屏放什么、视线怎么走、操作放在哪。给已有产品加页面时，它会沿用你的品牌、组件和交互习惯。
+**同一条提示词，找出一笔记反的退款。** 收据上是 −€86，入账却是 +€86。你会先看列表合计，还是直接比对凭证？
 
-[在线体验画廊](https://lsjgg.github.io/universal-ui-design/) · [业务案例](https://lsjgg.github.io/universal-ui-design/#expenses) · [下载独立技能包](https://github.com/lsjgg/universal-ui-design/releases/download/v4.0.0/ui-design-v4.0.0.zip) · [查看兼容与安装指南](portable/README.md) · [复制中文短提示](portable/prompt.zh.md)
+[![同一模型生成的两张报销复核页。左侧未加载 Skill，合计栏指出相差 172 欧元。右侧加载后，凭证下方并排显示 −86 和 +86。](comparison.zh.png)](https://lsjgg.github.io/universal-ui-design/#compare?lang=zh)
+
+[放大切换两稿](https://lsjgg.github.io/universal-ui-design/#compare?lang=zh) · [试用可操作的复核案例](https://lsjgg.github.io/universal-ui-design/#expenses?lang=zh) · [未加载时的源码](baseline.html) · [加载后的源码](guided.html)
+
+<details>
+<summary>复制原始提示词，查看生成条件</summary>
+
+```text
+Design the expense review screen for a finance team. Show five travel claims in EUR, including a refund of −86.00 posted as +86.00 and a missing amount. Help the reviewer spot the error, check the evidence and flag the claim.
+```
+
+同一模型在两个独立上下文中各生成一次。A 未加载设计 Skill，B 加载 `ui-design` v4.0.0。两次都要求英文静态 HTML/CSS、系统字体、无外部素材。截图由同一浏览器按 1200 × 800 渲染，保留原始输出。未指定的姓名、日期和其他金额由模型模拟。两稿都识别出了 €172 的差额。这一例展示信息排列的区别，无法推断所有任务的效果。
+
+</details>
+
+### 安装
 
 ```sh
 npx skills add lsjgg/universal-ui-design --skill ui-design
 ```
+
+[下载独立技能包](https://github.com/lsjgg/universal-ui-design/releases/download/v4.0.0/ui-design-v4.0.0.zip) · [兼容与安装指南](portable/README.md) · [中文短提示](portable/prompt.zh.md) · [skills.sh](https://skills.sh/lsjgg/universal-ui-design/ui-design)
 
 在目标项目中执行，按提示选择客户端及安装范围。仅此入口需要 Node.js 和 npx。[Skills CLI](https://skills.sh/docs/cli) 默认发送匿名安装统计，可设置 `DISABLE_TELEMETRY=1` 退出。也可直接使用 ZIP 或手动安装。
 
