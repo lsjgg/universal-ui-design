@@ -28,6 +28,59 @@ for(const [,link] of site.matchAll(/(?:src|href)="(\.\/[^"]+)"/g))assert(fs.stat
  const text=id=>el(id).innerText();
  const shown=async id=>el(id).waitFor({state:'visible'});
  const fit=async label=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label);
+ const siteCmd='npx skills add lsjgg/universal-ui-design --skill ui-design';
+ await shown('identityTitle');
+ assert.equal(await text('hCode'),siteCmd);
+ assert.equal(await text('installCommand'),siteCmd);
+ await click('getCommand');
+ assert.equal(await page.evaluate(()=>window.copied),siteCmd);
+ const landing = async (lang) => {
+  await page.goto(url+'#home?lang='+lang);
+  await shown('identityTitle');
+  await page.waitForFunction(l=>document.documentElement.lang.startsWith(l),lang);
+ };
+ for(const lang of ['zh','en']){
+  await landing(lang);
+  for(const w of [320,375,390,540,660,760,768,941,1024,1280,1536]){
+   await page.setViewportSize({width:w,height:880});
+   await fit('home '+w+' '+lang);
+   assert(await page.evaluate(()=>Array.from(document.querySelectorAll('.h-nav, .h-actions, .pair, .directions, .terminal')).every(n=>n.scrollWidth<=n.clientWidth+1)),'home containers '+w+' '+lang);
+   if(w===375) {
+    await click('navSwitch');await shown('sections');await page.keyboard.press('Escape');
+    assert.equal(await el('navSwitch').getAttribute('aria-expanded'),'false');
+   }
+  }
+ }
+ await click('locale');
+ await page.waitForFunction(()=>document.documentElement.lang==='zh-CN');
+ await click('nextPrint');assert.equal(await text('bookLabel'),'数字工业');
+ await page.keyboard.press('ArrowRight');assert.equal(await text('bookLabel'),'实验艺术');
+ await click('prevPrint');await click('prevPrint');
+ assert.equal(await text('bookLabel'),'人文主义');
+ await page.locator('#sections a[href^="#compare"]').click();
+ await page.waitForFunction(()=>document.activeElement.id==='compare');
+ await click('showPrompt');await click('copyBrief');
+ assert.equal(await page.evaluate(()=>window.copied),await text('promptText'));
+ for(const readme of ['README.md','README.en.md']){
+  assert(file(readme).includes(await text('promptText')));
+ }
+ await page.locator('[data-screen="0"]').click();await shown('zoomScreen');
+ await page.keyboard.press('ArrowRight');
+ assert((await el('largeShot').getAttribute('src')).endsWith('/guided.png'));
+ await page.keyboard.press('Escape');
+ assert(await el('zoomScreen').isHidden());
+ await page.setViewportSize({width:375,height:810});
+ await page.locator('[data-screen="1"]').click();await shown('zoomScreen');
+ await page.locator('[data-choice="0"]').click();
+ assert((await el('fullPng').getAttribute('href')).endsWith('/baseline.png'));
+ await click('exitZoom');
+ await page.locator('.pair img').evaluateAll(async imgs=>Promise.all(imgs.map(i=>i.decode())));
+ assert(await page.evaluate(()=>Array.from(document.querySelectorAll('#homeView img')).every(i=>i.complete && i.naturalWidth)));
+ await landing('zh');
+ await click('navSwitch');await page.locator('#sections a[href^="#gallery"]').click();
+ await shown('current');await click('studioHome');await shown('identityTitle');
+ await page.setViewportSize({width:1240,height:860});
+ await page.locator('.h-actions a').click();
  await shown('current');
  assert.equal(await page.locator('#directions button').count(),8);
  assert.equal(await page.locator('#palette option').count(),23);
@@ -96,7 +149,11 @@ for(const [,link] of site.matchAll(/(?:src|href)="(\.\/[^"]+)"/g))assert(fs.stat
   }
   await click('lang');
  }
+ await click('home');await shown('identityTitle');
+ await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:null}));
+ await click('getCommand');await shown('fallbackCmd');
+ assert.equal(await page.evaluate(()=>getSelection().toString()),siteCmd);
  assert.deepEqual(errors,[]);
- console.log(live?'Public site':'Local site','OK: checks lab, 5 routes, 2 languages, 7 widths, sharing, conversion, filters, undo, pinned versions, keyboard and copy fallback.');
+ console.log(live?'Public site':'Local site','OK: home, comparison, checks lab, 5 studio routes, 2 languages, 11 home widths and 7 studio widths, sharing, conversion, filters, undo, pinned versions, keyboard and copy fallback.');
  }finally{await b.close()}
 })().catch(e=>{console.error(e.stack);process.exitCode=1});
